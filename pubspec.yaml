@@ -17,6 +17,8 @@ dependencies:
   file_selector: ^1.0.3
   share_plus: ^10.1.2
   path_provider: ^2.1.4
+  # image 4.11 calls an archive API unavailable with the Dart 3.9 solver.
+  image: 4.5.4
 
 dev_dependencies:
   flutter_test:
