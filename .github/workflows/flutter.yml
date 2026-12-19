@@ -40,7 +40,13 @@ jobs:
       - name: Analyze Dart
         run: flutter analyze --no-fatal-infos
       - name: Run Flutter tests
-        run: flutter test
+        shell: bash
+        run: |
+          set -o pipefail
+          flutter test --reporter expanded 2>&1 | tee flutter-test.log || {
+            python3 -c 'from pathlib import Path; s=Path("flutter-test.log").read_text(errors="replace")[-12000:]; print("::error title=Flutter test output::" + s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          }
 
   android-debug:
     name: Android debug APK
