@@ -1,0 +1,48 @@
+name: chemistry_intermediate
+description: تطبيق الكيمياء للأول والثاني المتوسط ومولّد الأسئلة
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  pdf: ^3.11.1
+  printing: ^5.13.3
+  file_selector: ^1.0.3
+  share_plus: ^10.1.2
+  path_provider: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/chemistry_bank.json
+    - كتاب الكيمياء اول متوسط.pdf
+    - كتاب الكيمياء الثاني المتوسط.pdf
+    - الكيمياء_حسين_حمزة_الاول_المتوسط_2027_cleaned.pdf
+    - assets/handout-g2-excerpts.pdf
+    - assets/Cairo-Regular.ttf
+    - assets/Cairo-Bold.ttf
+    - assets/Amiri-Regular.ttf
+    - assets/Amiri-Bold.ttf
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/Cairo-Regular.ttf
+        - asset: assets/Cairo-Bold.ttf
+          weight: 700
+    - family: Amiri
+      fonts:
+        - asset: assets/Amiri-Regular.ttf
+        - asset: assets/Amiri-Bold.ttf
+          weight: 700

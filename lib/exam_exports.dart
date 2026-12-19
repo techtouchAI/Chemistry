@@ -1,0 +1,144 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
+import 'package:share_plus/share_plus.dart';
+
+import 'data/stored_zip_writer.dart';
+import 'exam_model.dart';
+
+class ExamExports {
+  static Future<Uint8List> pdf(ExamPaper paper, {bool answers = false}) async {
+    final family = paper.font == 'Amiri' ? 'Amiri' : 'Cairo';
+    final regular = pw.Font.ttf(await rootBundle.load('assets/$family-Regular.ttf'));
+    final bold = pw.Font.ttf(await rootBundle.load('assets/$family-Bold.ttf'));
+    final doc = pw.Document(theme: pw.ThemeData.withFont(base: regular, bold: bold));
+    pw.Text text(String value, {bool strong = false, double? size, pw.TextAlign align = pw.TextAlign.right}) => pw.Text(
+      value, textDirection: pw.TextDirection.rtl, textAlign: align,
+      style: pw.TextStyle(font: strong ? bold : regular, fontSize: size ?? paper.fontSize, lineSpacing: (paper.lineSpacing - 1) * paper.fontSize));
+    pw.Widget part(ExamPart p) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
+      pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+        pw.Text('(${p.marks} درجات)', style: pw.TextStyle(font: bold, fontSize: paper.fontSize), textDirection: pw.TextDirection.rtl),
+        pw.SizedBox(width: 12), pw.Expanded(child: text(p.label, strong: true)),
+      ]),
+      for (var i = 0; i < p.items.length; i++) ...[
+        text('${i + 1}- ${p.items[i].text}'),
+        if (answers) text('الإجابة: ${p.items[i].answer}', size: paper.fontSize - 1),
+      ],
+      if (p.items.length < p.count) text('[تنبيه: البنود المتاحة ${p.items.length} من ${p.count}]', size: paper.fontSize - 2),
+    ]);
+    doc.addPage(pw.MultiPage(
+      pageFormat: PdfPageFormat.a4,
+      margin: const pw.EdgeInsets.symmetric(horizontal: 38, vertical: 35),
+      maxPages: 50,
+      build: (context) => [
+        pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+          pw.Expanded(child: text('الصف: ${gradeNames[paper.grade]}\nالمادة: الكيمياء\nالوقت: ${paper.duration}', strong: true)),
+          pw.Expanded(flex: 2, child: text('${paper.title}\nللعام الدراسي ${paper.year}\nالدور الأول', strong: true, align: pw.TextAlign.center)),
+          pw.Expanded(child: text(paper.school, strong: true)),
+        ]),
+        pw.Divider(thickness: 1.4),
+        pw.Padding(padding: const pw.EdgeInsets.symmetric(vertical: 7), child: text('ملاحظة: ${paper.note}', strong: true)),
+        for (var i = 0; i < paper.parts.length; i += 2)
+          // A non-spanning container keeps the two parts of a question together.
+          pw.Container(margin: pw.EdgeInsets.only(bottom: paper.questionSpacing),
+            decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(width: 1))),
+            child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
+              part(paper.parts[i]), pw.SizedBox(height: 6),
+              if (i + 1 < paper.parts.length) part(paper.parts[i + 1]), pw.SizedBox(height: 5),
+            ])),
+        pw.SizedBox(height: 12), text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center),
+      ],
+    ));
+    return doc.save();
+  }
+
+  static Uint8List docx(ExamPaper paper, {bool answers = false}) {
+    String x(String s) => const HtmlEscape(HtmlEscapeMode.element).convert(s);
+    final font = paper.font == 'Amiri' ? 'Amiri' : 'Cairo';
+    // Formulae have their own LTR runs so Word does not reverse parentheses.
+    final formula = RegExp(r'(?:pH|(?:[0-9]+)?(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*(?:(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*)*)(?:\s*(?:\+|→|⇌|=)\s*(?:[0-9]+)?(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*(?:(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*)*)*');
+    String run(String value, bool ltr, bool bold) => '<w:r><w:rPr>${ltr ? '<w:rtl w:val="0"/>' : '<w:rtl/>'}'
+      '<w:rFonts w:ascii="$font" w:hAnsi="$font" w:cs="$font"/>'
+      '${bold ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${(paper.fontSize * 2).round()}"/>'
+      '<w:szCs w:val="${(paper.fontSize * 2).round()}"/></w:rPr><w:t xml:space="preserve">${x(value)}</w:t></w:r>';
+    String runs(String value, bool bold) {
+      final result = <String>[]; var at = 0;
+      for (final match in formula.allMatches(value)) {
+        if (match.start > at) result.add(run(value.substring(at, match.start), false, bold));
+        result.add(run(match.group(0)!, true, bold)); at = match.end;
+      }
+      if (at < value.length) result.add(run(value.substring(at), false, bold));
+      return result.join();
+    }
+    String para(String s, {bool bold = false, bool keep = false}) => '<w:p><w:pPr><w:bidi/><w:jc w:val="right"/>'
+      '${keep ? '<w:keepNext/>' : ''}<w:keepLines/></w:pPr>${runs(s, bold)}</w:p>';
+    final body = <String>[
+      para(paper.school, bold: true), para(paper.title, bold: true),
+      para('الصف: ${gradeNames[paper.grade]}     المادة: الكيمياء     الوقت: ${paper.duration}'),
+      para('للعام الدراسي ${paper.year}     الدور الأول'), para('ملاحظة: ${paper.note}', bold: true),
+    ];
+    for (var i = 0; i < paper.parts.length; i += 2) {
+      final lines = <MapEntry<String, bool>>[];
+      for (final part in paper.parts.skip(i).take(2)) {
+        lines.add(MapEntry('${part.label} (${part.marks} درجات)', true));
+        for (var n = 0; n < part.items.length; n++) {
+          lines.add(MapEntry('${n + 1}- ${part.items[n].text}', false));
+          if (answers) lines.add(MapEntry('الإجابة: ${part.items[n].answer}', false));
+        }
+        if (part.items.length < part.count) lines.add(MapEntry('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', false));
+      }
+      for (var n = 0; n < lines.length; n++) {
+        body.add(para(lines[n].key, bold: lines[n].value, keep: n < lines.length - 1));
+      }
+    }
+    body.add(para('مع تمنياتنا لكم بالنجاح والتوفيق', bold: true));
+    final document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join()}'
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="700" w:right="760" w:bottom="700" w:left="760"/></w:sectPr></w:body></w:document>';
+    return buildStoredZip({
+      '[Content_Types].xml': utf8.encode('<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'),
+      '_rels/.rels': utf8.encode('<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'),
+      'word/document.xml': utf8.encode(document),
+    });
+  }
+
+  static Future<String> save(Uint8List bytes, String name, String extension, String mime) async {
+    if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+      final location = await getSaveLocation(suggestedName: '$name.$extension', acceptedTypeGroups: [XTypeGroup(label: extension.toUpperCase(), extensions: [extension])]);
+      if (location == null) return 'أُلغي الحفظ';
+      final path = location.path.toLowerCase().endsWith('.$extension') ? location.path : '${location.path}.$extension';
+      await File(path).writeAsBytes(bytes, flush: true); return 'تم الحفظ: $path';
+    }
+    final dir = await getTemporaryDirectory();
+    final file = File('${dir.path}/$name.$extension'); await file.writeAsBytes(bytes, flush: true);
+    await Share.shareXFiles([XFile(file.path, mimeType: mime, name: '$name.$extension')], subject: 'أسئلة الكيمياء');
+    return 'تم تجهيز الملف للمشاركة';
+  }
+  static Future<String> images(ExamPaper paper, {bool answers = false}) async {
+    final bytes = await pdf(paper, answers: answers);
+    final images = <Uint8List>[];
+    await for (final page in Printing.raster(bytes, dpi: 300)) { images.add(await page.toPng()); }
+    if (images.isEmpty) return 'لم تُنتج صفحات';
+    if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+      final folder = await getDirectoryPath(confirmButtonText: 'حفظ الصور هنا');
+      if (folder == null) return 'أُلغي الحفظ';
+      for (var i = 0; i < images.length; i++) { await File('$folder${Platform.pathSeparator}chemistry-${i + 1}.png').writeAsBytes(images[i], flush: true); }
+      return 'تم حفظ ${images.length} صور في $folder';
+    }
+    final dir = await getTemporaryDirectory();
+    final files = <XFile>[];
+    for (var i = 0; i < images.length; i++) {
+      final file = File('${dir.path}/chemistry-${i + 1}.png'); await file.writeAsBytes(images[i], flush: true);
+      files.add(XFile(file.path, mimeType: 'image/png', name: 'chemistry-${i + 1}.png'));
+    }
+    await Share.shareXFiles(files, subject: 'أسئلة الكيمياء'); return 'تم تجهيز ${images.length} صور للمشاركة';
+  }
+}

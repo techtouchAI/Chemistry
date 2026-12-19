@@ -1,0 +1,9 @@
+assets/handout-grade2.pdf
+
+node_modules/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+android/local.properties

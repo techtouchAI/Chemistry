@@ -1,0 +1,102 @@
+name: Flutter CI and debug builds
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flutter-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.35.0'
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+
+jobs:
+  test:
+    name: Validate, analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the bundled chemistry bank
+        run: node tools/build_flutter_bank.cjs --check
+      - name: Check required build inputs
+        run: python3 tools/check_build_inputs.py
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve Flutter dependencies
+        run: flutter pub get
+      - name: Analyze Dart
+        run: flutter analyze --no-fatal-infos
+      - name: Run Flutter tests
+        run: flutter test
+
+  android-debug:
+    name: Android debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build debug APK
+        run: flutter build apk --debug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: chemistry-android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-debug:
+    name: Windows debug bundle
+    runs-on: windows-2022
+    timeout-minutes: 45
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build Windows debug bundle
+        run: flutter build windows --debug
+      - name: Package complete Windows runner directory
+        shell: pwsh
+        run: |
+          $runner = 'build/windows/x64/runner/Debug'
+          if (-not (Test-Path "$runner/chemistry_intermediate.exe")) {
+            throw "Windows executable not found at $runner"
+          }
+          Compress-Archive -Path "$runner/*" -DestinationPath chemistry-windows-debug.zip
+      - name: Upload Windows debug bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: chemistry-windows-debug
+          path: chemistry-windows-debug.zip
+          if-no-files-found: error
+          retention-days: 14
