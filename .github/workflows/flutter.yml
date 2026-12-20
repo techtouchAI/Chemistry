@@ -124,6 +124,10 @@ jobs:
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           set -euo pipefail
+          exec 2> >(tee diagnostic-errors.log >&2)
+          trap 'python3 -c "from pathlib import Path; s=Path("diagnostic-errors.log").read_text()[-8000:]; print("::error title=Diagnostic failure::" + s.replace("%", "%25").replace(chr(10), "%0A"))"' ERR
+          RUN_ID=50634924195
+          RUN_ATTEMPT=1
           job_id=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.name == "Windows debug bundle") | .id')
           gh api "repos/$GH_REPO/actions/jobs/$job_id/logs" > windows-job.log
           python3 - <<'PY'
