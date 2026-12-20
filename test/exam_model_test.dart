@@ -45,6 +45,15 @@ void main() {
     final custom = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
     expect(custom, contains('w:before="0" w:after="200" w:line="360" w:lineRule="auto"'));
   });
+  test('Word centers the note and supports zero extra line spacing', () async {
+    final paper = bank.create(1, 'final');
+    paper.lineSpacing = 1;
+    paper.questionSpacing = 0;
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    expect(xml, contains('<w:jc w:val="center"/>'));
+    expect(xml, contains('w:before="0" w:after="0" w:line="240"'));
+    expect(ascii.decode((await ExamExports.pdf(paper)).take(4).toList()), '%PDF');
+  });
   test('automatic columns and saved overrides preserve item order', () {
     final paper = bank.create(2, 'final');
     expect(paper.parts.firstWhere((p) => p.type == 'def').layoutColumns, 3);

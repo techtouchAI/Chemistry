@@ -1,0 +1,60 @@
+import 'dart:convert';
+
+import 'package:chemistry_intermediate/exam_controller.dart';
+import 'package:chemistry_intermediate/exam_model.dart';
+import 'package:chemistry_intermediate/main.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('editing and saving header with a focused field closes safely', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final raw = await rootBundle.loadString('assets/content/chemistry_bank.json');
+    final controller = ExamController(
+      ExamBank.fromJson(jsonDecode(raw) as Map<String, dynamic>),
+      await SharedPreferences.getInstance(),
+    )..create(2, 'final');
+    await tester.pumpWidget(MaterialApp(home: ComposerScreen(controller: controller)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('٢. الترويسة والخط والتباعد'));
+    await tester.pumpAndSettle();
+    final note = find.widgetWithText(TextField, 'الملاحظة');
+    await tester.ensureVisible(note);
+    await tester.tap(note);
+    await tester.enterText(note, 'ملاحظة للاختبار');
+    await tester.tap(find.text('حفظ').last);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(controller.current!.note, 'ملاحظة للاختبار');
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
+
+  testWidgets('editor dialog keeps text controller alive until route is removed', (tester) async {
+    final controller = TextEditingController();
+    var finished = false;
+    await tester.pumpWidget(MaterialApp(home: Builder(builder: (context) => Scaffold(
+      body: TextButton(onPressed: () async {
+        await showEditorDialog<void>(context, (dialogContext) => AlertDialog(
+          content: TextField(controller: controller, autofocus: true),
+          actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Close'))],
+        ));
+        controller.dispose();
+        finished = true;
+      }, child: const Text('Open')),
+    ))));
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'test');
+    await tester.tap(find.text('Close'));
+    await tester.pump();
+    expect(finished, isFalse);
+    await tester.pumpAndSettle();
+    expect(finished, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+}

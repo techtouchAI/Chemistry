@@ -136,9 +136,19 @@ Future<bool> confirm(BuildContext context, String message) async => await showDi
   builder: (ctx) => AlertDialog(content: Text(message), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
     FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('متابعة'))])) ?? false;
 
+// A dialog's result is returned as soon as it is popped, before its exit
+// animation unmounts the text fields. Wait for the route to be disposed before
+// disposing their controllers or rebuilding the underlying screen.
+Future<T?> showEditorDialog<T>(BuildContext context, WidgetBuilder builder) async {
+  final route = DialogRoute<T>(context: context, builder: builder);
+  final result = await Navigator.of(context, rootNavigator: true).push(route);
+  await route.completed;
+  return result;
+}
+
 Future<String?> editSingle(BuildContext context, String title, String value) async {
   final c = TextEditingController(text: value);
-  final result = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(title: Text(title),
+  final result = await showEditorDialog<String>(context, (ctx) => AlertDialog(title: Text(title),
     content: TextField(controller: c, maxLines: null), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
       FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('حفظ'))]));
   c.dispose(); return result;
@@ -257,26 +267,26 @@ class _ComposerScreenState extends State<ComposerScreen> {
   Future<void> editHeader(ExamPaper p) async {
     final school = TextEditingController(text: p.school), title = TextEditingController(text: p.title),
       year = TextEditingController(text: p.year), duration = TextEditingController(text: p.duration), note = TextEditingController(text: p.note);
-    String font = p.font; double size = p.fontSize, line = p.lineSpacing, spacing = p.questionSpacing, columnsGap = p.columnSpacing;
-    final result = await showDialog<bool>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(
+    String font = p.font; double size = p.fontSize, lineGap = ((p.lineSpacing - 1) * p.fontSize).clamp(0, 10).toDouble(), spacing = p.questionSpacing, columnsGap = p.columnSpacing;
+    final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(
       title: const Text('الترويسة والتنسيق'), content: SizedBox(width: 460, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(controller: school, decoration: const InputDecoration(labelText: 'المدرسة')),
         TextField(controller: title, decoration: const InputDecoration(labelText: 'عنوان الامتحان')),
         TextField(controller: year, decoration: const InputDecoration(labelText: 'السنة الدراسية')),
         TextField(controller: duration, decoration: const InputDecoration(labelText: 'الوقت')),
-        TextField(controller: note, maxLines: null, decoration: const InputDecoration(labelText: 'الملاحظة')),
+        TextField(controller: note, maxLines: null, textAlign: TextAlign.center, decoration: const InputDecoration(labelText: 'الملاحظة')),
         DropdownButtonFormField<String>(value: font, decoration: const InputDecoration(labelText: 'خط الورقة'),
-          items: const [DropdownMenuItem(value: 'Cairo', child: Text('Cairo')), DropdownMenuItem(value: 'Amiri', child: Text('Amiri'))],
+          items: const [DropdownMenuItem(value: 'Cairo', child: Text('Cairo — عربي وإنكليزي (حديث)')), DropdownMenuItem(value: 'Amiri', child: Text('Amiri — عربي وإنكليزي (نسخي)'))],
           onChanged: (v) => update(() => font = v ?? font)),
         Text('حجم الخط: ${size.toStringAsFixed(0)}'), Slider(value: size.clamp(10, 22).toDouble(), min: 10, max: 22, divisions: 12, onChanged: (v) => update(() => size = v)),
-        Text('تباعد الأسطر: ${line.toStringAsFixed(2)}'), Slider(value: line.clamp(0.8, 2).toDouble(), min: 0.8, max: 2, divisions: 24, onChanged: (v) => update(() => line = v)),
+        Text('المسافة الإضافية بين الأسطر: ${lineGap.toStringAsFixed(2)} نقطة'), Slider(value: lineGap, min: 0, max: 10, divisions: 40, onChanged: (v) => update(() => lineGap = v)),
         Text('تباعد الأسئلة: ${spacing.toStringAsFixed(0)}'), Slider(value: spacing.clamp(0, 24).toDouble(), min: 0, max: 24, divisions: 24, onChanged: (v) => update(() => spacing = v)),
         Text('المسافة بين البنود في السطر: ${columnsGap.toStringAsFixed(0)}'), Slider(value: columnsGap.clamp(0, 24).toDouble(), min: 0, max: 24, divisions: 24, onChanged: (v) => update(() => columnsGap = v)),
-        TextButton(onPressed: () => update(() { size = 14; line = ExamPaper.compactLineSpacing; spacing = ExamPaper.compactQuestionSpacing; columnsGap = ExamPaper.defaultColumnSpacing; }), child: const Text('استعادة التباعد المضغوط')),
+        TextButton(onPressed: () => update(() { size = 14; lineGap = (ExamPaper.compactLineSpacing - 1) * 14; spacing = ExamPaper.compactQuestionSpacing; columnsGap = ExamPaper.defaultColumnSpacing; }), child: const Text('استعادة التباعد المضغوط')),
       ]))), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
         FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))])));
     if (result == true) c.edit((paper) { paper.school = school.text; paper.title = title.text; paper.year = year.text;
-      paper.duration = duration.text; paper.note = note.text; paper.font = font; paper.fontSize = size; paper.lineSpacing = line; paper.questionSpacing = spacing; paper.columnSpacing = columnsGap; });
+      paper.duration = duration.text; paper.note = note.text; paper.font = font; paper.fontSize = size; paper.lineSpacing = 1 + lineGap / size; paper.questionSpacing = spacing; paper.columnSpacing = columnsGap; });
     school.dispose(); title.dispose(); year.dispose(); duration.dispose(); note.dispose();
   }
 
@@ -284,7 +294,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
     final part = c.current!.parts[index];
     final title = TextEditingController(text: part.label), marks = TextEditingController(text: '${part.marks}');
     var columns = part.columns;
-    final result = await showDialog<bool>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(title: const Text('تعديل الفقرة'),
+    final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(title: const Text('تعديل الفقرة'),
       content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [TextField(controller: title, maxLines: null, decoration: const InputDecoration(labelText: 'التعليمات')),
         TextField(controller: marks, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'الدرجات')),
         DropdownButtonFormField<int>(value: columns, decoration: const InputDecoration(labelText: 'عدد البنود في السطر'),
@@ -303,7 +313,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
     final paper = c.current!;
     final old = itemIndex < 0 ? null : paper.parts[partIndex].items[itemIndex];
     final question = TextEditingController(text: old?.text ?? ''), answer = TextEditingController(text: old?.answer ?? '');
-    final result = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(title: const Text('البند والإجابة'),
+    final result = await showEditorDialog<bool>(context, (ctx) => AlertDialog(title: const Text('البند والإجابة'),
       content: SizedBox(width: 450, child: Column(mainAxisSize: MainAxisSize.min, children: [TextField(controller: question, maxLines: 4, decoration: const InputDecoration(labelText: 'البند')),
         TextField(controller: answer, maxLines: 4, decoration: const InputDecoration(labelText: 'الإجابة'))])),
       actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),

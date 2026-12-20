@@ -22,7 +22,7 @@ class ExamExports {
     final doc = pw.Document(theme: pw.ThemeData.withFont(base: regular, bold: bold));
     pw.Text text(String value, {bool strong = false, double? size, pw.TextAlign align = pw.TextAlign.right}) => pw.Text(
       value, textDirection: pw.TextDirection.rtl, textAlign: align,
-      style: pw.TextStyle(font: strong ? bold : regular, fontSize: size ?? paper.fontSize, lineSpacing: (paper.lineSpacing - 1) * paper.fontSize));
+      style: pw.TextStyle(font: strong ? bold : regular, fontSize: size ?? paper.fontSize, lineSpacing: (paper.lineSpacing - 1).clamp(0, 1) * paper.fontSize));
     pw.Widget part(ExamPart p) {
       final columns = p.layoutColumns;
       pw.Widget itemCell(int index) => pw.Column(
@@ -59,14 +59,14 @@ class ExamExports {
           pw.Expanded(child: text(paper.school, strong: true)),
         ]),
         pw.Divider(thickness: 1.4),
-        pw.Padding(padding: const pw.EdgeInsets.symmetric(vertical: 4), child: text('ملاحظة: ${paper.note}', strong: true)),
+        pw.Padding(padding: const pw.EdgeInsets.symmetric(vertical: 4), child: text('ملاحظة: ${paper.note}', strong: true, align: pw.TextAlign.center)),
         for (var i = 0; i < paper.parts.length; i += 2)
           // A non-spanning container keeps the two parts of a question together.
           pw.Container(margin: pw.EdgeInsets.only(bottom: paper.questionSpacing),
             decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(width: 1))),
             child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
-              part(paper.parts[i]), pw.SizedBox(height: 3),
-              if (i + 1 < paper.parts.length) part(paper.parts[i + 1]), pw.SizedBox(height: 2),
+              part(paper.parts[i]),
+              if (i + 1 < paper.parts.length) part(paper.parts[i + 1]),
             ])),
         pw.SizedBox(height: 6), text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center),
       ],
@@ -92,14 +92,14 @@ class ExamExports {
       if (at < value.length) result.add(run(value.substring(at), false, bold));
       return result.join();
     }
-    String para(String s, {bool bold = false, bool keep = false, bool endQuestion = false}) => '<w:p><w:pPr><w:bidi/><w:jc w:val="right"/>'
+    String para(String s, {bool bold = false, bool keep = false, bool endQuestion = false, bool center = false}) => '<w:p><w:pPr><w:bidi/><w:jc w:val="${center ? 'center' : 'right'}"/>'
       '<w:spacing w:before="0" w:after="${endQuestion ? (paper.questionSpacing * 20).round() : 0}" '
-      'w:line="${(paper.lineSpacing * 240).round()}" w:lineRule="auto"/>'
+      'w:line="${(paper.lineSpacing.clamp(1, 2) * 240).round()}" w:lineRule="auto"/>'
       '${keep ? '<w:keepNext/>' : ''}<w:keepLines/></w:pPr>${runs(s, bold)}</w:p>';
     final body = <String>[
       para(paper.school, bold: true), para(paper.title, bold: true),
       para('الصف: ${gradeNames[paper.grade]}     المادة: الكيمياء     الوقت: ${paper.duration}'),
-      para('للعام الدراسي ${paper.year}     الدور الأول'), para('ملاحظة: ${paper.note}', bold: true),
+      para('للعام الدراسي ${paper.year}     الدور الأول'), para('ملاحظة: ${paper.note}', bold: true, center: true),
     ];
     // Fixed-width RTL tables retain the same column order in Word and PDF.
     for (var i = 0; i < paper.parts.length; i += 2) {

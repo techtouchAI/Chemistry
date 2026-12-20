@@ -68,7 +68,7 @@ class ExamController extends ChangeNotifier {
       if (paper.id.isEmpty || paper.id.length > 200 || !ids.add(paper.id) || !gradeNames.containsKey(paper.grade) ||
           !['mid', 'final'].contains(paper.term) || !['all', 'book', 'handout'].contains(paper.sourceScope) ||
           paper.parts.length != 12 || paper.title.length > 2000 || !['Cairo', 'Amiri'].contains(paper.font) ||
-          paper.fontSize < 10 || paper.fontSize > 22 || paper.lineSpacing < 1 || paper.lineSpacing > 2 ||
+          paper.fontSize < 10 || paper.fontSize > 22 || paper.lineSpacing < 0.8 || paper.lineSpacing > 2 ||
           paper.selectedChapters.any((x) => x < 1 || x > chapters[paper.grade]!.length) ||
           paper.parts.any((part) => part.items.length > 100 || part.label.length > 2000 || part.count < 0 || part.count > 100 ||
             part.marks < 0 || part.marks > 100 || part.items.any((item) => item.text.length > 10000 || item.answer.length > 10000))) {
