@@ -25,7 +25,10 @@ void main() {
     )..create(2, 'final');
     await tester.pumpWidget(MaterialApp(home: ComposerScreen(controller: controller)));
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
-    await tester.tap(find.text('٢. الترويسة والخط والتباعد'));
+    final header = find.text('٢. الترويسة والخط والتباعد');
+    await tester.scrollUntilVisible(header, 350, scrollable: find.descendant(
+      of: find.byType(ListView).first, matching: find.byType(Scrollable)).first);
+    await tester.tap(header);
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     final note = find.widgetWithText(TextField, 'الملاحظة');
     await tester.ensureVisible(note);
