@@ -106,3 +106,32 @@ jobs:
           path: chemistry-windows-debug.zip
           if-no-files-found: error
           retention-days: 14
+
+  windows-diagnostics:
+    name: Report Windows failure details
+    runs-on: ubuntu-latest
+    needs: windows-debug
+    if: ${{ always() && needs.windows-debug.result == 'failure' }}
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Surface failed Windows job log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          job_id=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.name == "Windows debug bundle") | .id')
+          gh api "repos/$GH_REPO/actions/jobs/$job_id/logs" > windows-job.log
+          python3 - <<'PY'
+          from pathlib import Path
+          log = Path('windows-job.log').read_text(errors='replace')
+          relevant = '\n'.join(line for line in log.splitlines() if '##[error]' in line or 'Error:' in line or 'error:' in line.lower())
+          if not relevant:
+              relevant = '\n'.join(log.splitlines()[-60:])
+          escaped = relevant[-12000:].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f'::error title=Windows build diagnostics::{escaped}')
+          PY
