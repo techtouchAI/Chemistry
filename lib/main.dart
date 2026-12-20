@@ -271,7 +271,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
         Text('حجم الخط: ${size.toStringAsFixed(0)}'), Slider(value: size.clamp(10, 22).toDouble(), min: 10, max: 22, divisions: 12, onChanged: (v) => update(() => size = v)),
         Text('تباعد الأسطر: ${line.toStringAsFixed(1)}'), Slider(value: line.clamp(1, 2).toDouble(), min: 1, max: 2, divisions: 10, onChanged: (v) => update(() => line = v)),
         Text('تباعد الأسئلة: ${spacing.toStringAsFixed(0)}'), Slider(value: spacing.clamp(0, 24).toDouble(), min: 0, max: 24, divisions: 12, onChanged: (v) => update(() => spacing = v)),
-        TextButton(onPressed: () => update(() { size = 14; line = 1.4; spacing = 8; }), child: const Text('استعادة التباعد المضغوط')),
+        TextButton(onPressed: () => update(() { size = 14; line = ExamPaper.compactLineSpacing; spacing = ExamPaper.compactQuestionSpacing; }), child: const Text('استعادة التباعد المضغوط')),
       ]))), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
         FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))])));
     if (result == true) c.edit((paper) { paper.school = school.text; paper.title = title.text; paper.year = year.text;

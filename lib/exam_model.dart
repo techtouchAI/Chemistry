@@ -38,11 +38,14 @@ class ExamPart {
 }
 
 class ExamPaper {
+  static const double compactLineSpacing = 1.2;
+  static const double compactQuestionSpacing = 4;
+
   ExamPaper({required this.id, required this.grade, required this.term, required this.selectedChapters,
     required this.parts, required this.title, this.name = '', this.school = 'إدارة متوسطة',
     this.year = '٢٠٢٥ – ٢٠٢٦', this.duration = 'ساعة ونصف',
     this.note = 'الإجابة عن خمسة أسئلة فقط، لكل سؤال ٢٠ درجة.', this.sourceScope = 'all',
-    this.font = 'Cairo', this.fontSize = 14, this.lineSpacing = 1.4, this.questionSpacing = 8,
+    this.font = 'Cairo', this.fontSize = 14, this.lineSpacing = compactLineSpacing, this.questionSpacing = compactQuestionSpacing,
     this.stale = false, this.updated = 0});
   String id, term, title, name, school, year, duration, note, sourceScope, font;
   int grade, updated;
@@ -58,8 +61,8 @@ class ExamPaper {
     year: j['year'] as String? ?? '', duration: j['duration'] as String? ?? '', note: j['note'] as String? ?? '',
     sourceScope: j['sourceScope'] as String? ?? 'all', font: j['font'] as String? ?? 'Cairo',
     fontSize: (j['fontSize'] as num?)?.toDouble() ?? 14,
-    lineSpacing: (j['lineSpacing'] as num?)?.toDouble() ?? 1.4,
-    questionSpacing: (j['questionSpacing'] as num?)?.toDouble() ?? 8,
+    lineSpacing: (j['lineSpacing'] as num?)?.toDouble() ?? compactLineSpacing,
+    questionSpacing: (j['questionSpacing'] as num?)?.toDouble() ?? compactQuestionSpacing,
     stale: j['stale'] as bool? ?? false, updated: j['updated'] as int? ?? 0);
   Map<String, dynamic> toJson() => {'id': id, 'grade': grade, 'term': term,
     'selectedChapters': selectedChapters, 'parts': parts.map((e) => e.toJson()).toList(),

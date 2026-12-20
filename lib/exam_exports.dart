@@ -45,16 +45,16 @@ class ExamExports {
           pw.Expanded(child: text(paper.school, strong: true)),
         ]),
         pw.Divider(thickness: 1.4),
-        pw.Padding(padding: const pw.EdgeInsets.symmetric(vertical: 7), child: text('ملاحظة: ${paper.note}', strong: true)),
+        pw.Padding(padding: const pw.EdgeInsets.symmetric(vertical: 4), child: text('ملاحظة: ${paper.note}', strong: true)),
         for (var i = 0; i < paper.parts.length; i += 2)
           // A non-spanning container keeps the two parts of a question together.
           pw.Container(margin: pw.EdgeInsets.only(bottom: paper.questionSpacing),
             decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(width: 1))),
             child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
-              part(paper.parts[i]), pw.SizedBox(height: 6),
-              if (i + 1 < paper.parts.length) part(paper.parts[i + 1]), pw.SizedBox(height: 5),
+              part(paper.parts[i]), pw.SizedBox(height: 3),
+              if (i + 1 < paper.parts.length) part(paper.parts[i + 1]), pw.SizedBox(height: 2),
             ])),
-        pw.SizedBox(height: 12), text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center),
+        pw.SizedBox(height: 6), text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center),
       ],
     ));
     return doc.save();
@@ -78,7 +78,9 @@ class ExamExports {
       if (at < value.length) result.add(run(value.substring(at), false, bold));
       return result.join();
     }
-    String para(String s, {bool bold = false, bool keep = false}) => '<w:p><w:pPr><w:bidi/><w:jc w:val="right"/>'
+    String para(String s, {bool bold = false, bool keep = false, bool endQuestion = false}) => '<w:p><w:pPr><w:bidi/><w:jc w:val="right"/>'
+      '<w:spacing w:before="0" w:after="${endQuestion ? (paper.questionSpacing * 20).round() : 0}" '
+      'w:line="${(paper.lineSpacing * 240).round()}" w:lineRule="auto"/>'
       '${keep ? '<w:keepNext/>' : ''}<w:keepLines/></w:pPr>${runs(s, bold)}</w:p>';
     final body = <String>[
       para(paper.school, bold: true), para(paper.title, bold: true),
@@ -96,7 +98,7 @@ class ExamExports {
         if (part.items.length < part.count) lines.add(MapEntry('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', false));
       }
       for (var n = 0; n < lines.length; n++) {
-        body.add(para(lines[n].key, bold: lines[n].value, keep: n < lines.length - 1));
+        body.add(para(lines[n].key, bold: lines[n].value, keep: n < lines.length - 1, endQuestion: n == lines.length - 1));
       }
     }
     body.add(para('مع تمنياتنا لكم بالنجاح والتوفيق', bold: true));

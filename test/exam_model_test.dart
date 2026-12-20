@@ -23,6 +23,28 @@ void main() {
       expect(finalExam.title, contains('نهاية السنة'));
     }
   });
+  test('compact defaults are used for new papers and preserved when saved', () {
+    final paper = bank.create(1, 'final');
+    expect(paper.lineSpacing, 1.2);
+    expect(paper.questionSpacing, 4);
+    paper.lineSpacing = 1.7;
+    paper.questionSpacing = 12;
+    final restored = ExamPaper.fromJson(paper.toJson());
+    expect(restored.lineSpacing, 1.7);
+    expect(restored.questionSpacing, 12);
+  });
+  test('Word export applies line and question spacing settings', () {
+    final paper = bank.create(1, 'final');
+    paper.lineSpacing = 1.2;
+    paper.questionSpacing = 4;
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    expect(xml, contains('w:before="0" w:after="0" w:line="288" w:lineRule="auto"'));
+    expect(xml, contains('w:before="0" w:after="80" w:line="288" w:lineRule="auto"'));
+    paper.lineSpacing = 1.5;
+    paper.questionSpacing = 10;
+    final custom = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    expect(custom, contains('w:before="0" w:after="200" w:line="360" w:lineRule="auto"'));
+  });
   test('generator respects grade, source and chapter scope without repeated IDs', () {
     for (final grade in [1, 2]) {
       final p = bank.create(grade, 'mid'); p.sourceScope = 'handout';
