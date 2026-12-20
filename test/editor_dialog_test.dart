@@ -18,12 +18,19 @@ void main() {
   });
 
   testWidgets('editing and saving header with a focused field closes safely', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     SharedPreferences.setMockInitialValues({});
     final controller = ExamController(
       bank,
       await SharedPreferences.getInstance(),
     )..create(2, 'final');
-    await tester.pumpWidget(MaterialApp(home: ComposerScreen(controller: controller)));
+    await tester.pumpWidget(MaterialApp(
+      builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
+      home: ComposerScreen(controller: controller),
+    ));
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     final header = find.text('٢. الترويسة والخط والتباعد');
     await tester.scrollUntilVisible(header, 350, scrollable: find.descendant(
