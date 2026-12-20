@@ -19,7 +19,8 @@ class ExamExports {
     final family = paper.font == 'Amiri' ? 'Amiri' : 'Cairo';
     final regular = pw.Font.ttf(await rootBundle.load('assets/$family-Regular.ttf'));
     final bold = pw.Font.ttf(await rootBundle.load('assets/$family-Bold.ttf'));
-    final doc = pw.Document(theme: pw.ThemeData.withFont(base: regular, bold: bold));
+    final symbols = pw.Font.ttf(await rootBundle.load('assets/DejaVuSans.ttf'));
+    final doc = pw.Document(theme: pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: [symbols]));
     pw.Text text(String value, {bool strong = false, double? size, pw.TextAlign align = pw.TextAlign.right}) => pw.Text(
       value, textDirection: pw.TextDirection.rtl, textAlign: align,
       style: pw.TextStyle(font: strong ? bold : regular, fontSize: size ?? paper.fontSize, lineSpacing: (paper.lineSpacing - 1).clamp(0, 1) * paper.fontSize));

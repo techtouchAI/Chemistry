@@ -11,11 +11,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  late ExamBank bank;
+  setUpAll(() async {
+    final raw = await rootBundle.loadString('assets/content/chemistry_bank.json');
+    bank = ExamBank.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+  });
+
   testWidgets('editing and saving header with a focused field closes safely', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    final raw = await rootBundle.loadString('assets/content/chemistry_bank.json');
     final controller = ExamController(
-      ExamBank.fromJson(jsonDecode(raw) as Map<String, dynamic>),
+      bank,
       await SharedPreferences.getInstance(),
     )..create(2, 'final');
     await tester.pumpWidget(MaterialApp(home: ComposerScreen(controller: controller)));
