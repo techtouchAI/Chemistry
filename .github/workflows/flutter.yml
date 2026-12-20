@@ -137,7 +137,10 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           log = Path('windows-job.log').read_text(errors='replace')
-          relevant = '\n'.join(log.splitlines()[-150:])
+          lines = log.splitlines()
+          errors = [i for i, line in enumerate(lines) if '##[error]' in line]
+          end = errors[0] + 1 if errors else len(lines)
+          relevant = '\n'.join(lines[max(0, end - 25):end])
           escaped = relevant[-12000:].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print(f'::error title=Windows build diagnostics::{escaped}')
           PY
