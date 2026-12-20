@@ -130,7 +130,7 @@ jobs:
             echo "::error title=Job lookup failed::$(cat errors.log)"
             exit 1
           fi
-          if ! gh api "repos/$GH_REPO/actions/jobs/$job_id/logs" > windows-job.log 2>errors.log; then
+          if ! gh api --allow-escape-sequences "repos/$GH_REPO/actions/jobs/$job_id/logs" > windows-job.log 2>errors.log; then
             echo "::error title=Log download failed::$(cat errors.log)"
             exit 1
           fi
