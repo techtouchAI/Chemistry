@@ -19,15 +19,15 @@ void main() {
       await SharedPreferences.getInstance(),
     )..create(2, 'final');
     await tester.pumpWidget(MaterialApp(home: ComposerScreen(controller: controller)));
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     await tester.tap(find.text('٢. الترويسة والخط والتباعد'));
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     final note = find.widgetWithText(TextField, 'الملاحظة');
     await tester.ensureVisible(note);
     await tester.tap(note);
     await tester.enterText(note, 'ملاحظة للاختبار');
     await tester.tap(find.text('حفظ').last);
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     expect(tester.takeException(), isNull);
     expect(controller.current!.note, 'ملاحظة للاختبار');
     await tester.pumpWidget(const SizedBox());
@@ -48,12 +48,12 @@ void main() {
       }, child: const Text('Open')),
     ))));
     await tester.tap(find.text('Open'));
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     await tester.enterText(find.byType(TextField), 'test');
     await tester.tap(find.text('Close'));
     await tester.pump();
     expect(finished, isFalse);
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     expect(finished, isTrue);
     expect(tester.takeException(), isNull);
   });
