@@ -25,8 +25,8 @@ void main() {
   });
   test('compact defaults are used for new papers and preserved when saved', () {
     final paper = bank.create(1, 'final');
-    expect(paper.lineSpacing, 1.2);
-    expect(paper.questionSpacing, 4);
+    expect(paper.lineSpacing, 1.05);
+    expect(paper.questionSpacing, 2);
     paper.lineSpacing = 1.7;
     paper.questionSpacing = 12;
     final restored = ExamPaper.fromJson(paper.toJson());
@@ -44,6 +44,47 @@ void main() {
     paper.questionSpacing = 10;
     final custom = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
     expect(custom, contains('w:before="0" w:after="200" w:line="360" w:lineRule="auto"'));
+  });
+  test('automatic columns and saved overrides preserve item order', () {
+    final paper = bank.create(2, 'final');
+    expect(paper.parts.firstWhere((p) => p.type == 'def').layoutColumns, 3);
+    expect(paper.parts.firstWhere((p) => p.type == 'formula').layoutColumns, 3);
+    final explain = paper.parts.firstWhere((p) => p.type == 'explain');
+    expect(explain.layoutColumns, 2);
+    explain.columns = 1;
+    paper.columnSpacing = 7;
+    final restored = ExamPaper.fromJson(paper.toJson());
+    expect(restored.parts.firstWhere((p) => p.type == 'explain').layoutColumns, 1);
+    expect(restored.columnSpacing, 7);
+    final legacy = paper.toJson()..remove('columnSpacing');
+    expect(ExamPaper.fromJson(legacy).columnSpacing, ExamPaper.defaultColumnSpacing);
+  });
+  test('Word arranges six definitions and formulae in two RTL rows', () {
+    final paper = bank.create(2, 'final');
+    final def = paper.parts.firstWhere((p) => p.type == 'def');
+    final formula = paper.parts.firstWhere((p) => p.type == 'formula');
+    def.items = bank.items.where((q) => q.grade == 2 && q.type == 'def').take(6).toList();
+    formula.items = bank.items.where((q) => q.grade == 2 && q.type == 'formula').take(6).toList();
+    paper.parts = [def, formula];
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    final tables = RegExp(r'<w:tbl>.*?</w:tbl>').allMatches(xml).map((m) => m.group(0)!).toList();
+    expect(tables.length, 2);
+    for (final table in tables) {
+      expect(table, contains('<w:bidiVisual/>'));
+      expect(RegExp(r'<w:tr>').allMatches(table).length, 2);
+      expect(RegExp(r'<w:tc>').allMatches(table).length, 6);
+    }
+    for (var i = 0; i < 6; i++) {
+      expect(tables[0], contains(def.items[i].text));
+      expect(tables[1], contains(formula.items[i].text));
+      if (i > 0) expect(tables[0].indexOf(def.items[i].text), greaterThan(tables[0].indexOf(def.items[i - 1].text)));
+    }
+  });
+  test('PDF supports multi-column questions and answer sheets', () async {
+    final paper = bank.create(2, 'final');
+    bank.generate(paper, random: Random(3));
+    expect(ascii.decode((await ExamExports.pdf(paper)).take(4).toList()), '%PDF');
+    expect(ascii.decode((await ExamExports.pdf(paper, answers: true)).take(4).toList()), '%PDF');
   });
   test('generator respects grade, source and chapter scope without repeated IDs', () {
     for (final grade in [1, 2]) {

@@ -26,30 +26,40 @@ class BankItem {
 }
 
 class ExamPart {
-  ExamPart({required this.type, required this.label, required this.count, required this.marks, required this.items});
+  ExamPart({required this.type, required this.label, required this.count, required this.marks, required this.items, this.columns = 0});
   String type, label;
-  int count, marks;
+  // Zero selects the type-aware automatic layout; otherwise use 1–3 columns.
+  int count, marks, columns;
   List<BankItem> items;
   factory ExamPart.fromJson(Map<String, dynamic> j) => ExamPart(type: j['type'] as String,
     label: j['label'] as String, count: j['count'] as int, marks: j['marks'] as int,
+    columns: ((j['columns'] as num?)?.toInt() ?? 0).clamp(0, 3),
     items: (j['items'] as List).map((x) => BankItem.fromJson(Map<String, dynamic>.from(x as Map))).toList());
-  Map<String, dynamic> toJson() => {'type': type, 'label': label, 'count': count,
+  int get layoutColumns {
+    if (columns >= 1 && columns <= 3) return columns;
+    if (type == 'def' || type == 'formula' || type == 'symbol') return 3;
+    if (items.length == 1) return 1;
+    if (items.any((item) => item.text.length > 110 || item.text.contains('\n'))) return 1;
+    return 2;
+  }
+  Map<String, dynamic> toJson() => {'type': type, 'label': label, 'count': count, 'columns': columns,
     'marks': marks, 'items': items.map((e) => e.toJson()).toList()};
 }
 
 class ExamPaper {
-  static const double compactLineSpacing = 1.2;
-  static const double compactQuestionSpacing = 4;
+  static const double compactLineSpacing = 1.05;
+  static const double compactQuestionSpacing = 2;
+  static const double defaultColumnSpacing = 10;
 
   ExamPaper({required this.id, required this.grade, required this.term, required this.selectedChapters,
     required this.parts, required this.title, this.name = '', this.school = 'إدارة متوسطة',
     this.year = '٢٠٢٥ – ٢٠٢٦', this.duration = 'ساعة ونصف',
     this.note = 'الإجابة عن خمسة أسئلة فقط، لكل سؤال ٢٠ درجة.', this.sourceScope = 'all',
-    this.font = 'Cairo', this.fontSize = 14, this.lineSpacing = compactLineSpacing, this.questionSpacing = compactQuestionSpacing,
+    this.font = 'Cairo', this.fontSize = 14, this.lineSpacing = compactLineSpacing, this.questionSpacing = compactQuestionSpacing, this.columnSpacing = defaultColumnSpacing,
     this.stale = false, this.updated = 0});
   String id, term, title, name, school, year, duration, note, sourceScope, font;
   int grade, updated;
-  double fontSize, lineSpacing, questionSpacing;
+  double fontSize, lineSpacing, questionSpacing, columnSpacing;
   bool stale;
   List<int> selectedChapters;
   List<ExamPart> parts;
@@ -63,12 +73,13 @@ class ExamPaper {
     fontSize: (j['fontSize'] as num?)?.toDouble() ?? 14,
     lineSpacing: (j['lineSpacing'] as num?)?.toDouble() ?? compactLineSpacing,
     questionSpacing: (j['questionSpacing'] as num?)?.toDouble() ?? compactQuestionSpacing,
+    columnSpacing: (j['columnSpacing'] as num?)?.toDouble() ?? defaultColumnSpacing,
     stale: j['stale'] as bool? ?? false, updated: j['updated'] as int? ?? 0);
   Map<String, dynamic> toJson() => {'id': id, 'grade': grade, 'term': term,
     'selectedChapters': selectedChapters, 'parts': parts.map((e) => e.toJson()).toList(),
     'title': title, 'name': name, 'school': school, 'year': year, 'duration': duration, 'note': note,
     'sourceScope': sourceScope, 'font': font, 'fontSize': fontSize, 'lineSpacing': lineSpacing,
-    'questionSpacing': questionSpacing, 'stale': stale, 'updated': updated};
+    'questionSpacing': questionSpacing, 'columnSpacing': columnSpacing, 'stale': stale, 'updated': updated};
   ExamPaper copy() => ExamPaper.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>);
 }
 

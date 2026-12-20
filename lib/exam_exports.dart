@@ -23,17 +23,31 @@ class ExamExports {
     pw.Text text(String value, {bool strong = false, double? size, pw.TextAlign align = pw.TextAlign.right}) => pw.Text(
       value, textDirection: pw.TextDirection.rtl, textAlign: align,
       style: pw.TextStyle(font: strong ? bold : regular, fontSize: size ?? paper.fontSize, lineSpacing: (paper.lineSpacing - 1) * paper.fontSize));
-    pw.Widget part(ExamPart p) => pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
-      pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-        pw.Text('(${p.marks} درجات)', style: pw.TextStyle(font: bold, fontSize: paper.fontSize), textDirection: pw.TextDirection.rtl),
-        pw.SizedBox(width: 12), pw.Expanded(child: text(p.label, strong: true)),
-      ]),
-      for (var i = 0; i < p.items.length; i++) ...[
-        text('${i + 1}- ${p.items[i].text}'),
-        if (answers) text('الإجابة: ${p.items[i].answer}', size: paper.fontSize - 1),
-      ],
-      if (p.items.length < p.count) text('[تنبيه: البنود المتاحة ${p.items.length} من ${p.count}]', size: paper.fontSize - 2),
-    ]);
+    pw.Widget part(ExamPart p) {
+      final columns = p.layoutColumns;
+      pw.Widget itemCell(int index) => pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+        children: [
+          text('${index + 1}- ${p.items[index].text}'),
+          if (answers) text('الإجابة: ${p.items[index].answer}', size: paper.fontSize - 1),
+        ],
+      );
+      return pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
+        pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+          pw.Text('(${p.marks} درجات)', style: pw.TextStyle(font: bold, fontSize: paper.fontSize), textDirection: pw.TextDirection.rtl),
+          pw.SizedBox(width: 12), pw.Expanded(child: text(p.label, strong: true)),
+        ]),
+        for (var first = 0; first < p.items.length; first += columns)
+          pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+            // PDF rows are LTR, so reverse the cells to place item 1 at the right.
+            for (var column = columns - 1; column >= 0; column--) ...[
+              pw.Expanded(child: first + column < p.items.length ? itemCell(first + column) : pw.SizedBox()),
+              if (column > 0) pw.SizedBox(width: paper.columnSpacing.clamp(0, 24).toDouble()),
+            ],
+          ]),
+        if (p.items.length < p.count) text('[تنبيه: البنود المتاحة ${p.items.length} من ${p.count}]', size: paper.fontSize - 2),
+      ]);
+    }
     doc.addPage(pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.symmetric(horizontal: 38, vertical: 35),
@@ -87,18 +101,40 @@ class ExamExports {
       para('الصف: ${gradeNames[paper.grade]}     المادة: الكيمياء     الوقت: ${paper.duration}'),
       para('للعام الدراسي ${paper.year}     الدور الأول'), para('ملاحظة: ${paper.note}', bold: true),
     ];
+    // Fixed-width RTL tables retain the same column order in Word and PDF.
     for (var i = 0; i < paper.parts.length; i += 2) {
-      final lines = <MapEntry<String, bool>>[];
-      for (final part in paper.parts.skip(i).take(2)) {
-        lines.add(MapEntry('${part.label} (${part.marks} درجات)', true));
-        for (var n = 0; n < part.items.length; n++) {
-          lines.add(MapEntry('${n + 1}- ${part.items[n].text}', false));
-          if (answers) lines.add(MapEntry('الإجابة: ${part.items[n].answer}', false));
+      for (var partIndex = i; partIndex < i + 2 && partIndex < paper.parts.length; partIndex++) {
+        final part = paper.parts[partIndex];
+        final columns = part.layoutColumns;
+        final endQuestion = partIndex == i + 1 || partIndex == paper.parts.length - 1;
+        final hasShortage = part.items.length < part.count;
+        body.add(para('${part.label} (${part.marks} درجات)', bold: true, keep: part.items.isNotEmpty || hasShortage));
+        if (part.items.isNotEmpty) {
+          final cellWidth = 10386 ~/ columns;
+          final gap = (paper.columnSpacing.clamp(0, 24) * 10).round();
+          final rows = <String>[];
+          for (var first = 0; first < part.items.length; first += columns) {
+            final cells = <String>[];
+            for (var col = 0; col < columns; col++) {
+              final index = first + col;
+              final lastRow = first + columns >= part.items.length;
+              final addSpacing = endQuestion && !hasShortage && lastRow;
+              final content = index < part.items.length
+                ? para('${index + 1}- ${part.items[index].text}', endQuestion: addSpacing && !answers)
+                  + (answers ? para('الإجابة: ${part.items[index].answer}', endQuestion: addSpacing) : '')
+                : para('', endQuestion: addSpacing);
+              cells.add('<w:tc><w:tcPr><w:tcW w:w="$cellWidth" w:type="dxa"/></w:tcPr>$content</w:tc>');
+            }
+            rows.add('<w:tr>${cells.join()}</w:tr>');
+          }
+          body.add('<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="10386" w:type="dxa"/>'
+            '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="$gap" w:type="dxa"/>'
+            '<w:right w:w="$gap" w:type="dxa"/></w:tblCellMar></w:tblPr>'
+            '<w:tblGrid>${List.filled(columns, '<w:gridCol w:w="$cellWidth"/>').join()}</w:tblGrid>${rows.join()}</w:tbl>');
         }
-        if (part.items.length < part.count) lines.add(MapEntry('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', false));
-      }
-      for (var n = 0; n < lines.length; n++) {
-        body.add(para(lines[n].key, bold: lines[n].value, keep: n < lines.length - 1, endQuestion: n == lines.length - 1));
+        if (hasShortage) {
+          body.add(para('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', endQuestion: endQuestion));
+        }
       }
     }
     body.add(para('مع تمنياتنا لكم بالنجاح والتوفيق', bold: true));
