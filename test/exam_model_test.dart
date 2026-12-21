@@ -143,7 +143,9 @@ void main() {
     for (final answers in [false, true]) {
       final bytes = await ExamExports.pdf(paper, answers: answers);
       final content = ascii.decode(bytes, allowInvalid: true);
-      final pages = RegExp(r'/Type /Page\b').allMatches(content).length;
+      // PDF name tokens are self-delimiting: package:pdf writes /Type/Page
+      // with no space, and a word boundary still excludes the /Pages tree object.
+      final pages = RegExp(r'/Type\s*/Page\b').allMatches(content).length;
       expect(pages, 1, reason: 'answers=$answers must stay on one sheet');
     }
   });

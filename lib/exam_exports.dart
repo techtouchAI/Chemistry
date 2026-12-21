@@ -140,7 +140,9 @@ class ExamExports {
       }
       countPara('مع تمنياتنا لكم بالنجاح والتوفيق', 10386, 0);
       if (est > avail * 0.96) {
-        fittedSize = (fs * avail * 0.96 / est).clamp(6.0, fs).toDouble();
+        // The sheet rule never shrinks below 7pt, matching the web exporter
+        // (examDocxFitFontSize) and keeping the printout readable.
+        fittedSize = (fs * avail * 0.96 / est).clamp(7.0, fs).toDouble();
       }
     }
     String run(String value, bool ltr, bool bold) => '<w:r><w:rPr>${ltr ? '<w:rtl w:val="0"/>' : '<w:rtl/>'}'
