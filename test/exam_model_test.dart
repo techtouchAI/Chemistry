@@ -137,17 +137,25 @@ void main() {
   });
 
 
-  test('PDF keeps the whole paper on a single A4 page', () async {
+  test('PDF keeps the questions sheet on a single A4 page', () async {
     final paper = bank.create(1, 'final');
     bank.generate(paper, random: Random(4));
-    for (final answers in [false, true]) {
-      final bytes = await ExamExports.pdf(paper, answers: answers);
-      final content = ascii.decode(bytes, allowInvalid: true);
-      // PDF name tokens are self-delimiting: package:pdf writes /Type/Page
-      // with no space, and a word boundary still excludes the /Pages tree object.
-      final pages = RegExp(r'/Type\s*/Page\b').allMatches(content).length;
-      expect(pages, 1, reason: 'answers=$answers must stay on one sheet');
-    }
+    final bytes = await ExamExports.pdf(paper);
+    final content = ascii.decode(bytes, allowInvalid: true);
+    // PDF name tokens are self-delimiting: package:pdf writes /Type/Page
+    // with no space, and a word boundary still excludes the /Pages tree object.
+    final pages = RegExp(r'/Type\s*/Page\b').allMatches(content).length;
+    expect(pages, 1, reason: 'the questions sheet must stay on one sheet');
+  });
+
+  test('PDF lets the answers edition flow onto extra sheets without forcing', () async {
+    final paper = bank.create(1, 'final');
+    bank.generate(paper, random: Random(4));
+    final bytes = await ExamExports.pdf(paper, answers: true);
+    final content = ascii.decode(bytes, allowInvalid: true);
+    final pages = RegExp(r'/Type\s*/Page\b').allMatches(content).length;
+    expect(pages, greaterThanOrEqualTo(2),
+      reason: 'answers are never compressed onto one sheet — they flow naturally');
   });
 
   test('Word shrinks the font when the paper would overflow one page', () {
@@ -164,6 +172,11 @@ void main() {
     expect(size, greaterThanOrEqualTo(14)); // never below 7pt
     // Spacing attributes stay untouched so line/question settings remain exact.
     expect(xml, contains('w:line="${(paper.lineSpacing.clamp(1, 2) * 240).round()}"'));
+    // The answers edition is never forced onto one page («دون اجبار»): the
+    // configured font is kept and the content flows onto extra sheets.
+    final xmlAnswers = utf8.decode(ExamExports.docx(paper, answers: true), allowMalformed: true);
+    final sizeAnswers = int.parse(RegExp(r'<w:sz w:val="(\d+)"').firstMatch(xmlAnswers)!.group(1)!);
+    expect(sizeAnswers, (paper.fontSize * 2).round());
   });
 
 }

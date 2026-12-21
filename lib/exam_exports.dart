@@ -20,68 +20,106 @@ class ExamExports {
     final regular = pw.Font.ttf(await rootBundle.load('assets/$family-Regular.ttf'));
     final bold = pw.Font.ttf(await rootBundle.load('assets/$family-Bold.ttf'));
     final symbols = pw.Font.ttf(await rootBundle.load('assets/DejaVuSans.ttf'));
-    final doc = pw.Document(theme: pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: [symbols]));
-    pw.Text text(String value, {bool strong = false, double? size, pw.TextAlign align = pw.TextAlign.right}) => pw.Text(
+    final theme = pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: [symbols]);
+    final doc = pw.Document(theme: theme);
+    pw.Text text(String value, {bool strong = false, double? size, double scale = 1, pw.TextAlign align = pw.TextAlign.right}) => pw.Text(
       value, textDirection: pw.TextDirection.rtl, textAlign: align,
-      style: pw.TextStyle(font: strong ? bold : regular, fontSize: size ?? paper.fontSize, lineSpacing: (paper.lineSpacing - 1).clamp(0, 1) * paper.fontSize));
-    pw.Widget part(ExamPart p) {
-      final columns = p.layoutColumns;
-      pw.Widget itemCell(int index) => pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-        children: [
-          text('${index + 1}- ${p.items[index].text}'),
-          if (answers) text('الإجابة: ${p.items[index].answer}', size: paper.fontSize - 1),
-        ],
-      );
-      return pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
-        pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-          pw.Text('(${p.marks} درجات)', style: pw.TextStyle(font: bold, fontSize: paper.fontSize), textDirection: pw.TextDirection.rtl),
-          pw.SizedBox(width: 12), pw.Expanded(child: text(p.label, strong: true)),
-        ]),
-        for (var first = 0; first < p.items.length; first += columns)
-          pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+      style: pw.TextStyle(
+        font: strong ? bold : regular,
+        fontSize: (size ?? paper.fontSize) * scale,
+        lineSpacing: (paper.lineSpacing - 1).clamp(0, 1) * paper.fontSize * scale));
+    // The sheet is laid out at its FULL width — the type wraps edge to edge, so
+    // no side gap is ever left — and any fitting shrinks the type and the gaps
+    // by ONE uniform scale, keeping the proportions intact (no distortion).
+    // This mirrors the web exporter's examFitOnePage rule.
+    List<pw.Widget> blocks(double scale) {
+      final gap = paper.columnSpacing.clamp(0, 24).toDouble() * scale;
+      final questionGap = paper.questionSpacing.clamp(0, 24).toDouble() * scale;
+      void addPart(List<pw.Widget> out, ExamPart p) {
+        final columns = p.layoutColumns;
+        pw.Widget itemCell(int index) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+          children: [
+            text('${index + 1}- ${p.items[index].text}', scale: scale),
+            if (answers) text('الإجابة: ${p.items[index].answer}', size: paper.fontSize - 1, scale: scale),
+          ],
+        );
+        out.add(pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+          pw.Text('(${p.marks} درجات)', style: pw.TextStyle(font: bold, fontSize: paper.fontSize * scale), textDirection: pw.TextDirection.rtl),
+          pw.SizedBox(width: 12 * scale), pw.Expanded(child: text(p.label, strong: true, scale: scale)),
+        ]));
+        for (var first = 0; first < p.items.length; first += columns) {
+          out.add(pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
             // PDF rows are LTR, so reverse the cells to place item 1 at the right.
             for (var column = columns - 1; column >= 0; column--) ...[
               pw.Expanded(child: first + column < p.items.length ? itemCell(first + column) : pw.SizedBox()),
-              if (column > 0) pw.SizedBox(width: paper.columnSpacing.clamp(0, 24).toDouble()),
+              if (column > 0) pw.SizedBox(width: gap),
             ],
-          ]),
-        if (p.items.length < p.count) text('[تنبيه: البنود المتاحة ${p.items.length} من ${p.count}]', size: paper.fontSize - 2),
-      ]);
-    }
-    // Single-sheet rule: the whole paper must fit on ONE A4 page. The content
-    // is laid out at its natural size and scaled down (only when needed) to
-    // fit the page, so nothing is ever pushed to a second sheet.
-    final contentWidth = PdfPageFormat.a4.width - 76;
-    doc.addPage(pw.Page(
-      pageFormat: PdfPageFormat.a4,
-      margin: const pw.EdgeInsets.symmetric(horizontal: 38, vertical: 35),
-      build: (context) => pw.FittedBox(
-        fit: pw.BoxFit.scaleDown,
-        alignment: pw.Alignment.topCenter,
-        child: pw.SizedBox(
-          width: contentWidth,
-          child: pw.Column(mainAxisSize: pw.MainAxisSize.min, crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
+          ]));
+        }
+        if (p.items.length < p.count) {
+          out.add(text('[تنبيه: البنود المتاحة ${p.items.length} من ${p.count}]', size: paper.fontSize - 2, scale: scale));
+        }
+      }
+      final out = <pw.Widget>[
         pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
-          pw.Expanded(child: text('الصف: ${gradeNames[paper.grade]}\nالمادة: الكيمياء\nالوقت: ${paper.duration}', strong: true)),
-          pw.Expanded(flex: 2, child: text('${paper.title}\nللعام الدراسي ${paper.year}\nالدور الأول', strong: true, align: pw.TextAlign.center)),
-          pw.Expanded(child: text(paper.school, strong: true)),
+          pw.Expanded(child: text('الصف: ${gradeNames[paper.grade]}\nالمادة: الكيمياء\nالوقت: ${paper.duration}', strong: true, scale: scale)),
+          pw.Expanded(flex: 2, child: text('${paper.title}\nللعام الدراسي ${paper.year}\nالدور الأول', strong: true, align: pw.TextAlign.center, scale: scale)),
+          pw.Expanded(child: text(paper.school, strong: true, scale: scale)),
         ]),
         pw.Divider(thickness: 1.4),
-        pw.Padding(padding: const pw.EdgeInsets.symmetric(vertical: 4), child: text('ملاحظة: ${paper.note}', strong: true, align: pw.TextAlign.center)),
-        for (var i = 0; i < paper.parts.length; i += 2)
-          // A non-spanning container keeps the two parts of a question together.
-          pw.Container(margin: pw.EdgeInsets.only(bottom: paper.questionSpacing),
-            decoration: const pw.BoxDecoration(border: pw.Border(bottom: pw.BorderSide(width: 1))),
-            child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
-              part(paper.parts[i]),
-              if (i + 1 < paper.parts.length) part(paper.parts[i + 1]),
-            ])),
-        pw.SizedBox(height: 6), text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center),
-          ],
-        ),
-      ),
-    )));
+        pw.Padding(padding: pw.EdgeInsets.symmetric(vertical: 4 * scale), child: text('ملاحظة: ${paper.note}', strong: true, align: pw.TextAlign.center, scale: scale)),
+      ];
+      for (var i = 0; i < paper.parts.length; i += 2) {
+        // The two parts of a question share one closing rule, as in the source sheet.
+        addPart(out, paper.parts[i]);
+        if (i + 1 < paper.parts.length) addPart(out, paper.parts[i + 1]);
+        out.add(pw.Container(height: 1, margin: pw.EdgeInsets.only(bottom: questionGap), color: PdfColors.black));
+      }
+      out.add(pw.SizedBox(height: 6 * scale));
+      out.add(text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center, scale: scale));
+      return out;
+    }
+    const pageFormat = PdfPageFormat.a4;
+    const margin = pw.EdgeInsets.symmetric(horizontal: 38, vertical: 35);
+    // A spanning Column inside MultiPage paginates exactly, so the very same
+    // layout measures the fit and renders the final document.
+    pw.Page sheet(double scale) => pw.MultiPage(
+      pageFormat: pageFormat,
+      margin: margin,
+      maxPages: 100,
+      build: (_) => [
+        pw.Column(mainAxisSize: pw.MainAxisSize.min, crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: blocks(scale)),
+      ],
+    );
+    Future<int> pageCount(double scale) async {
+      final probe = pw.Document(theme: theme);
+      probe.addPage(sheet(scale));
+      final bytes = await probe.save();
+      return RegExp(r'/Type\s*/Page\b').allMatches(ascii.decode(bytes, allowInvalid: true)).length;
+    }
+    var scale = 1.0;
+    // Questions-only sheets must land on ONE A4 page: probe the real layout and
+    // lower the uniform scale until the paper fits. With answers the paper is
+    // never forced («دون اجبار») — the configured size is kept and the content
+    // flows onto as many sheets as it needs, answer under each item.
+    if (!answers && await pageCount(1) > 1) {
+      // 7pt is the readability floor shared with the Word and web exporters:
+      // a paper that still overflows keeps a readable size and flows to a next
+      // sheet instead of being distorted below it.
+      final floor = (7.0 / paper.fontSize).clamp(0.05, 1.0);
+      if (await pageCount(floor) > 1) {
+        scale = floor;
+      } else {
+        var low = floor, high = 1.0;
+        for (var i = 0; i < 7; i++) {
+          final mid = (low + high) / 2;
+          if (await pageCount(mid) == 1) { low = mid; } else { high = mid; }
+        }
+        scale = low;
+      }
+    }
+    doc.addPage(sheet(scale));
     return doc.save();
   }
 
@@ -90,11 +128,13 @@ class ExamExports {
     final font = paper.font == 'Amiri' ? 'Amiri' : 'Cairo';
     // Formulae have their own LTR runs so Word does not reverse parentheses.
     final formula = RegExp(r'(?:pH|(?:[0-9]+)?(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*(?:(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*)*)(?:\s*(?:\+|→|⇌|=)\s*(?:[0-9]+)?(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*(?:(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*)*)*');
-    // Single-sheet rule for Word too: estimate the printed height and shrink
-    // the font (spacing attributes stay untouched) until the paper fits one
-    // A4 page. 1pt = 20 twips; Arabic text averages ~0.52em per character.
+    // Single-sheet rule for the questions sheet in Word too: estimate the
+    // printed height and shrink the font (spacing attributes stay untouched)
+    // until the paper fits one A4 page. 1pt = 20 twips; Arabic text averages
+    // ~0.52em per character. The answers edition is never forced onto one page
+    // («دون اجبار»): it keeps the configured font and flows onto extra sheets.
     var fittedSize = paper.fontSize;
-    {
+    if (!answers) {
       const avail = 16838 - 1400; // A4 height minus 700-twip top/bottom margins
       final fs = paper.fontSize;
       final lineTwips = 24 * fs * paper.lineSpacing.clamp(1, 2).toDouble();

@@ -37,9 +37,12 @@ function examRerender(){render()}
 function examReplace(i,j){let slot=examSession.slots[i],used=examSession.slots.flatMap(s=>s.items.map(q=>q.id)),usedText=new Set(examSession.slots.flatMap(s=>s.items.map(q=>examNormalizeText(q.text)))),pool=examEligible(slot.type,used).filter(q=>!usedText.has(examNormalizeText(q.text)));if(!pool.length){alert('لا يوجد بديل آخر من النوع نفسه داخل الفصول المحددة.');return}examChange(()=>{slot.items[j]={...pool[Math.floor(Math.random()*pool.length)]}});examRerender()}
 // Estimate the printed height of the Word sheet and shrink the font so the
 // whole exam stays on ONE A4 page (Word cannot auto-fit like the PDF export).
-// Pure: takes the paper object only, so tests can call it directly.
+// The answers edition is never forced («دون اجبار»): it keeps the configured
+// font and flows onto extra sheets. Pure: takes the paper object only, so
+// tests can call it directly.
 function examDocxFitFontSize(p){
   const fs=+p.fontSize||16;
+  if(examShowAnswers)return fs;
   const lineTwips=24*fs; // ~1.2em single-spaced line in twips (1pt = 20 twips)
   const cpl=Math.max(14,Math.floor(10206/(0.52*fs*20))); // A4 content width in chars
   const wrap=text=>Math.max(1,Math.ceil(String(text||'').length/cpl));
@@ -87,6 +90,18 @@ function examSchedulePagination(){
 function examRebuildPages(){let root=document.getElementById('exam-preview-paper');if(!root)return;root.innerHTML=examPaperHTML();examPaginate()}
 function examContentHeight(page){const last=page.lastElementChild;return last?last.offsetTop+last.offsetHeight:0}
 function examAvailHeight(page){const bottom=parseFloat(getComputedStyle(page).paddingBottom)||0;return page.clientHeight-bottom+1}
+// Pack measured blocks into A4 pages of the given height (pure — unit-tested).
+// Natural flow for the answers edition: nothing is compressed or forced onto
+// one sheet; blocks keep their order and land on as many pages as they need.
+function examPackPages(heights,avail){
+  const pages=[];let current=[],used=0;
+  for(let i=0;i<heights.length;i++){
+    if(current.length&&used+heights[i]>avail){pages.push(current);current=[];used=0}
+    current.push(i);used+=heights[i];
+  }
+  if(current.length)pages.push(current);
+  return pages.length?pages:[[]];
+}
 function examShrinkToFit(measure){
   let scale=1;
   for(let i=0;i<10;i++){
@@ -114,12 +129,29 @@ function examPaginate(){
   const root=document.getElementById('exam-preview-paper');if(!root)return;
   const original=root.querySelector('.exam-page');if(!original)return;
   root.dataset.paginated='yes';
-  // Never split across pages: drop any extra pages and fit the remaining one.
   Array.from(root.children).forEach(node=>{if(node!==original&&node.classList.contains('exam-page'))node.remove()});
   original.classList.remove('exam-oversized');
-  const scale=examFitOnePage(original);
-  const print=document.querySelector('.exam-print-only');if(print)print.replaceChildren(original.cloneNode(true));
   const status=document.getElementById('exam-page-status');
+  const print=document.querySelector('.exam-print-only');
+  if(examShowAnswers){
+    // Questions and answers: the answer stays under its item and the content
+    // flows onto as many sheets as it needs — «دون اجبار» (never compressed).
+    const avail=examAvailHeight(original);
+    const blocks=Array.from(original.children);
+    const groups=examPackPages(blocks.map(el=>el.offsetHeight),avail);
+    blocks.forEach(el=>el.remove());
+    groups.forEach((group,i)=>{
+      const page=i===0?original:original.cloneNode(false);
+      group.forEach(index=>page.appendChild(blocks[index]));
+      if(i>0)root.appendChild(page);
+    });
+    if(print)print.replaceChildren(...Array.from(root.querySelectorAll(':scope > .exam-page')).map(page=>page.cloneNode(true)));
+    if(status)status.textContent=`${groups.length===1?'صفحة واحدة':groups.length+' صفحات'} A4 · ترتيب طبيعي دون ضغط`;
+    return;
+  }
+  // Questions only: never split across pages — fit the whole sheet in one.
+  const scale=examFitOnePage(original);
+  if(print)print.replaceChildren(original.cloneNode(true));
   const shrink=scale<0.995?' · تم تصغير التخطيط ليقع كل المحتوى في ورقة واحدة.':'';
   const oversized=original.classList.contains('exam-oversized');
   if(status)status.textContent=`1 صفحة A4${shrink}${oversized?' · تنبيه: المحتوى أطول من ورقة واحدة حتى بعد التصغير.':''}`;
