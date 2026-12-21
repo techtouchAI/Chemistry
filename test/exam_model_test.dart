@@ -136,4 +136,32 @@ void main() {
     controller.dispose(); imported.dispose();
   });
 
+
+  test('PDF keeps the whole paper on a single A4 page', () async {
+    final paper = bank.create(1, 'final');
+    bank.generate(paper, random: Random(4));
+    for (final answers in [false, true]) {
+      final bytes = await ExamExports.pdf(paper, answers: answers);
+      final content = ascii.decode(bytes, allowInvalid: true);
+      final pages = RegExp(r'/Type /Page\b').allMatches(content).length;
+      expect(pages, 1, reason: 'answers=$answers must stay on one sheet');
+    }
+  });
+
+  test('Word shrinks the font when the paper would overflow one page', () {
+    final paper = bank.create(1, 'final');
+    paper.parts[0].count = 20;
+    paper.parts[0].items = List.generate(20, (i) => BankItem(
+      id: 'overflow-$i', grade: 1, type: paper.parts[0].type, chapter: 1, page: 1,
+      text: 'سؤال طويل جدا يتجاوز مساحة الورقة الواحدة ويكرر الوصف مرارا حتى يضطر المخرج لتصغير الخط $i',
+      answer: 'إجابة مطولة تحتاج إلى أكثر من سطر عند الطباعة في ورقة وورد $i',
+      source: 'اختبار', sourceKind: 'custom'));
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    final size = int.parse(RegExp(r'<w:sz w:val="(\d+)"').firstMatch(xml)!.group(1)!);
+    expect(size, lessThan((paper.fontSize * 2).round()));
+    expect(size, greaterThanOrEqualTo(14)); // never below 7pt
+    // Spacing attributes stay untouched so line/question settings remain exact.
+    expect(xml, contains('w:line="${(paper.lineSpacing.clamp(1, 2) * 240).round()}"'));
+  });
+
 }

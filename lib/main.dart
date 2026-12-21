@@ -305,7 +305,18 @@ class _ComposerScreenState extends State<ComposerScreen> {
       ])),
       actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
         FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))])));
-    if (result == true) c.edit((paper) { paper.parts[index].label = title.text; paper.parts[index].marks = (int.tryParse(marks.text) ?? part.marks).clamp(0, 100).toInt(); paper.parts[index].columns = columns; });
+    if (result == true) {
+      // Editing the wording of a part that already contains items asks first.
+      var apply = true;
+      if (part.items.isNotEmpty && title.text.trim() != part.label) {
+        apply = await showEditorDialog<bool>(context, (ctx) => AlertDialog(
+          title: const Text('تأكيد تعديل المنطوق'),
+          content: Text('تحتوي هذه الفقرة على ${part.items.length} بند. تعديل المنطوق قد يؤثر على محتواها. هل تريد تعديل المنطوق؟'),
+          actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('متابعة التعديل'))])) ?? false;
+      }
+      if (apply) c.edit((paper) { paper.parts[index].label = title.text; paper.parts[index].marks = (int.tryParse(marks.text) ?? part.marks).clamp(0, 100).toInt(); paper.parts[index].columns = columns; });
+    }
     title.dispose(); marks.dispose();
   }
 
@@ -364,12 +375,11 @@ class _ComposerScreenState extends State<ComposerScreen> {
   ]);
 }
 
-void openSource(BuildContext context, BankItem item) {
+Future<void> openSource(BuildContext context, BankItem item) async {
   if (item.page <= 0 || item.sourceKind == 'custom') {
     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('هذا بند يدوي بلا صفحة مصدر.')));
     return;
   }
-  const excerptPages = <int, int>{5: 0, 10: 1, 20: 2, 40: 3, 50: 4, 60: 5, 70: 6, 80: 7};
   final isHandout = item.sourceKind == 'handout';
   final String path;
   final int page;
@@ -381,12 +391,14 @@ void openSource(BuildContext context, BankItem item) {
     page = item.page - 1;
   } else {
     path = 'assets/handout-g2-excerpts.pdf';
-    final mapped = excerptPages[item.page];
-    if (mapped == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('صفحة الملزمة غير موجودة في المقتطف المرفق.')));
+    final raw = await rootBundle.loadString('assets/content/handout-g2-excerpt-map.json');
+    final map = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+    final mapped = map['${item.page}'];
+    if (mapped is! num) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('صفحة الملزمة غير موجودة في المقتطف المرفق؛ جدّد المقتطف عبر tools/prepare_handout.py.')));
       return;
     }
-    page = mapped;
+    page = mapped.toInt();
   }
   Navigator.push(context, MaterialPageRoute<void>(builder: (_) => Scaffold(
     appBar: AppBar(title: Text('${item.source} · صفحة PDF ${item.page}')),

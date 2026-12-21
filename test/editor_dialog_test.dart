@@ -82,4 +82,62 @@ void main() {
     expect(finished, isTrue);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('editing the wording of a part that contains items asks first', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final controller = ExamController(
+      bank,
+      await SharedPreferences.getInstance(),
+    )..create(2, 'final');
+    final part = controller.current!.parts.first;
+    part.items.add(BankItem(id: 'confirm-1', grade: 2, type: part.type, chapter: 1,
+      page: 1, text: 'بند تجريبي', answer: 'إجابة', source: 'اختبار', sourceKind: 'custom'));
+    await tester.pumpWidget(MaterialApp(
+      builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
+      home: ComposerScreen(controller: controller),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    final tile = find.text(part.label).first;
+    await tester.scrollUntilVisible(tile, 350, scrollable: find.descendant(
+      of: find.byType(ListView).first, matching: find.byType(Scrollable)).first);
+    await tester.tap(tile);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    final editButton = find.text('تعديل عنوان الفقرة ودرجاتها');
+    await tester.ensureVisible(editButton);
+    await tester.tap(editButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    final field = find.widgetWithText(TextField, 'التعليمات');
+    await tester.enterText(field, 'منطوق جديد للاختبار');
+    await tester.tap(find.text('حفظ').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    // The confirmation appears because the part contains an item.
+    expect(find.text('تأكيد تعديل المنطوق'), findsOneWidget);
+    await tester.tap(find.text('إلغاء'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    expect(controller.current!.parts.first.label, part.label);
+    expect(tester.takeException(), isNull);
+    // Try again and confirm: the wording change is applied.
+    await tester.tap(find.text('تعديل عنوان الفقرة ودرجاتها'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    await tester.enterText(find.widgetWithText(TextField, 'التعليمات'), 'منطوق جديد للاختبار');
+    await tester.tap(find.text('حفظ').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    await tester.tap(find.text('متابعة التعديل'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    expect(controller.current!.parts.first.label, 'منطوق جديد للاختبار');
+    // Changing only the marks asks nothing and saves directly.
+    await tester.tap(find.text('تعديل عنوان الفقرة ودرجاتها'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    await tester.enterText(find.widgetWithText(TextField, 'الدرجات'), '25');
+    await tester.tap(find.text('حفظ').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    expect(find.text('تأكيد تعديل المنطوق'), findsNothing);
+    expect(controller.current!.parts.first.marks, 25);
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
 }
