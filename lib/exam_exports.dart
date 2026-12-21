@@ -22,6 +22,9 @@ class ExamExports {
     final symbols = pw.Font.ttf(await rootBundle.load('assets/DejaVuSans.ttf'));
     final theme = pw.ThemeData.withFont(base: regular, bold: bold, fontFallback: [symbols]);
     final doc = pw.Document(theme: theme);
+    const pageFormat = PdfPageFormat.a4;
+    const margin = pw.EdgeInsets.symmetric(horizontal: 38, vertical: 35);
+    final contentWidth = pageFormat.width - margin.horizontal;
     pw.Text text(String value, {bool strong = false, double? size, double scale = 1, pw.TextAlign align = pw.TextAlign.right}) => pw.Text(
       value, textDirection: pw.TextDirection.rtl, textAlign: align,
       style: pw.TextStyle(
@@ -80,8 +83,20 @@ class ExamExports {
       out.add(text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center, scale: scale));
       return out;
     }
-    const pageFormat = PdfPageFormat.a4;
-    const margin = pw.EdgeInsets.symmetric(horizontal: 38, vertical: 35);
+    // dart_pdf can only break BETWEEN blocks, so a block taller than the sheet
+    // would stall the flow forever. Every block is therefore capped at the
+    // sheet's content height: ordinary blocks are untouched (scale 1) and an
+    // over-long one shrinks uniformly inside its own block — never distorted
+    // and never able to break pagination.
+    final maxBlockHeight = pageFormat.height - margin.vertical - 1;
+    pw.Widget guarded(pw.Widget block) => pw.Container(
+      constraints: pw.BoxConstraints(maxHeight: maxBlockHeight),
+      child: pw.FittedBox(
+        fit: pw.BoxFit.scaleDown,
+        alignment: pw.Alignment.topCenter,
+        child: pw.SizedBox(width: contentWidth, child: block),
+      ),
+    );
     // A spanning Column inside MultiPage paginates exactly, so the very same
     // layout measures the fit and renders the final document.
     pw.Page sheet(double scale) => pw.MultiPage(
@@ -89,7 +104,11 @@ class ExamExports {
       margin: margin,
       maxPages: 100,
       build: (_) => [
-        pw.Column(mainAxisSize: pw.MainAxisSize.min, crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: blocks(scale)),
+        pw.Column(
+          mainAxisSize: pw.MainAxisSize.min,
+          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+          children: [for (final block in blocks(scale)) guarded(block)],
+        ),
       ],
     );
     Future<int> pageCount(double scale) async {
