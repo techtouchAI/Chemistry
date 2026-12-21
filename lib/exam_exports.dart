@@ -49,11 +49,19 @@ class ExamExports {
         if (p.items.length < p.count) text('[تنبيه: البنود المتاحة ${p.items.length} من ${p.count}]', size: paper.fontSize - 2),
       ]);
     }
-    doc.addPage(pw.MultiPage(
+    // Single-sheet rule: the whole paper must fit on ONE A4 page. The content
+    // is laid out at its natural size and scaled down (only when needed) to
+    // fit the page, so nothing is ever pushed to a second sheet.
+    final contentWidth = PdfPageFormat.a4.width - 76;
+    doc.addPage(pw.Page(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.symmetric(horizontal: 38, vertical: 35),
-      maxPages: 50,
-      build: (context) => [
+      build: (context) => pw.FittedBox(
+        fit: pw.BoxFit.scaleDown,
+        alignment: pw.Alignment.topCenter,
+        child: pw.SizedBox(
+          width: contentWidth,
+          child: pw.Column(mainAxisSize: pw.MainAxisSize.min, crossAxisAlignment: pw.CrossAxisAlignment.stretch, children: [
         pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
           pw.Expanded(child: text('الصف: ${gradeNames[paper.grade]}\nالمادة: الكيمياء\nالوقت: ${paper.duration}', strong: true)),
           pw.Expanded(flex: 2, child: text('${paper.title}\nللعام الدراسي ${paper.year}\nالدور الأول', strong: true, align: pw.TextAlign.center)),
@@ -70,8 +78,10 @@ class ExamExports {
               if (i + 1 < paper.parts.length) part(paper.parts[i + 1]),
             ])),
         pw.SizedBox(height: 6), text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center),
-      ],
-    ));
+          ],
+        ),
+      ),
+    )));
     return doc.save();
   }
 
@@ -80,10 +90,63 @@ class ExamExports {
     final font = paper.font == 'Amiri' ? 'Amiri' : 'Cairo';
     // Formulae have their own LTR runs so Word does not reverse parentheses.
     final formula = RegExp(r'(?:pH|(?:[0-9]+)?(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*(?:(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*)*)(?:\s*(?:\+|→|⇌|=)\s*(?:[0-9]+)?(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*(?:(?:[A-Z][a-z]?|\([A-Z][A-Za-z]*\))[₀-₉0-9⁺⁻]*)*)*');
+    // Single-sheet rule for Word too: estimate the printed height and shrink
+    // the font (spacing attributes stay untouched) until the paper fits one
+    // A4 page. 1pt = 20 twips; Arabic text averages ~0.52em per character.
+    var fittedSize = paper.fontSize;
+    {
+      const avail = 16838 - 1400; // A4 height minus 700-twip top/bottom margins
+      final fs = paper.fontSize;
+      final lineTwips = 24 * fs * paper.lineSpacing.clamp(1, 2).toDouble();
+      var est = 0.0;
+      int wrap(double widthTwips, String value) {
+        final cpl = (widthTwips / (0.52 * fs * 20)).floor().clamp(14, 400);
+        return (value.length / cpl).ceil().clamp(1, 50);
+      }
+      void countPara(String value, double widthTwips, double afterTwips) {
+        est += wrap(widthTwips, value) * lineTwips + afterTwips;
+      }
+      countPara(paper.school, 10386, 0);
+      countPara(paper.title, 10386, 0);
+      countPara('الصف: ${gradeNames[paper.grade]}     المادة: الكيمياء     الوقت: ${paper.duration}', 10386, 0);
+      countPara('للعام الدراسي ${paper.year}     الدور الأول', 10386, 0);
+      countPara('ملاحظة: ${paper.note}', 10386, 0);
+      for (var i = 0; i < paper.parts.length; i += 2) {
+        for (var partIndex = i; partIndex < i + 2 && partIndex < paper.parts.length; partIndex++) {
+          final part = paper.parts[partIndex];
+          final columns = part.layoutColumns;
+          final endQuestion = partIndex == i + 1 || partIndex == paper.parts.length - 1;
+          final hasShortage = part.items.length < part.count;
+          countPara('${part.label} (${part.marks} درجات)', 10386, 0);
+          if (part.items.isNotEmpty) {
+            final cellWidth = 10386 ~/ columns;
+            for (var first = 0; first < part.items.length; first += columns) {
+              for (var col = 0; col < columns; col++) {
+                final index = first + col;
+                final lastRow = first + columns >= part.items.length;
+                final addSpacing = endQuestion && !hasShortage && lastRow;
+                final afterTwips = (addSpacing && !answers) ? paper.questionSpacing * 20.0 : 0.0;
+                if (index < part.items.length) {
+                  countPara('${index + 1}- ${part.items[index].text}', cellWidth.toDouble(), afterTwips);
+                  if (answers) countPara('الإجابة: ${part.items[index].answer}', cellWidth.toDouble(), addSpacing ? paper.questionSpacing * 20.0 : 0.0);
+                } else {
+                  est += lineTwips + (addSpacing ? paper.questionSpacing * 20.0 : 0.0);
+                }
+              }
+            }
+          }
+          if (hasShortage) countPara('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', 10386, endQuestion ? paper.questionSpacing * 20.0 : 0.0);
+        }
+      }
+      countPara('مع تمنياتنا لكم بالنجاح والتوفيق', 10386, 0);
+      if (est > avail * 0.96) {
+        fittedSize = (fs * avail * 0.96 / est).clamp(6.0, fs).toDouble();
+      }
+    }
     String run(String value, bool ltr, bool bold) => '<w:r><w:rPr>${ltr ? '<w:rtl w:val="0"/>' : '<w:rtl/>'}'
       '<w:rFonts w:ascii="$font" w:hAnsi="$font" w:cs="$font"/>'
-      '${bold ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${(paper.fontSize * 2).round()}"/>'
-      '<w:szCs w:val="${(paper.fontSize * 2).round()}"/></w:rPr><w:t xml:space="preserve">${x(value)}</w:t></w:r>';
+      '${bold ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${(fittedSize * 2).round()}"/>'
+      '<w:szCs w:val="${(fittedSize * 2).round()}"/></w:rPr><w:t xml:space="preserve">${x(value)}</w:t></w:r>';
     String runs(String value, bool bold) {
       final result = <String>[]; var at = 0;
       for (final match in formula.allMatches(value)) {

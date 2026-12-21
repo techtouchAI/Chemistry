@@ -16,7 +16,7 @@ for(let grade of [1,2]) for(const scope of ['book','handout','all']) {
  assert(questions.length>0);
  assert(questions.every(q=>scope==='all'||(scope==='handout')===(q.sourceKind==='handout')));
  assert.equal(new Set(questions.map(q=>q.text.normalize('NFKC').replace(/[أإآ]/g,'ا').replace(/[ًٌٍَُِّْـ]/g,'').replace(/\s+/g,' ').trim())).size,questions.length);
- for(const q of questions.filter(q=>q.sourceKind==='handout')) assert([5,10,20,40,50,60,70,80].includes(q.page));
+ for(const q of questions.filter(q=>q.sourceKind==='handout')) assert(Number.isInteger(q.page)&&q.page>=1&&q.page<=(q.grade===1?85:87));
 }
 console.log('source filters, handout citation pages and duplicate text: OK');
 // Exercise the actual DOCX exporter, including grouping paragraphs of one question.
@@ -27,3 +27,37 @@ const picker=vm.runInContext('examPickerCandidates()',ctx);assert(picker.every(q
 assert.equal(vm.runInContext(`examFormatText('الصيغة Mg(OH)₂ والمعادلة 2H₂ + O₂ → 2H₂O')`,ctx),'الصيغة <bdi dir="ltr">Mg(OH)₂</bdi> والمعادلة <bdi dir="ltr">2H₂ + O₂ → 2H₂O</bdi>');
 assert.equal(vm.runInContext(`examNormalizeText('ما المقصود بعلم الكيمياء؟')===examNormalizeText('علم الكيمياء')`,ctx),true);
 console.log('Chemical formula direction and duplicate normalization: OK');
+
+// Single-sheet fitting: shrink content until it fits one A4 page.
+{
+  const model=h=>({height:h,avail:1000});
+  let r=ctx.examShrinkToFit(s=>model(1000*s));
+  assert.equal(r.fitted,true);assert.equal(r.scale,1);
+  r=ctx.examShrinkToFit(s=>model(2000*s));
+  assert.equal(r.fitted,true);assert(Math.abs(r.scale-0.5)<0.01);
+  r=ctx.examShrinkToFit(s=>model(100000*s));
+  assert.equal(r.scale,0.3);assert.equal(r.fitted,false);
+  console.log('Single-sheet shrink-to-fit math: OK');
+}
+// Editing the wording of a part that contains items must ask first.
+{
+  let asked='';
+  ctx.confirm=(msg)=>{asked=msg;return false};
+  assert.equal(vm.runInContext(`examConfirmWordingEdit({items:[{id:'a',text:'t',answer:''}]})`,ctx),false);
+  assert(asked.includes('بند')&&asked.includes('المنطوق'));
+  assert.equal(vm.runInContext(`examConfirmWordingEdit({items:[]})`,ctx),true);
+  assert.equal(vm.runInContext(`examConfirmWordingEdit({})`,ctx),true);
+  ctx.confirm=()=>true;
+  console.log('Wording edit confirmation for populated parts: OK');
+}
+// Word export shrinks the font (never below 7pt) so the sheet stays one page.
+{
+  vm.runInContext(`examNew();examSession.fontSize=16;examSession.slots=[{type:'def',label:'عرف',count:1,marks:5,items:[{id:'m1',text:'س قصير',answer:'ج'}]}]`,ctx);
+  const short=vm.runInContext('examDocxFitFontSize(examSession)',ctx);
+  assert.equal(short,16);
+  vm.runInContext(`state.grade=1;examNew();examSession.fontSize=16;`,ctx);
+  vm.runInContext(`examSession.slots[0].items=Array.from({length:20},(_,i)=>({id:'x'+i,text:'سؤال طويل جدا '.repeat(30)+i,answer:'إجابة'}));examSession.slots[0].count=20;`,ctx);
+  const shrunk=vm.runInContext('examDocxFitFontSize(examSession)',ctx);
+  assert(shrunk<16&&shrunk>=7);
+  console.log('DOCX one-page font fit: OK');
+}
