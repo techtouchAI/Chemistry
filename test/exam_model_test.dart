@@ -1,0 +1,139 @@
+import 'dart:convert';
+import 'dart:math';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:chemistry_intermediate/exam_model.dart';
+import 'package:chemistry_intermediate/exam_exports.dart';
+import 'package:chemistry_intermediate/exam_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late ExamBank bank;
+  setUpAll(() async {
+    bank = ExamBank.fromJson(jsonDecode(await rootBundle.loadString('assets/content/chemistry_bank.json')) as Map<String, dynamic>);
+  });
+  test('same image template for midyear and final in each grade', () {
+    for (final grade in [1, 2]) {
+      final mid = bank.create(grade, 'mid'), finalExam = bank.create(grade, 'final');
+      expect(mid.parts.length, 12);
+      expect(finalExam.parts.map((p) => p.label), mid.parts.map((p) => p.label));
+      expect(finalExam.parts.map((p) => p.marks), mid.parts.map((p) => p.marks));
+      expect(finalExam.selectedChapters.length, chapters[grade]!.length);
+      expect(finalExam.title, contains('نهاية السنة'));
+    }
+  });
+  test('compact defaults are used for new papers and preserved when saved', () {
+    final paper = bank.create(1, 'final');
+    expect(paper.lineSpacing, 1.05);
+    expect(paper.questionSpacing, 2);
+    paper.lineSpacing = 1.7;
+    paper.questionSpacing = 12;
+    final restored = ExamPaper.fromJson(paper.toJson());
+    expect(restored.lineSpacing, 1.7);
+    expect(restored.questionSpacing, 12);
+  });
+  test('Word export applies line and question spacing settings', () {
+    final paper = bank.create(1, 'final');
+    paper.lineSpacing = 1.2;
+    paper.questionSpacing = 4;
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    expect(xml, contains('w:before="0" w:after="0" w:line="288" w:lineRule="auto"'));
+    expect(xml, contains('w:before="0" w:after="80" w:line="288" w:lineRule="auto"'));
+    paper.lineSpacing = 1.5;
+    paper.questionSpacing = 10;
+    final custom = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    expect(custom, contains('w:before="0" w:after="200" w:line="360" w:lineRule="auto"'));
+  });
+  test('Word centers the note and supports zero extra line spacing', () async {
+    final paper = bank.create(1, 'final');
+    paper.lineSpacing = 1;
+    paper.questionSpacing = 0;
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    expect(xml, contains('<w:jc w:val="center"/>'));
+    expect(xml, contains('w:before="0" w:after="0" w:line="240"'));
+    expect(ascii.decode((await ExamExports.pdf(paper)).take(4).toList()), '%PDF');
+  });
+  test('automatic columns and saved overrides preserve item order', () {
+    final paper = bank.create(2, 'final');
+    expect(paper.parts.firstWhere((p) => p.type == 'def').layoutColumns, 3);
+    expect(paper.parts.firstWhere((p) => p.type == 'formula').layoutColumns, 3);
+    final explain = paper.parts.firstWhere((p) => p.type == 'explain');
+    expect(explain.layoutColumns, 2);
+    explain.columns = 1;
+    paper.columnSpacing = 7;
+    final restored = ExamPaper.fromJson(paper.toJson());
+    expect(restored.parts.firstWhere((p) => p.type == 'explain').layoutColumns, 1);
+    expect(restored.columnSpacing, 7);
+    final legacy = paper.toJson()..remove('columnSpacing');
+    expect(ExamPaper.fromJson(legacy).columnSpacing, ExamPaper.defaultColumnSpacing);
+  });
+  test('Word arranges six definitions and formulae in two RTL rows', () {
+    final paper = bank.create(2, 'final');
+    final def = paper.parts.firstWhere((p) => p.type == 'def');
+    final formula = paper.parts.firstWhere((p) => p.type == 'formula');
+    def.items = bank.items.where((q) => q.grade == 2 && q.type == 'def').take(6).toList();
+    formula.items = bank.items.where((q) => q.grade == 2 && q.type == 'formula').take(6).toList();
+    paper.parts = [def, formula];
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    final tables = RegExp(r'<w:tbl>.*?</w:tbl>').allMatches(xml).map((m) => m.group(0)!).toList();
+    expect(tables.length, 2);
+    for (final table in tables) {
+      expect(table, contains('<w:bidiVisual/>'));
+      expect(RegExp(r'<w:tr>').allMatches(table).length, 2);
+      expect(RegExp(r'<w:tc>').allMatches(table).length, 6);
+    }
+    for (var i = 0; i < 6; i++) {
+      expect(tables[0], contains(def.items[i].text));
+      expect(tables[1], contains(formula.items[i].text));
+      if (i > 0) expect(tables[0].indexOf(def.items[i].text), greaterThan(tables[0].indexOf(def.items[i - 1].text)));
+    }
+  });
+  test('PDF supports multi-column questions and answer sheets', () async {
+    final paper = bank.create(2, 'final');
+    bank.generate(paper, random: Random(3));
+    expect(ascii.decode((await ExamExports.pdf(paper)).take(4).toList()), '%PDF');
+    expect(ascii.decode((await ExamExports.pdf(paper, answers: true)).take(4).toList()), '%PDF');
+  });
+  test('generator respects grade, source and chapter scope without repeated IDs', () {
+    for (final grade in [1, 2]) {
+      final p = bank.create(grade, 'mid'); p.sourceScope = 'handout';
+      bank.generate(p, random: Random(2));
+      final items = p.parts.expand((part) => part.items).toList();
+      expect(items, isNotEmpty);
+      expect(items.every((q) => q.grade == grade && q.sourceKind == 'handout' && p.selectedChapters.contains(q.chapter)), isTrue);
+      expect(items.map((q) => q.id).toSet().length, items.length);
+    }
+  });
+  test('empty scope leaves explicit shortages rather than unrelated content', () {
+    final p = bank.create(1, 'mid'); p.selectedChapters.clear(); bank.generate(p);
+    expect(p.parts.every((part) => part.items.isEmpty && part.count > 0), isTrue);
+  });
+  test('Word and PDF exporters create document signatures', () async {
+    final p = bank.create(1, 'final'); bank.generate(p, random: Random(1));
+    final word = ExamExports.docx(p), pdf = await ExamExports.pdf(p);
+    expect(word.take(4).toList(), [0x50, 0x4b, 0x03, 0x04]);
+    expect(utf8.decode(word, allowMalformed: true), contains('<w:rtl w:val="0"/>'));
+    expect(ascii.decode(pdf.take(4).toList()), '%PDF');
+  });
+  test('undo, backup merge and invalid backup handling', () async {
+    SharedPreferences.setMockInitialValues({});
+    final controller = ExamController(bank, await SharedPreferences.getInstance());
+    controller.create(1, 'final');
+    controller.edit((paper) => paper.title = 'عنوان مخصص');
+    expect(controller.current!.title, 'عنوان مخصص');
+    controller.undo();
+    expect(controller.current!.title, 'أسئلة امتحان نهاية السنة');
+    controller.redo();
+    expect(controller.current!.title, 'عنوان مخصص');
+    final backup = controller.backup();
+    final imported = ExamController(bank, await SharedPreferences.getInstance());
+    final result = imported.restore(backup, replace: false);
+    expect(result.added, 1);
+    expect(imported.papers.single.title, 'عنوان مخصص');
+    expect(() => imported.restore('{"version": 99}', replace: true), throwsFormatException);
+    expect(imported.papers.length, 1);
+    controller.dispose(); imported.dispose();
+  });
+
+}

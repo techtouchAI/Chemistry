@@ -1,0 +1,11 @@
+{
+  "name": "chemistry-exam-composer",
+  "private": true,
+  "scripts": {
+    "test": "node tests/exam-test.cjs",
+    "test:browser": "node tests/browser-exam.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.52.0"
+  }
+}

@@ -1,0 +1,399 @@
+import 'dart:convert';
+import 'dart:math';
+import 'dart:typed_data';
+import 'package:file_selector/file_selector.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:pdf/pdf.dart';
+import 'package:printing/printing.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'exam_controller.dart';
+import 'exam_exports.dart';
+import 'exam_model.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final raw = await rootBundle.loadString('assets/content/chemistry_bank.json');
+  final bank = ExamBank.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+  final prefs = await SharedPreferences.getInstance();
+  runApp(ChemistryApp(controller: ExamController(bank, prefs)));
+}
+
+class ChemistryApp extends StatelessWidget {
+  const ChemistryApp({super.key, required this.controller});
+  final ExamController controller;
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'الكيمياء للمتوسط', debugShowCheckedModeBanner: false,
+    locale: const Locale('ar'), supportedLocales: const [Locale('ar'), Locale('en')],
+    localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+    theme: ThemeData(useMaterial3: true, fontFamily: 'Cairo', scaffoldBackgroundColor: const Color(0xfff6f8fb),
+      colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xff154c79)),
+      cardTheme: const CardThemeData(elevation: 0, color: Colors.white)),
+    home: HomeScreen(controller: controller),
+  );
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key, required this.controller});
+  final ExamController controller;
+  @override State<HomeScreen> createState() => _HomeScreenState();
+}
+class _HomeScreenState extends State<HomeScreen> {
+  int grade = 1;
+  @override void initState() { super.initState(); final savedGrade = widget.controller.preferences.getInt('chemistry_grade'); grade = gradeNames.containsKey(savedGrade) ? savedGrade! : 1; }
+  void openComposer() => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ComposerScreen(controller: widget.controller)));
+  @override Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('الكيمياء للمتوسط'), actions: [
+      PopupMenuButton<int>(tooltip: 'اختيار الصف', initialValue: grade,
+        onSelected: (v) { setState(() => grade = v); widget.controller.preferences.setInt('chemistry_grade', v); },
+        itemBuilder: (_) => [for (final e in gradeNames.entries) PopupMenuItem(value: e.key, child: Text(e.value))],
+        child: Padding(padding: const EdgeInsets.all(12), child: Center(child: Text(gradeNames[grade]!)))),
+    ]),
+    body: ListView(padding: const EdgeInsets.all(20), children: [
+      Container(padding: const EdgeInsets.all(24), decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(colors: [Color(0xff10395c), Color(0xff1b6594)])),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('أهلاً بك في مساحتك الدراسية', style: TextStyle(color: Colors.white70)),
+          const SizedBox(height: 8), Text('الكيمياء · ${gradeNames[grade]}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 21, color: Colors.white)),
+          const Text('مولّد أسئلة للمدرّس والطالب', style: TextStyle(color: Colors.white70)),
+        ])),
+      const SizedBox(height: 26), const Text('أدوات المدرّس والامتحانات', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      const SizedBox(height: 10),
+      Card(child: ListTile(leading: const Icon(Icons.description_outlined), title: const Text('مولّد أسئلة الكيمياء'),
+        subtitle: const Text('نصف السنة أو نهايتها، بالترتيب المستند إلى صورة صفك'),
+        trailing: const Icon(Icons.chevron_left), onTap: () async {
+          final term = await showDialog<String>(context: context, builder: (ctx) => SimpleDialog(title: const Text('نوع الامتحان'), children: [
+            SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 'mid'), child: const Text('نصف السنة')),
+            SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 'final'), child: const Text('نهاية السنة')),
+          ]));
+          if (term == null || !context.mounted) return;
+          widget.controller.create(grade, term); openComposer();
+        })),
+      Card(child: ListTile(leading: const Icon(Icons.bookmarks_outlined), title: const Text('أسئلتي المحفوظة'),
+        subtitle: const Text('فتح الورقة أو نسخها أو إعادة تسميتها أو حذفها'), trailing: const Icon(Icons.chevron_left),
+        onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => SavedScreen(controller: widget.controller, grade: grade))))),
+      const SizedBox(height: 16), const Card(child: Padding(padding: EdgeInsets.all(16), child: Text(
+        'قالب نهاية السنة يستخدم التصميم والترتيب والمنطوق نفسيهما في صورة الصف، مع تغيير العنوان والنطاق. الأسئلة تدريبية تحتاج إلى مراجعة المدرّس.'))),
+    ]),
+  );
+}
+
+class SavedScreen extends StatelessWidget {
+  const SavedScreen({super.key, required this.controller, required this.grade});
+  final ExamController controller; final int grade;
+  @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('أسئلتي المحفوظة'), actions: [
+    PopupMenuButton<String>(tooltip: 'النسخ الاحتياطي', onSelected: (action) async {
+      try {
+        if (action == 'export') {
+          final result = await ExamExports.save(Uint8List.fromList(utf8.encode(controller.backup())), 'chemistry-backup', 'json', 'application/json');
+          if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result)));
+        } else {
+          final file = await openFile(acceptedTypeGroups: [const XTypeGroup(label: 'JSON', extensions: ['json'], mimeTypes: ['application/json'])]);
+          if (file == null || !context.mounted) return;
+          final raw = await file.readAsString();
+          if (!context.mounted) return;
+          final mode = await showDialog<String>(context: context, builder: (ctx) => SimpleDialog(title: const Text('طريقة الاستعادة'), children: [
+            SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 'merge'), child: const Text('دمج مع الأوراق الموجودة')),
+            SimpleDialogOption(onPressed: () => Navigator.pop(ctx, 'replace'), child: const Text('استبدال جميع الأوراق')),
+          ]));
+          if (mode == null || !context.mounted) return;
+          if (mode == 'replace' && !await confirm(context, 'سيتم حذف الأوراق الحالية واستبدالها بالنسخة. متابعة؟')) return;
+          final summary = controller.restore(raw, replace: mode == 'replace');
+          if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('جديدة: ${summary.added} · محدّثة: ${summary.updated} · دون تغيير: ${summary.unchanged}')));
+        }
+      } catch (e) {
+        if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('تعذر التعامل مع النسخة: $e')));
+      }
+    }, itemBuilder: (_) => const [PopupMenuItem(value: 'export', child: Text('تصدير نسخة الأوراق')),
+      PopupMenuItem(value: 'import', child: Text('استعادة نسخة الأوراق'))]),
+  ]),
+    body: AnimatedBuilder(animation: controller, builder: (context, _) {
+      final papers = controller.papers.where((p) => p.grade == grade).toList();
+      if (papers.isEmpty) return const Center(child: Text('لا توجد أوراق محفوظة لهذا الصف.'));
+      return ListView.builder(itemCount: papers.length, itemBuilder: (context, i) {
+        final paper = papers[i];
+        return Card(child: ListTile(title: Text(paper.name.isEmpty ? paper.title : paper.name),
+          subtitle: Text('${gradeNames[grade]} · ${DateTime.fromMillisecondsSinceEpoch(paper.updated).toLocal().toString().split('.').first}'),
+          onTap: () { controller.open(paper); Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ComposerScreen(controller: controller))); },
+          trailing: PopupMenuButton<String>(onSelected: (action) async {
+            if (action == 'copy') controller.duplicate(paper);
+            if (action == 'rename') {
+              final name = await editSingle(context, 'اسم الورقة', paper.name.isEmpty ? paper.title : paper.name);
+              if (name != null) controller.rename(paper, name);
+            }
+            if (action == 'delete' && context.mounted && await confirm(context, 'حذف الورقة؟')) controller.remove(paper.id);
+          }, itemBuilder: (_) => const [PopupMenuItem(value: 'rename', child: Text('إعادة التسمية')),
+            PopupMenuItem(value: 'copy', child: Text('نسخ')), PopupMenuItem(value: 'delete', child: Text('حذف'))])));
+      });
+    }));
+}
+
+Future<bool> confirm(BuildContext context, String message) async => await showDialog<bool>(context: context,
+  builder: (ctx) => AlertDialog(content: Text(message), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+    FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('متابعة'))])) ?? false;
+
+// A dialog's result is returned as soon as it is popped, before its exit
+// animation unmounts the text fields. Wait for the route to be disposed before
+// disposing their controllers or rebuilding the underlying screen.
+Future<T?> showEditorDialog<T>(BuildContext context, WidgetBuilder builder) async {
+  final route = DialogRoute<T>(context: context, builder: builder);
+  final result = await Navigator.of(context, rootNavigator: true).push(route);
+  await route.completed;
+  return result;
+}
+
+Future<String?> editSingle(BuildContext context, String title, String value) async {
+  final c = TextEditingController(text: value);
+  final result = await showEditorDialog<String>(context, (ctx) => AlertDialog(title: Text(title),
+    content: TextField(controller: c, maxLines: null), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إلغاء')),
+      FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('حفظ'))]));
+  c.dispose(); return result;
+}
+
+class ComposerScreen extends StatefulWidget {
+  const ComposerScreen({super.key, required this.controller});
+  final ExamController controller;
+  @override State<ComposerScreen> createState() => _ComposerScreenState();
+}
+class _ComposerScreenState extends State<ComposerScreen> {
+  bool answers = false, busy = false;
+  ExamController get c => widget.controller;
+  Future<void> runExport(String type) async {
+    if (busy || c.current == null) return;
+    if (c.current!.stale && !await confirm(context, 'تغيّر النطاق بعد التوليد. تصدير الورقة الحالية رغم ذلك؟')) return;
+    if (!mounted) return;
+    setState(() => busy = true);
+    try {
+      final paper = c.current!.copy();
+      String result;
+      if (type == 'word') {
+        result = await ExamExports.save(ExamExports.docx(paper, answers: answers), 'chemistry-exam', 'docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      } else if (type == 'png') {
+        result = await ExamExports.images(paper, answers: answers);
+      } else {
+        result = await ExamExports.save(await ExamExports.pdf(paper, answers: answers), 'chemistry-exam', 'pdf', 'application/pdf');
+      }
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result)));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('تعذر التصدير: $e')));
+    } finally { if (mounted) setState(() => busy = false); }
+  }
+  @override Widget build(BuildContext context) => AnimatedBuilder(animation: c, builder: (context, _) {
+    final p = c.current;
+    if (p == null) return const Scaffold(body: Center(child: Text('لا توجد ورقة مفتوحة')));
+    return DefaultTabController(length: 2, child: Scaffold(
+      appBar: AppBar(title: Text(p.name.isEmpty ? 'مولّد الأسئلة' : p.name, overflow: TextOverflow.ellipsis),
+        actions: [IconButton(tooltip: 'تراجع', onPressed: c.canUndo ? c.undo : null, icon: const Icon(Icons.undo)),
+          IconButton(tooltip: 'إعادة', onPressed: c.canRedo ? c.redo : null, icon: const Icon(Icons.redo)),
+          PopupMenuButton<String>(tooltip: 'تصدير', enabled: !busy, onSelected: runExport, itemBuilder: (_) => const [
+            PopupMenuItem(value: 'pdf', child: Text('حفظ أو مشاركة PDF')), PopupMenuItem(value: 'word', child: Text('حفظ أو مشاركة Word')),
+            PopupMenuItem(value: 'png', child: Text('صور PNG لكل صفحة'))])],
+        bottom: const TabBar(tabs: [Tab(icon: Icon(Icons.edit_note), text: 'تحرير'), Tab(icon: Icon(Icons.visibility_outlined), text: 'معاينة')])) ,
+      body: TabBarView(children: [editor(p), preview(p)]),
+    ));
+  });
+  Widget editor(ExamPaper p) {
+    final available = c.bank.eligible(p).length;
+    final shortages = p.parts.where((part) => part.items.length < part.count).length;
+    return ListView(padding: const EdgeInsets.all(16), children: [
+      Card(color: const Color(0xffe6f1f8), child: Padding(padding: const EdgeInsets.all(14), child: Text(
+        'القالب مستند إلى صورة ${gradeNames[p.grade]} لنصف السنة؛ يُستخدم الترتيب والمنطوق نفسهما لنهاية السنة حسب طلبك. البنود تدريبية ويجب مراجعتها.'))),
+      if (p.stale) const Card(color: Color(0xfffff0d4), child: Padding(padding: EdgeInsets.all(12), child: Text('تغيّر النطاق؛ أعد التوليد لتحديث الورقة.'))),
+      Card(child: ExpansionTile(initiallyExpanded: true, title: const Text('١. نوع الامتحان والنطاق'), childrenPadding: const EdgeInsets.all(14), children: [
+        DropdownButtonFormField<String>(value: p.term, decoration: const InputDecoration(labelText: 'نوع الامتحان'),
+          items: const [DropdownMenuItem(value: 'mid', child: Text('نصف السنة')), DropdownMenuItem(value: 'final', child: Text('نهاية السنة'))],
+          onChanged: (v) { if (v == null || v == p.term) return; c.edit((paper) {
+            paper.term = v; paper.title = v == 'mid' ? 'أسئلة امتحان نصف السنة' : 'أسئلة امتحان نهاية السنة';
+            paper.selectedChapters = c.bank.defaultChapters(paper.grade, v); paper.stale = true;
+          }); }),
+        const SizedBox(height: 10),
+        DropdownButtonFormField<String>(value: p.sourceScope, decoration: const InputDecoration(labelText: 'مصدر الأسئلة'),
+          items: const [DropdownMenuItem(value: 'all', child: Text('الكتاب والملزمة')), DropdownMenuItem(value: 'book', child: Text('الكتاب فقط')),
+            DropdownMenuItem(value: 'handout', child: Text('الملزمة فقط'))],
+          onChanged: (v) { if (v != null && v != p.sourceScope) c.edit((paper) { paper.sourceScope = v; paper.stale = true; }); }),
+        const SizedBox(height: 10), const Align(alignment: Alignment.centerRight, child: Text('اختر الفصول الداخلة؛ النطاق الافتراضي مقترح ويمكن تغييره.')),
+        for (var i = 0; i < chapters[p.grade]!.length; i++)
+          CheckboxListTile(dense: true, title: Text(chapters[p.grade]![i]), value: p.selectedChapters.contains(i + 1),
+            onChanged: (v) => c.edit((paper) {
+              if (v == true) { if (!paper.selectedChapters.contains(i + 1)) paper.selectedChapters.add(i + 1); }
+              else { paper.selectedChapters.remove(i + 1); } paper.stale = true;
+            })),
+        Text('$available بنداً في النطاق · ${shortages == 0 ? 'الفقرات مكتملة' : '$shortages فقرات غير مكتملة'}'),
+        const SizedBox(height: 8), FilledButton.icon(onPressed: () async {
+          if (p.selectedChapters.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اختر فصلاً واحداً على الأقل.'))); return; }
+          if (await confirm(context, 'إعادة توليد البنود؟ ستُستبدل الأسئلة الحالية.')) c.generate();
+        }, icon: const Icon(Icons.autorenew), label: const Text('توليد الأسئلة')),
+      ])),
+      Card(child: ListTile(leading: const Icon(Icons.tune), title: const Text('٢. الترويسة والخط والتباعد'),
+        subtitle: const Text('اسم المدرسة والوقت والعنوان والخط'), trailing: const Icon(Icons.chevron_left), onTap: () => editHeader(p))),
+      const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Text('٣. تحرير الأسئلة', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17))),
+      for (var i = 0; i < p.parts.length; i++) partCard(p, i),
+      Card(child: ListTile(leading: const Icon(Icons.search), title: const Text('٤. البحث في بنك الأسئلة'),
+        subtitle: Text('$available بنداً في النطاق المختار'), onTap: () => showBank(p))),
+      const SizedBox(height: 30),
+    ]);
+  }
+
+  Widget partCard(ExamPaper p, int index) {
+    final part = p.parts[index];
+    return Card(child: ExpansionTile(key: ValueKey('${p.id}-$index'), title: Text(part.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+      subtitle: Text('${part.marks} درجات · ${part.items.length} من ${part.count}'), childrenPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6), children: [
+        Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => editPart(index), icon: const Icon(Icons.edit_outlined), label: const Text('تعديل عنوان الفقرة ودرجاتها'))),
+        if (part.items.length < part.count) const Text('لا توجد بنود كافية ضمن النطاق. وسّع النطاق أو أضف يدوياً.', style: TextStyle(color: Colors.red)),
+        for (var j = 0; j < part.items.length; j++) ListTile(
+          title: Text('${j + 1}- ${part.items[j].text}'), subtitle: Text('${part.items[j].source} · صفحة PDF ${part.items[j].page}\nالإجابة: ${part.items[j].answer}'),
+          isThreeLine: true, trailing: PopupMenuButton<String>(onSelected: (action) {
+            if (action == 'edit') editItem(index, j);
+            if (action == 'source') openSource(context, part.items[j]);
+            if (action == 'choose') chooseItem(index, j);
+            if (action == 'random') {
+              final options = c.candidates(index, j);
+              if (options.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('لا يوجد بديل في النطاق المحدد.'))); return; }
+              final chosen = options[Random().nextInt(options.length)]; c.edit((paper) => paper.parts[index].items[j] = chosen);
+            }
+            if (action == 'delete') c.edit((paper) => paper.parts[index].items.removeAt(j));
+          }, itemBuilder: (_) => const [PopupMenuItem(value: 'edit', child: Text('تحرير البند والإجابة')),
+            PopupMenuItem(value: 'choose', child: Text('اختيار بديل من البنك')), PopupMenuItem(value: 'source', child: Text('فتح صفحة المصدر')), PopupMenuItem(value: 'random', child: Text('بديل عشوائي')),
+            PopupMenuItem(value: 'delete', child: Text('حذف'))])),
+        Wrap(spacing: 8, children: [TextButton.icon(onPressed: () => chooseItem(index, -1), icon: const Icon(Icons.library_add_outlined), label: const Text('إضافة من البنك')),
+          TextButton.icon(onPressed: () => editItem(index, -1), icon: const Icon(Icons.add), label: const Text('إضافة يدوية'))]),
+      ]));
+  }
+
+  Future<void> editHeader(ExamPaper p) async {
+    final school = TextEditingController(text: p.school), title = TextEditingController(text: p.title),
+      year = TextEditingController(text: p.year), duration = TextEditingController(text: p.duration), note = TextEditingController(text: p.note);
+    String font = p.font; double size = p.fontSize, lineGap = ((p.lineSpacing - 1) * p.fontSize).clamp(0, 10).toDouble(), spacing = p.questionSpacing, columnsGap = p.columnSpacing;
+    final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(
+      title: const Text('الترويسة والتنسيق'), content: SizedBox(width: 460, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
+        TextField(controller: school, decoration: const InputDecoration(labelText: 'المدرسة')),
+        TextField(controller: title, decoration: const InputDecoration(labelText: 'عنوان الامتحان')),
+        TextField(controller: year, decoration: const InputDecoration(labelText: 'السنة الدراسية')),
+        TextField(controller: duration, decoration: const InputDecoration(labelText: 'الوقت')),
+        TextField(controller: note, maxLines: null, textAlign: TextAlign.center, decoration: const InputDecoration(labelText: 'الملاحظة')),
+        DropdownButtonFormField<String>(value: font, isExpanded: true, decoration: const InputDecoration(labelText: 'خط الورقة'),
+          items: const [DropdownMenuItem(value: 'Cairo', child: Text('Cairo (حديث)')), DropdownMenuItem(value: 'Amiri', child: Text('Amiri (نسخي)'))],
+          onChanged: (v) => update(() => font = v ?? font)),
+        Text('حجم الخط: ${size.toStringAsFixed(0)}'), Slider(value: size.clamp(10, 22).toDouble(), min: 10, max: 22, divisions: 12, onChanged: (v) => update(() => size = v)),
+        Text('المسافة الإضافية بين الأسطر: ${lineGap.toStringAsFixed(2)} نقطة'), Slider(value: lineGap, min: 0, max: 10, divisions: 40, onChanged: (v) => update(() => lineGap = v)),
+        Text('تباعد الأسئلة: ${spacing.toStringAsFixed(0)}'), Slider(value: spacing.clamp(0, 24).toDouble(), min: 0, max: 24, divisions: 24, onChanged: (v) => update(() => spacing = v)),
+        Text('المسافة بين البنود في السطر: ${columnsGap.toStringAsFixed(0)}'), Slider(value: columnsGap.clamp(0, 24).toDouble(), min: 0, max: 24, divisions: 24, onChanged: (v) => update(() => columnsGap = v)),
+        TextButton(onPressed: () => update(() { size = 14; lineGap = (ExamPaper.compactLineSpacing - 1) * 14; spacing = ExamPaper.compactQuestionSpacing; columnsGap = ExamPaper.defaultColumnSpacing; }), child: const Text('استعادة التباعد المضغوط')),
+      ]))), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))])));
+    if (result == true) c.edit((paper) { paper.school = school.text; paper.title = title.text; paper.year = year.text;
+      paper.duration = duration.text; paper.note = note.text; paper.font = font; paper.fontSize = size; paper.lineSpacing = 1 + lineGap / size; paper.questionSpacing = spacing; paper.columnSpacing = columnsGap; });
+    school.dispose(); title.dispose(); year.dispose(); duration.dispose(); note.dispose();
+  }
+
+  Future<void> editPart(int index) async {
+    final part = c.current!.parts[index];
+    final title = TextEditingController(text: part.label), marks = TextEditingController(text: '${part.marks}');
+    var columns = part.columns;
+    final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(title: const Text('تعديل الفقرة'),
+      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [TextField(controller: title, maxLines: null, decoration: const InputDecoration(labelText: 'التعليمات')),
+        TextField(controller: marks, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'الدرجات')),
+        DropdownButtonFormField<int>(value: columns, decoration: const InputDecoration(labelText: 'عدد البنود في السطر'),
+          items: const [DropdownMenuItem(value: 0, child: Text('تلقائي حسب نوع السؤال')),
+            DropdownMenuItem(value: 1, child: Text('بند واحد')), DropdownMenuItem(value: 2, child: Text('بندان')),
+            DropdownMenuItem(value: 3, child: Text('ثلاثة بنود'))],
+          onChanged: (v) => update(() => columns = v ?? 0)),
+      ])),
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))])));
+    if (result == true) c.edit((paper) { paper.parts[index].label = title.text; paper.parts[index].marks = (int.tryParse(marks.text) ?? part.marks).clamp(0, 100).toInt(); paper.parts[index].columns = columns; });
+    title.dispose(); marks.dispose();
+  }
+
+  Future<void> editItem(int partIndex, int itemIndex) async {
+    final paper = c.current!;
+    final old = itemIndex < 0 ? null : paper.parts[partIndex].items[itemIndex];
+    final question = TextEditingController(text: old?.text ?? ''), answer = TextEditingController(text: old?.answer ?? '');
+    final result = await showEditorDialog<bool>(context, (ctx) => AlertDialog(title: const Text('البند والإجابة'),
+      content: SizedBox(width: 450, child: Column(mainAxisSize: MainAxisSize.min, children: [TextField(controller: question, maxLines: 4, decoration: const InputDecoration(labelText: 'البند')),
+        TextField(controller: answer, maxLines: 4, decoration: const InputDecoration(labelText: 'الإجابة'))])),
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))]));
+    if (result == true && question.text.trim().isNotEmpty) {
+      final item = old?.edit(text: question.text, answer: answer.text) ?? BankItem(id: 'manual-${DateTime.now().microsecondsSinceEpoch}',
+        grade: paper.grade, type: paper.parts[partIndex].type, chapter: 0, page: 0, text: question.text, answer: answer.text, source: 'إضافة يدوية', sourceKind: 'custom');
+      c.edit((value) { if (itemIndex < 0) { value.parts[partIndex].items.add(item); } else { value.parts[partIndex].items[itemIndex] = item; } });
+    }
+    question.dispose(); answer.dispose();
+  }
+
+  Future<void> chooseItem(int partIndex, int itemIndex) async {
+    var query = '';
+    final selected = await showDialog<BankItem>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, update) {
+      final items = c.candidates(partIndex, itemIndex, query: query);
+      return AlertDialog(title: const Text('اختيار من البنك'), content: SizedBox(width: 520, height: 450, child: Column(children: [
+        TextField(decoration: const InputDecoration(labelText: 'بحث في البنود والإجابات'), onChanged: (v) => update(() => query = v)),
+        Expanded(child: items.isEmpty ? const Center(child: Text('لا يوجد بديل مطابق في النطاق.')) : ListView.builder(itemCount: items.length,
+          itemBuilder: (ctx, i) => ListTile(title: Text(items[i].text), subtitle: Text('${items[i].source} · صفحة PDF ${items[i].page}\n${items[i].answer}'),
+            onTap: () => Navigator.pop(ctx, items[i])))),
+      ])), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إغلاق'))]);
+    }));
+    if (selected != null) c.edit((paper) { if (itemIndex < 0) { paper.parts[partIndex].items.add(selected); } else { paper.parts[partIndex].items[itemIndex] = selected; } });
+  }
+
+  Future<void> showBank(ExamPaper paper) async {
+    var query = '';
+    await showDialog<void>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, update) {
+      final needle = ExamBank.normalized(query);
+      final items = c.bank.eligible(paper).where((q) => ExamBank.normalized('${q.text} ${q.answer}').contains(needle)).toList();
+      return AlertDialog(title: const Text('بنك الأسئلة'), content: SizedBox(width: 520, height: 450, child: Column(children: [
+        TextField(decoration: const InputDecoration(labelText: 'بحث'), onChanged: (v) => update(() => query = v)),
+        Expanded(child: ListView.builder(itemCount: items.length, itemBuilder: (ctx, i) => ListTile(title: Text(items[i].text),
+          subtitle: Text('${items[i].source} · صفحة PDF ${items[i].page}\n${items[i].answer}'), onTap: () => openSource(ctx, items[i])))),
+      ])), actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('إغلاق'))]);
+    }));
+  }
+
+  Widget preview(ExamPaper p) => Column(children: [
+    SwitchListTile(title: const Text('إظهار الأجوبة'), value: answers, onChanged: (v) => setState(() => answers = v)),
+    if (p.stale) const Text('النطاق تغيّر منذ آخر توليد؛ راجع الورقة قبل التصدير.', style: TextStyle(color: Colors.deepOrange)),
+    Expanded(child: PdfPreview(
+      build: (_) => ExamExports.pdf(p.copy(), answers: answers), initialPageFormat: PdfPageFormat.a4,
+      canChangePageFormat: false, canChangeOrientation: false, canDebug: false, shouldRepaint: true,
+      pdfFileName: 'chemistry-exam.pdf',
+    )),
+  ]);
+}
+
+void openSource(BuildContext context, BankItem item) {
+  if (item.page <= 0 || item.sourceKind == 'custom') {
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('هذا بند يدوي بلا صفحة مصدر.')));
+    return;
+  }
+  const excerptPages = <int, int>{5: 0, 10: 1, 20: 2, 40: 3, 50: 4, 60: 5, 70: 6, 80: 7};
+  final isHandout = item.sourceKind == 'handout';
+  final String path;
+  final int page;
+  if (!isHandout) {
+    path = item.grade == 1 ? 'كتاب الكيمياء اول متوسط.pdf' : 'كتاب الكيمياء الثاني المتوسط.pdf';
+    page = item.page - 1;
+  } else if (item.grade == 1) {
+    path = 'الكيمياء_حسين_حمزة_الاول_المتوسط_2027_cleaned.pdf';
+    page = item.page - 1;
+  } else {
+    path = 'assets/handout-g2-excerpts.pdf';
+    final mapped = excerptPages[item.page];
+    if (mapped == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('صفحة الملزمة غير موجودة في المقتطف المرفق.')));
+      return;
+    }
+    page = mapped;
+  }
+  Navigator.push(context, MaterialPageRoute<void>(builder: (_) => Scaffold(
+    appBar: AppBar(title: Text('${item.source} · صفحة PDF ${item.page}')),
+    body: Column(children: [
+      if (isHandout && item.grade == 2) const Padding(padding: EdgeInsets.all(8), child: Text('الصفحة من مقتطف الملزمة المرفق، ورقمها هو رقم الصفحة في الملف الأصلي.')),
+      Expanded(child: PdfPreview(build: (_) async { final data = await rootBundle.load(path); return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes); },
+        pages: [page], useActions: false, canChangePageFormat: false, canChangeOrientation: false, canDebug: false)),
+    ]),
+  )));
+}
