@@ -60,4 +60,21 @@ console.log('Chemical formula direction and duplicate normalization: OK');
   const shrunk=vm.runInContext('examDocxFitFontSize(examSession)',ctx);
   assert(shrunk<16&&shrunk>=7);
   console.log('DOCX one-page font fit: OK');
+  // The answers edition is never forced onto one page («دون اجبار»): it keeps
+  // the configured font and flows onto extra sheets.
+  vm.runInContext('examShowAnswers=true',ctx);
+  const natural=vm.runInContext('examDocxFitFontSize(examSession)',ctx);
+  assert.equal(natural,16);
+  vm.runInContext('examShowAnswers=false',ctx);
+  console.log('DOCX answers edition flows without font compression: OK');
+}
+// Natural pagination packs blocks onto extra sheets without forcing one page.
+{
+  const pack=ctx.examPackPages;
+  assert.deepEqual(pack([500,500,500],1000),[[0,1],[2]]);
+  assert.deepEqual(pack([300],1000),[[0]]);
+  assert.deepEqual(pack([1500],1000),[[0]]);
+  assert.deepEqual(pack([],1000),[[]]);
+  assert.deepEqual(pack([400,400,400],800),[[0,1],[2]]);
+  console.log('Natural page packing for the answers edition: OK');
 }
