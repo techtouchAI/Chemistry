@@ -204,14 +204,14 @@ class _ComposerScreenState extends State<ComposerScreen> {
         'القالب مستند إلى صورة ${gradeNames[p.grade]} لنصف السنة؛ يُستخدم الترتيب والمنطوق نفسهما لنهاية السنة حسب طلبك. البنود تدريبية ويجب مراجعتها.'))),
       if (p.stale) const Card(color: Color(0xfffff0d4), child: Padding(padding: EdgeInsets.all(12), child: Text('تغيّر النطاق؛ أعد التوليد لتحديث الورقة.'))),
       Card(child: ExpansionTile(initiallyExpanded: true, title: const Text('١. نوع الامتحان والنطاق'), childrenPadding: const EdgeInsets.all(14), children: [
-        DropdownButtonFormField<String>(value: p.term, decoration: const InputDecoration(labelText: 'نوع الامتحان'),
+        DropdownButtonFormField<String>(value: p.term, isExpanded: true, decoration: const InputDecoration(labelText: 'نوع الامتحان'),
           items: const [DropdownMenuItem(value: 'mid', child: Text('نصف السنة')), DropdownMenuItem(value: 'final', child: Text('نهاية السنة'))],
           onChanged: (v) { if (v == null || v == p.term) return; c.edit((paper) {
             paper.term = v; paper.title = v == 'mid' ? 'أسئلة امتحان نصف السنة' : 'أسئلة امتحان نهاية السنة';
             paper.selectedChapters = c.bank.defaultChapters(paper.grade, v); paper.stale = true;
           }); }),
         const SizedBox(height: 10),
-        DropdownButtonFormField<String>(value: p.sourceScope, decoration: const InputDecoration(labelText: 'مصدر الأسئلة'),
+        DropdownButtonFormField<String>(value: p.sourceScope, isExpanded: true, decoration: const InputDecoration(labelText: 'مصدر الأسئلة'),
           items: const [DropdownMenuItem(value: 'all', child: Text('الكتاب والملزمة')), DropdownMenuItem(value: 'book', child: Text('الكتاب فقط')),
             DropdownMenuItem(value: 'handout', child: Text('الملزمة فقط'))],
           onChanged: (v) { if (v != null && v != p.sourceScope) c.edit((paper) { paper.sourceScope = v; paper.stale = true; }); }),
@@ -297,7 +297,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
     final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(title: const Text('تعديل الفقرة'),
       content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [TextField(controller: title, maxLines: null, decoration: const InputDecoration(labelText: 'التعليمات')),
         TextField(controller: marks, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'الدرجات')),
-        DropdownButtonFormField<int>(value: columns, decoration: const InputDecoration(labelText: 'عدد البنود في السطر'),
+        DropdownButtonFormField<int>(value: columns, isExpanded: true, decoration: const InputDecoration(labelText: 'عدد البنود في السطر'),
           items: const [DropdownMenuItem(value: 0, child: Text('تلقائي حسب نوع السؤال')),
             DropdownMenuItem(value: 1, child: Text('بند واحد')), DropdownMenuItem(value: 2, child: Text('بندان')),
             DropdownMenuItem(value: 3, child: Text('ثلاثة بنود'))],
