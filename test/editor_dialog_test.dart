@@ -101,7 +101,10 @@ void main() {
       home: ComposerScreen(controller: controller),
     ));
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
-    final tile = find.text(part.label).first;
+    // A plain finder on purpose: the list builds its children lazily, and
+    // dragUntilVisible polls finder.evaluate() before the tile exists — a
+    // `.first` finder throws StateError on empty candidates there.
+    final tile = find.text(part.label);
     await tester.scrollUntilVisible(tile, 350, scrollable: find.descendant(
       of: find.byType(ListView).first, matching: find.byType(Scrollable)).first);
     await tester.tap(tile);
