@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
+import 'package:image/image.dart' as img;
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
@@ -287,10 +288,26 @@ class ExamExports {
     await Share.shareXFiles([XFile(file.path, mimeType: mime, name: '$name.$extension')], subject: 'أسئلة الكيمياء');
     return 'تم تجهيز الملف للمشاركة';
   }
+  /// Composites a rasterized page onto an opaque white background so the
+  /// saved PNG is a true high-resolution white page (never transparent).
+  static Uint8List flattenOnWhite(Uint8List pngBytes) {
+    try {
+      final decoded = img.decodeImage(pngBytes);
+      if (decoded == null) return pngBytes;
+      final out = img.Image(width: decoded.width, height: decoded.height);
+      img.fillRect(out, x1: 0, y1: 0, x2: decoded.width - 1, y2: decoded.height - 1,
+        color: img.ColorRgb8(255, 255, 255));
+      img.compositeImage(out, decoded);
+      return Uint8List.fromList(img.encodePng(out));
+    } catch (_) {
+      return pngBytes;
+    }
+  }
+
   static Future<String> images(ExamPaper paper, {bool answers = false}) async {
     final bytes = await pdf(paper, answers: answers);
     final images = <Uint8List>[];
-    await for (final page in Printing.raster(bytes, dpi: 300)) { images.add(await page.toPng()); }
+    await for (final page in Printing.raster(bytes, dpi: 300)) { images.add(flattenOnWhite(await page.toPng())); }
     if (images.isEmpty) return 'لم تُنتج صفحات';
     if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
       final folder = await getDirectoryPath(confirmButtonText: 'حفظ الصور هنا');
