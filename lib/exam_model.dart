@@ -47,6 +47,8 @@ class ExamPart {
 }
 
 class ExamPaper {
+  static const String defaultFooter1 = 'مع تمنياتنا لكم بالنجاح والتوفيق';
+  static const String defaultFooter2 = 'لجنة الكيمياء';
   static const double compactLineSpacing = 1.05;
   static const double compactQuestionSpacing = 2;
   static const double defaultColumnSpacing = 10;
@@ -54,10 +56,10 @@ class ExamPaper {
   ExamPaper({required this.id, required this.grade, required this.term, required this.selectedChapters,
     required this.parts, required this.title, this.name = '', this.school = 'إدارة متوسطة',
     this.year = '٢٠٢٥ – ٢٠٢٦', this.duration = 'ساعة ونصف',
-    this.note = 'الإجابة عن خمسة أسئلة فقط، لكل سؤال ٢٠ درجة.', this.sourceScope = 'all',
+    this.note = 'الإجابة عن خمسة أسئلة فقط، لكل سؤال ٢٠ درجة.', this.footer1 = defaultFooter1, this.footer2 = defaultFooter2, this.sourceScope = 'all',
     this.font = 'Cairo', this.fontSize = 14, this.lineSpacing = compactLineSpacing, this.questionSpacing = compactQuestionSpacing, this.columnSpacing = defaultColumnSpacing,
     this.stale = false, this.updated = 0});
-  String id, term, title, name, school, year, duration, note, sourceScope, font;
+  String id, term, title, name, school, year, duration, note, sourceScope, font, footer1, footer2;
   int grade, updated;
   double fontSize, lineSpacing, questionSpacing, columnSpacing;
   bool stale;
@@ -69,6 +71,7 @@ class ExamPaper {
     parts: (j['parts'] as List).map((x) => ExamPart.fromJson(Map<String, dynamic>.from(x as Map))).toList(),
     title: j['title'] as String, name: j['name'] as String? ?? '', school: j['school'] as String? ?? '',
     year: j['year'] as String? ?? '', duration: j['duration'] as String? ?? '', note: j['note'] as String? ?? '',
+    footer1: j['footer1'] as String? ?? defaultFooter1, footer2: j['footer2'] as String? ?? defaultFooter2,
     sourceScope: j['sourceScope'] as String? ?? 'all', font: j['font'] as String? ?? 'Cairo',
     fontSize: (j['fontSize'] as num?)?.toDouble() ?? 14,
     lineSpacing: (j['lineSpacing'] as num?)?.toDouble() ?? compactLineSpacing,
@@ -79,7 +82,7 @@ class ExamPaper {
     'selectedChapters': selectedChapters, 'parts': parts.map((e) => e.toJson()).toList(),
     'title': title, 'name': name, 'school': school, 'year': year, 'duration': duration, 'note': note,
     'sourceScope': sourceScope, 'font': font, 'fontSize': fontSize, 'lineSpacing': lineSpacing,
-    'questionSpacing': questionSpacing, 'columnSpacing': columnSpacing, 'stale': stale, 'updated': updated};
+    'questionSpacing': questionSpacing, 'columnSpacing': columnSpacing, 'footer1': footer1, 'footer2': footer2, 'stale': stale, 'updated': updated};
   ExamPaper copy() => ExamPaper.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>);
 }
 

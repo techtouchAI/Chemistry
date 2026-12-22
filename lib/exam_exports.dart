@@ -80,7 +80,7 @@ class ExamExports {
         out.add(pw.Container(height: 1, margin: pw.EdgeInsets.only(bottom: questionGap), color: PdfColors.black));
       }
       out.add(pw.SizedBox(height: 6 * scale));
-      out.add(text('مع تمنياتنا لكم بالنجاح والتوفيق\nلجنة الكيمياء', strong: true, align: pw.TextAlign.center, scale: scale));
+      out.add(text('${paper.footer1}\n${paper.footer2}', strong: true, align: pw.TextAlign.center, scale: scale));
       return out;
     }
     // dart_pdf can only break BETWEEN blocks, so a block taller than the sheet
@@ -197,7 +197,8 @@ class ExamExports {
           if (hasShortage) countPara('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', 10386, endQuestion ? paper.questionSpacing * 20.0 : 0.0);
         }
       }
-      countPara('مع تمنياتنا لكم بالنجاح والتوفيق', 10386, 0);
+      countPara(paper.footer1, 10386, 0);
+      countPara(paper.footer2, 10386, 0);
       if (est > avail * 0.96) {
         // The sheet rule never shrinks below 7pt, matching the web exporter
         // (examDocxFitFontSize) and keeping the printout readable.
@@ -262,7 +263,8 @@ class ExamExports {
         }
       }
     }
-    body.add(para('مع تمنياتنا لكم بالنجاح والتوفيق', bold: true));
+    body.add(para(paper.footer1, bold: true));
+    body.add(para(paper.footer2, bold: true));
     final document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join()}'
       '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="700" w:right="760" w:bottom="700" w:left="760"/></w:sectPr></w:body></w:document>';

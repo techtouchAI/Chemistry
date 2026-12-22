@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
@@ -161,6 +162,72 @@ class ComposerScreen extends StatefulWidget {
 }
 class _ComposerScreenState extends State<ComposerScreen> {
   bool answers = false, busy = false;
+  // Interactive sheet preview: zoom, fit-to-sheet, and tap-to-edit inside the sheet.
+  static const double _pageWidth = 794;
+  static const double _pageHeight = 1123;
+  final TransformationController _sheetTx = TransformationController(Matrix4.identity());
+  final GlobalKey _sheetKey = GlobalKey();
+  Size? _sheetViewport;
+  bool _zoomInitialized = false;
+  bool _sheetEditMode = false;
+  String? _editingKey;
+  TextEditingController? _editController;
+
+  @override
+  void initState() {
+    super.initState();
+    _sheetTx.addListener(() { if (mounted) setState(() {}); });
+  }
+
+  @override
+  void dispose() {
+    final key = _editingKey;
+    final ctrl = _editController;
+    _editingKey = null;
+    _editController = null;
+    if (key != null && ctrl != null) unawaited(_applySheetEdit(key, ctrl.text, askConfirm: false));
+    ctrl?.dispose();
+    _sheetTx.dispose();
+    super.dispose();
+  }
+
+  double get _sheetZoom => _sheetTx.value.getMaxScaleOnAxis();
+
+  Size _sheetLayoutSize() {
+    final box = _sheetKey.currentContext?.findRenderObject() as RenderBox?;
+    return (box != null && box.hasSize) ? box.size : const Size(_pageWidth + 24, _pageHeight + 24);
+  }
+
+  void _setSheetZoom(double scale) {
+    final zoom = scale.clamp(0.25, 4.0).toDouble();
+    final vp = _sheetViewport;
+    if (vp == null) {
+      _sheetTx.value = Matrix4.identity()..scale(zoom);
+    } else {
+      final size = _sheetLayoutSize();
+      _sheetTx.value = Matrix4.identity()
+        ..translate(vp.width / 2, vp.height / 2)
+        ..scale(zoom)
+        ..translate(-size.width / 2, -size.height / 2);
+    }
+  }
+
+  void _zoomBy(double delta) => _setSheetZoom(_sheetZoom + delta);
+
+  void _fitSheetWidth() {
+    final vp = _sheetViewport;
+    if (vp == null || vp.width <= 16) return;
+    _setSheetZoom((vp.width - 16) / _sheetLayoutSize().width);
+  }
+
+  void _fitSheetPage() {
+    final vp = _sheetViewport;
+    if (vp == null || vp.width <= 16 || vp.height <= 16) return;
+    final size = _sheetLayoutSize();
+    final byWidth = (vp.width - 16) / size.width;
+    final byHeight = (vp.height - 16) / size.height;
+    _setSheetZoom(byWidth < byHeight ? byWidth : byHeight);
+  }
   ExamController get c => widget.controller;
   Future<void> runExport(String type) async {
     if (busy || c.current == null) return;
@@ -364,15 +431,258 @@ class _ComposerScreenState extends State<ComposerScreen> {
     }));
   }
 
+  void _showPdfPreview(ExamPaper p) {
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => Scaffold(
+      appBar: AppBar(title: const Text('معاينة PDF')),
+      body: PdfPreview(
+        build: (_) => ExamExports.pdf(p.copy(), answers: answers), initialPageFormat: PdfPageFormat.a4,
+        canChangePageFormat: false, canChangeOrientation: false, canDebug: false, shouldRepaint: true,
+        pdfFileName: 'chemistry-exam.pdf',
+      ),
+    )));
+  }
+
+  Widget _sheetToolbar(ExamPaper p) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    child: Wrap(alignment: WrapAlignment.center, spacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      IconButton(tooltip: 'تصغير', onPressed: () => _zoomBy(-0.1), icon: const Icon(Icons.zoom_out)),
+      TextButton(onPressed: () => _setSheetZoom(1), child: Text('${(_sheetZoom * 100).round()}%')),
+      IconButton(tooltip: 'تكبير', onPressed: () => _zoomBy(0.1), icon: const Icon(Icons.zoom_in)),
+      TextButton(onPressed: _fitSheetWidth, child: const Text('ملاءمة العرض')),
+      TextButton(onPressed: _fitSheetPage, child: const Text('ملاءمة الورقة')),
+      IconButton(tooltip: 'معاينة PDF', onPressed: () => _showPdfPreview(p), icon: const Icon(Icons.description_outlined)),
+      FilterChip(
+        avatar: const Icon(Icons.edit, size: 16),
+        label: const Text('تحرير الورقة'),
+        selected: _sheetEditMode,
+        onSelected: (v) { setState(() => _sheetEditMode = v); if (!v) { unawaited(_commitSheetEdit()); } },
+      ),
+    ]),
+  );
+
   Widget preview(ExamPaper p) => Column(children: [
     SwitchListTile(title: const Text('إظهار الأجوبة'), value: answers, onChanged: (v) => setState(() => answers = v)),
-    if (p.stale) const Text('النطاق تغيّر منذ آخر توليد؛ راجع الورقة قبل التصدير.', style: TextStyle(color: Colors.deepOrange)),
-    Expanded(child: PdfPreview(
-      build: (_) => ExamExports.pdf(p.copy(), answers: answers), initialPageFormat: PdfPageFormat.a4,
-      canChangePageFormat: false, canChangeOrientation: false, canDebug: false, shouldRepaint: true,
-      pdfFileName: 'chemistry-exam.pdf',
-    )),
+    _sheetToolbar(p),
+    if (_sheetEditMode) const Padding(padding: EdgeInsets.only(bottom: 6), child: Text('وضع التحرير: انقر أي نص داخل الورقة لتعديله مباشرة', style: TextStyle(fontSize: 12, color: Color(0xff154c79)))),
+    if (p.stale) const Padding(padding: EdgeInsets.only(bottom: 6), child: Text('النطاق تغيّر منذ آخر توليد؛ راجع الورقة قبل التصدير.', style: TextStyle(color: Colors.deepOrange))),
+    Expanded(child: LayoutBuilder(builder: (context, constraints) {
+      _sheetViewport = Size(constraints.maxWidth, constraints.maxHeight);
+      if (!_zoomInitialized && constraints.maxWidth.isFinite && constraints.maxWidth > 0) {
+        _zoomInitialized = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) _fitSheetWidth(); });
+      }
+      return InteractiveViewer(
+        constrained: false,
+        transformationController: _sheetTx,
+        minScale: 0.25,
+        maxScale: 4,
+        boundaryMargin: const EdgeInsets.all(300),
+        child: Align(alignment: Alignment.topCenter, child: _sheet(p)),
+      );
+    })),
   ]);
+
+  Widget _sheet(ExamPaper p) {
+    final base = TextStyle(fontFamily: p.font, fontSize: p.fontSize, height: p.lineSpacing.clamp(0.8, 2).toDouble(), color: Colors.black);
+    final bold = base.copyWith(fontWeight: FontWeight.bold);
+    final small = base.copyWith(fontSize: (p.fontSize - 1).clamp(8, 22).toDouble());
+    Widget partWidget(int i) {
+      final part = p.parts[i];
+      final columns = part.layoutColumns;
+      final gapW = p.columnSpacing.clamp(0, 24).toDouble();
+      Widget cell(int j) {
+        final item = part.items[j];
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('${j + 1}- ', style: base),
+            Expanded(child: _sheetText('itemText:$i:$j', item.text, base)),
+          ]),
+          if (answers) Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('الإجابة: ', style: small),
+            Expanded(child: _sheetText('itemAnswer:$i:$j', item.answer, small)),
+          ]),
+        ]);
+      }
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: _sheetText('label:$i', part.label, bold)),
+          const SizedBox(width: 12),
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Text('(', style: bold),
+            _sheetText('marks:$i', '${part.marks}', bold, fieldWidth: 56, keyboardType: TextInputType.number),
+            Text(' درجات)', style: bold),
+          ]),
+        ]),
+        const SizedBox(height: 2),
+        for (var first = 0; first < part.items.length; first += columns)
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (var col = 0; col < columns; col++) ...[
+              Expanded(child: first + col < part.items.length ? cell(first + col) : const SizedBox()),
+              if (col < columns - 1) SizedBox(width: gapW),
+            ],
+          ]),
+        if (part.items.length < part.count)
+          Text('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', style: base.copyWith(fontSize: (p.fontSize - 2).clamp(8, 22).toDouble(), color: Colors.red[800])),
+      ]);
+    }
+    final blocks = <Widget>[];
+    for (var i = 0; i < p.parts.length; i += 2) {
+      blocks.add(partWidget(i));
+      if (i + 1 < p.parts.length) blocks.add(partWidget(i + 1));
+      blocks.add(Container(height: 1, margin: EdgeInsets.only(bottom: p.questionSpacing.clamp(0, 24).toDouble()), color: Colors.black));
+    }
+    return Container(
+      key: _sheetKey,
+      width: _pageWidth,
+      margin: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: Colors.white, boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 2))]),
+      padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 44),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: _sheetText('school', p.school, bold)),
+          Expanded(flex: 2, child: Column(children: [
+            _sheetText('title', p.title, bold, align: TextAlign.center),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Text('للعام الدراسي ', style: bold),
+              Flexible(child: _sheetText('year', p.year, bold, align: TextAlign.center)),
+            ]),
+            Text('الدور الأول', style: bold, textAlign: TextAlign.center),
+          ])),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('الصف: ${gradeNames[p.grade]}', style: bold),
+            Text('المادة: الكيمياء', style: bold),
+            Row(children: [
+              Text('الوقت: ', style: bold),
+              Flexible(child: _sheetText('duration', p.duration, bold)),
+            ]),
+          ])),
+        ]),
+        const Divider(height: 14, thickness: 1.4, color: Colors.black87),
+        Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Text('ملاحظة: ', style: bold),
+          Flexible(child: _sheetText('note', p.note, bold, align: TextAlign.center)),
+        ])),
+        ...blocks,
+        const SizedBox(height: 6),
+        Column(children: [
+          _sheetText('footer1', p.footer1, bold, align: TextAlign.center),
+          _sheetText('footer2', p.footer2, bold, align: TextAlign.center),
+        ]),
+      ]),
+    );
+  }
+
+  Widget _sheetText(String key, String value, TextStyle style, {TextAlign align = TextAlign.start, double? fieldWidth, TextInputType? keyboardType}) {
+    if (!_sheetEditMode) return Text(value, style: style, textAlign: align);
+    if (_editingKey == key) {
+      final field = TextField(
+        key: ValueKey('sheet-edit-field-$key'),
+        controller: _editController,
+        autofocus: true,
+        maxLines: null,
+        keyboardType: keyboardType,
+        style: style,
+        textAlign: align,
+        decoration: const InputDecoration(isDense: true, filled: true, fillColor: Color(0xfffffbe6),
+          contentPadding: EdgeInsets.symmetric(horizontal: 6, vertical: 4), border: OutlineInputBorder()),
+        onSubmitted: (_) => _commitSheetEdit(),
+        onTapOutside: (_) => _commitSheetEdit(),
+      );
+      return fieldWidth == null ? field : SizedBox(width: fieldWidth, child: field);
+    }
+    return InkWell(
+      onTap: () => _startSheetEdit(key, value),
+      child: Container(
+        decoration: BoxDecoration(border: Border.all(color: const Color(0xff154c79).withOpacity(0.35)), borderRadius: BorderRadius.circular(4)),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        child: Text(value, style: style, textAlign: align),
+      ),
+    );
+  }
+
+  Future<void> _startSheetEdit(String key, String value) async {
+    if (_editingKey != null && _editingKey != key) await _commitSheetEdit();
+    if (!mounted) return;
+    setState(() {
+      _editingKey = key;
+      _editController?.dispose();
+      _editController = TextEditingController(text: value);
+    });
+  }
+
+  Future<void> _commitSheetEdit() async {
+    final key = _editingKey;
+    final ctrl = _editController;
+    if (key == null || ctrl == null) return;
+    final value = ctrl.text;
+    _editingKey = null;
+    _editController = null;
+    ctrl.dispose();
+    if (mounted) setState(() {});
+    await _applySheetEdit(key, value);
+  }
+
+  String _sheetCurrentValue(String key) {
+    final p = c.current;
+    if (p == null) return '';
+    final seg = key.split(':');
+    switch (seg[0]) {
+      case 'label': return p.parts[int.parse(seg[1])].label;
+      case 'marks': return '${p.parts[int.parse(seg[1])].marks}';
+      case 'itemText': return p.parts[int.parse(seg[1])].items[int.parse(seg[2])].text;
+      case 'itemAnswer': return p.parts[int.parse(seg[1])].items[int.parse(seg[2])].answer;
+      case 'school': return p.school;
+      case 'title': return p.title;
+      case 'year': return p.year;
+      case 'duration': return p.duration;
+      case 'note': return p.note;
+      case 'footer1': return p.footer1;
+      case 'footer2': return p.footer2;
+      default: return '';
+    }
+  }
+
+  Future<void> _applySheetEdit(String key, String value, {bool askConfirm = true}) async {
+    final paper = c.current;
+    if (paper == null) return;
+    if (_sheetCurrentValue(key) == value) return;
+    final seg = key.split(':');
+    if (seg[0] == 'label') {
+      final i = int.parse(seg[1]);
+      final part = paper.parts[i];
+      if (askConfirm && mounted && part.items.isNotEmpty) {
+        final ok = await showEditorDialog<bool>(context, (ctx) => AlertDialog(
+          title: const Text('تأكيد تعديل المنطوق'),
+          content: Text('تحتوي هذه الفقرة على ${part.items.length} بند. تعديل المنطوق قد يؤثر على محتواها. هل تريد تعديل المنطوق؟'),
+          actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('متابعة التعديل'))])) ?? false;
+        if (!ok) return;
+      }
+      c.edit((p) => p.parts[i].label = value);
+    } else if (seg[0] == 'marks') {
+      final i = int.parse(seg[1]);
+      final marks = (int.tryParse(value.trim()) ?? paper.parts[i].marks).clamp(0, 100).toInt();
+      c.edit((p) => p.parts[i].marks = marks);
+    } else if (seg[0] == 'itemText') {
+      final i = int.parse(seg[1]), j = int.parse(seg[2]);
+      c.edit((p) => p.parts[i].items[j] = p.parts[i].items[j].edit(text: value));
+    } else if (seg[0] == 'itemAnswer') {
+      final i = int.parse(seg[1]), j = int.parse(seg[2]);
+      c.edit((p) => p.parts[i].items[j] = p.parts[i].items[j].edit(answer: value));
+    } else {
+      c.edit((p) {
+        switch (key) {
+          case 'school': p.school = value; break;
+          case 'title': p.title = value; break;
+          case 'year': p.year = value; break;
+          case 'duration': p.duration = value; break;
+          case 'note': p.note = value; break;
+          case 'footer1': p.footer1 = value; break;
+          case 'footer2': p.footer2 = value; break;
+        }
+      });
+    }
+  }
 }
 
 Future<void> openSource(BuildContext context, BankItem item) async {

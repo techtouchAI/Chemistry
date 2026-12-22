@@ -38,7 +38,13 @@ jobs:
       - name: Resolve Flutter dependencies
         run: flutter pub get
       - name: Analyze Dart
-        run: flutter analyze --no-fatal-infos
+        shell: bash
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos 2>&1 | tee flutter-analyze.log || {
+            python3 -c 'from pathlib import Path; s=Path("flutter-analyze.log").read_text(errors="replace")[-12000:]; print("::error title=Flutter analyze output::" + s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          }
       - name: Run Flutter tests
         shell: bash
         run: |
@@ -67,7 +73,13 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Build debug APK
-        run: flutter build apk --debug
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 600s flutter build apk --debug 2>&1 | tee flutter-apk.log || {
+            python3 -c 'from pathlib import Path; s=Path("flutter-apk.log").read_text(errors="replace")[-12000:]; print("::error title=Android build output::" + s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          }
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
@@ -75,6 +87,100 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+  android-release:
+    name: Android release APK (signed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check signing secrets
+        id: signcheck
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Signing secrets are not configured (KEYSTORE_BASE64 is empty); skipping the signed release build. Add the four KEYSTORE_* repository secrets to enable it."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Decode signing keystore
+        if: steps.signcheck.outputs.ready == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+        run: |
+          set -eo pipefail
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' > /tmp/keystore.b64
+          LEN=$(wc -c < /tmp/keystore.b64 | tr -d ' ')
+          FP=$(sha256sum /tmp/keystore.b64 | cut -c1-12)
+          echo "::warning title=Keystore secret fingerprint::KEYSTORE_BASE64 length=$LEN sha256=$FP (expected length=1620 sha256=5fcbab08206e)"
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path('/tmp/keystore.b64')
+          text = p.read_text().strip()
+          text += '=' * (-len(text) % 4)
+          p.write_text(text)
+          PYEOF
+          if ! base64 --ignore-garbage --decode /tmp/keystore.b64 > android/app/upload-keystore.pkcs12 2>/tmp/base64.err; then
+            echo "::error title=Keystore base64 decode failed::length=$LEN sha256=$FP expected length=1620 sha256=5fcbab08206e. KEYSTORE_BASE64 is truncated or corrupted; replace it with the full single-line value."
+            cat /tmp/base64.err
+            exit 1
+          fi
+          test -s android/app/upload-keystore.pkcs12
+          if ! openssl pkcs12 -info -in android/app/upload-keystore.pkcs12 -passin env:KEYSTORE_STORE_PASSWORD -nokeys -nocerts -out /dev/null 2>/dev/null; then
+            echo "::error title=Keystore validation failed::KEYSTORE_BASE64 does not decode to a valid PKCS12 keystore openable with KEYSTORE_STORE_PASSWORD. Re-paste KEYSTORE_BASE64 as one single line (3608 chars, no backticks or extra text) and make sure KEYSTORE_STORE_PASSWORD matches the keystore password exactly."
+            exit 1
+          fi
+      - name: Write key.properties from secrets
+        if: steps.signcheck.outputs.ready == 'true'
+        run: |
+          cat > android/key.properties <<EOF
+          storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}
+          storeFile=${{ github.workspace }}/android/app/upload-keystore.pkcs12
+          storeType=PKCS12
+          EOF
+      - uses: actions/setup-java@v6
+        if: steps.signcheck.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        if: steps.signcheck.outputs.ready == 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve Flutter dependencies
+        if: steps.signcheck.outputs.ready == 'true'
+        run: flutter pub get
+      - name: Build signed release APK
+        if: steps.signcheck.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 600s flutter build apk --release 2>&1 | tee flutter-release.log || {
+            python3 -c 'from pathlib import Path; s=Path("flutter-release.log").read_text(errors="replace")[-12000:]; print("::error title=Android release output::" + s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          }
+      - name: Verify signed artifact
+        if: steps.signcheck.outputs.ready == 'true'
+        run: |
+          test -f build/app/outputs/flutter-apk/app-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk chemistry-release.apk
+      - name: Upload signed release APK
+        if: steps.signcheck.outputs.ready == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: chemistry-android-release-apk
+          path: chemistry-release.apk
+          if-no-files-found: error
+          retention-days: 90
 
   windows-debug:
     name: Windows debug bundle
