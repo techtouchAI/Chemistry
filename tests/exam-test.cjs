@@ -78,3 +78,44 @@ console.log('Chemical formula direction and duplicate normalization: OK');
   assert.deepEqual(pack([400,400,400],800),[[0,1],[2]]);
   console.log('Natural page packing for the answers edition: OK');
 }
+// Preview fit zoom (width / whole page) and inline in-sheet editing.
+{
+  assert.equal(ctx.examFitZoomPercent(800,600,800,1200,false),100);
+  assert.equal(ctx.examFitZoomPercent(400,600,800,1200,false),50);
+  assert.equal(ctx.examFitZoomPercent(800,600,800,1200,true),50); // limited by height
+  assert.equal(ctx.examFitZoomPercent(1600,3000,800,1200,true),200); // max clamp
+  assert.equal(ctx.examFitZoomPercent(80,600,800,1200,false),25); // min clamp
+  assert.equal(ctx.examFitZoomPercent(800,600,0,1200,true),100); // degenerate width
+  vm.runInContext(`state.grade=1;examNew();examShowAnswers=true;`,ctx);
+  const editable=vm.runInContext('examPaperHTML(true)',ctx);
+  assert(editable.includes('contenteditable="true"'));
+  for(const key of ['school','title','year','duration','note','footer1','footer2','slot-label','slot-marks','item-text','item-answer'])
+    assert(editable.includes(`data-sheet-edit="${key}"`),key);
+  assert(editable.includes('sheet-editing'));
+  const plain=vm.runInContext('examPaperHTML()',ctx);
+  assert(!plain.includes('contenteditable'));
+  assert(!plain.includes('sheet-editing'));
+  // Committing an in-sheet edit updates the session (undoable, persisted) and the rendered sheet.
+  assert.equal(vm.runInContext(`examApplySheetEdit('title',0,0,'عنوان معدّل داخل الورقة')`,ctx),true);
+  assert.equal(vm.runInContext('examSession.title',ctx),'عنوان معدّل داخل الورقة');
+  assert(vm.runInContext('examPaperHTML()',ctx).includes('عنوان معدّل داخل الورقة'));
+  assert.equal(vm.runInContext(`examApplySheetEdit('title',0,0,'عنوان معدّل داخل الورقة')`,ctx),false); // unchanged: no-op
+  vm.runInContext(`examApplySheetEdit('slot-marks',0,0,'250')`,ctx);
+  assert.equal(vm.runInContext('examSession.slots[0].marks',ctx),100); // clamped like the side panel
+  vm.runInContext(`examApplySheetEdit('slot-label',0,0,'منطوق معدّل')`,ctx);
+  assert.equal(vm.runInContext('examSession.slots[0].label',ctx),'منطوق معدّل');
+  const before=vm.runInContext('examSession.slots[0].items[0].text+\"|\"+examSession.slots[0].items[0].answer',ctx);
+  vm.runInContext(`examApplySheetEdit('item-text',0,0,'سؤال معدّل داخل الورقة')`,ctx);
+  vm.runInContext(`examApplySheetEdit('item-answer',0,0,'إجابة معدّلة')`,ctx);
+  assert.equal(vm.runInContext('examSession.slots[0].items[0].text',ctx),'سؤال معدّل داخل الورقة');
+  assert.equal(vm.runInContext('examSession.slots[0].items[0].answer',ctx),'إجابة معدّلة');
+  assert.equal(vm.runInContext('examSession.slots[0].items[0].edited',ctx),true);
+  assert(vm.runInContext('examPaperHTML()',ctx).includes('سؤال معدّل داخل الورقة'));
+  assert.notEqual(before,'سؤال معدّل داخل الورقة|إجابة معدّلة');
+  vm.runInContext(`examApplySheetEdit('footer1',0,0,'بالتوفيق للجميع')`,ctx);
+  assert(vm.runInContext('examPaperHTML()',ctx).includes('بالتوفيق للجميع'));
+  assert(vm.runInContext('examPaperHTML()',ctx).includes('لجنة الكيمياء'));
+  assert.equal(vm.runInContext(`examApplySheetEdit('unknown-field',0,0,'x')`,ctx),false);
+  assert.equal(vm.runInContext('examSession.unknownField',ctx),undefined);
+  console.log('Preview fit zoom and in-sheet editing: OK');
+}
