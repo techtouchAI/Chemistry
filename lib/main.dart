@@ -166,6 +166,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
   static const double _pageWidth = 794;
   static const double _pageHeight = 1123;
   final TransformationController _sheetTx = TransformationController(Matrix4.identity());
+  final GlobalKey _sheetKey = GlobalKey();
   Size? _sheetViewport;
   bool _zoomInitialized = false;
   bool _sheetEditMode = false;
@@ -192,16 +193,22 @@ class _ComposerScreenState extends State<ComposerScreen> {
 
   double get _sheetZoom => _sheetTx.value.getMaxScaleOnAxis();
 
+  Size _sheetLayoutSize() {
+    final box = _sheetKey.currentContext?.findRenderObject() as RenderBox?;
+    return (box != null && box.hasSize) ? box.size : const Size(_pageWidth + 24, _pageHeight + 24);
+  }
+
   void _setSheetZoom(double scale) {
     final zoom = scale.clamp(0.25, 4.0).toDouble();
     final vp = _sheetViewport;
     if (vp == null) {
       _sheetTx.value = Matrix4.identity()..scale(zoom);
     } else {
+      final size = _sheetLayoutSize();
       _sheetTx.value = Matrix4.identity()
         ..translate(vp.width / 2, vp.height / 2)
         ..scale(zoom)
-        ..translate(-_pageWidth / 2, -_pageHeight / 2);
+        ..translate(-size.width / 2, -size.height / 2);
     }
   }
 
@@ -210,14 +217,15 @@ class _ComposerScreenState extends State<ComposerScreen> {
   void _fitSheetWidth() {
     final vp = _sheetViewport;
     if (vp == null || vp.width <= 16) return;
-    _setSheetZoom((vp.width - 16) / _pageWidth);
+    _setSheetZoom((vp.width - 16) / _sheetLayoutSize().width);
   }
 
   void _fitSheetPage() {
     final vp = _sheetViewport;
     if (vp == null || vp.width <= 16 || vp.height <= 16) return;
-    final byWidth = (vp.width - 16) / _pageWidth;
-    final byHeight = (vp.height - 16) / _pageHeight;
+    final size = _sheetLayoutSize();
+    final byWidth = (vp.width - 16) / size.width;
+    final byHeight = (vp.height - 16) / size.height;
     _setSheetZoom(byWidth < byHeight ? byWidth : byHeight);
   }
   ExamController get c => widget.controller;
@@ -523,6 +531,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
       blocks.add(Container(height: 1, margin: EdgeInsets.only(bottom: p.questionSpacing.clamp(0, 24).toDouble()), color: Colors.black));
     }
     return Container(
+      key: _sheetKey,
       width: _pageWidth,
       margin: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: Colors.white, boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 2))]),
