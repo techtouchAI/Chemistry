@@ -167,6 +167,8 @@ class _ComposerScreenState extends State<ComposerScreen> {
   static const double _pageHeight = 1123;
   final TransformationController _sheetTx = TransformationController(Matrix4.identity());
   final GlobalKey _sheetKey = GlobalKey();
+  String? _pagesSig;
+  List<List<Widget>>? _pagesCache;
   Size? _sheetViewport;
   bool _zoomInitialized = false;
   bool _sheetEditMode = false;
@@ -195,11 +197,11 @@ class _ComposerScreenState extends State<ComposerScreen> {
 
   Size _sheetLayoutSize() {
     final box = _sheetKey.currentContext?.findRenderObject() as RenderBox?;
-    return (box != null && box.hasSize) ? box.size : const Size(_pageWidth + 24, _pageHeight + 24);
+    return (box != null && box.hasSize) ? box.size : const Size(_pageWidth + 24, _pageHeight + 12);
   }
 
   void _setSheetZoom(double scale) {
-    final zoom = scale.clamp(0.25, 4.0).toDouble();
+    final zoom = scale.clamp(0.1, 4.0).toDouble();
     final vp = _sheetViewport;
     if (vp == null) {
       _sheetTx.value = Matrix4.identity()..scale(zoom);
@@ -253,7 +255,8 @@ class _ComposerScreenState extends State<ComposerScreen> {
     final p = c.current;
     if (p == null) return const Scaffold(body: Center(child: Text('لا توجد ورقة مفتوحة')));
     return DefaultTabController(length: 2, child: Scaffold(
-      appBar: AppBar(title: Text(p.name.isEmpty ? 'مولّد الأسئلة' : p.name, overflow: TextOverflow.ellipsis),
+      appBar: AppBar(title: Text(p.name.isEmpty ? 'مولّد الأسئلة' : p.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
         actions: [IconButton(tooltip: 'تراجع', onPressed: c.canUndo ? c.undo : null, icon: const Icon(Icons.undo)),
           IconButton(tooltip: 'إعادة', onPressed: c.canRedo ? c.redo : null, icon: const Icon(Icons.redo)),
           PopupMenuButton<String>(tooltip: 'تصدير', enabled: !busy, onSelected: runExport, itemBuilder: (_) => const [
@@ -442,29 +445,45 @@ class _ComposerScreenState extends State<ComposerScreen> {
     )));
   }
 
-  Widget _sheetToolbar(ExamPaper p) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    child: Wrap(alignment: WrapAlignment.center, spacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-      IconButton(tooltip: 'تصغير', onPressed: () => _zoomBy(-0.1), icon: const Icon(Icons.zoom_out)),
-      TextButton(onPressed: () => _setSheetZoom(1), child: Text('${(_sheetZoom * 100).round()}%')),
-      IconButton(tooltip: 'تكبير', onPressed: () => _zoomBy(0.1), icon: const Icon(Icons.zoom_in)),
-      TextButton(onPressed: _fitSheetWidth, child: const Text('ملاءمة العرض')),
-      TextButton(onPressed: _fitSheetPage, child: const Text('ملاءمة الورقة')),
-      IconButton(tooltip: 'معاينة PDF', onPressed: () => _showPdfPreview(p), icon: const Icon(Icons.description_outlined)),
-      FilterChip(
-        avatar: const Icon(Icons.edit, size: 16),
-        label: const Text('تحرير الورقة'),
-        selected: _sheetEditMode,
-        onSelected: (v) { setState(() => _sheetEditMode = v); if (!v) { unawaited(_commitSheetEdit()); } },
-      ),
+  Widget _sheetIconButton(String tooltip, IconData icon, VoidCallback onPressed, {bool active = false}) => IconButton(
+    tooltip: tooltip,
+    onPressed: onPressed,
+    icon: Icon(icon),
+    color: active ? const Color(0xff154c79) : null,
+    constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+    padding: EdgeInsets.zero,
+    iconSize: 21,
+  );
+
+  // One narrow single row of icon-only controls: zoom out, the zoom readout
+  // (tap resets to 100%), zoom in, fit width, fit page, PDF preview,
+  // in-sheet editing, and the answers toggle.
+  Widget _sheetToolbar(ExamPaper p) => Container(
+    height: 44,
+    color: Colors.white,
+    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      _sheetIconButton('تصغير', Icons.zoom_out, () => _zoomBy(-0.1)),
+      Tooltip(message: 'إعادة ضبط التكبير إلى 100٪', child: TextButton(
+        onPressed: () => _setSheetZoom(1),
+        style: TextButton.styleFrom(minimumSize: const Size(44, 36), padding: EdgeInsets.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+        child: Text('${(_sheetZoom * 100).round()}%'))),
+      _sheetIconButton('تكبير', Icons.zoom_in, () => _zoomBy(0.1)),
+      _sheetIconButton('ملاءمة العرض', Icons.swap_horiz, _fitSheetWidth),
+      _sheetIconButton('ملاءمة الورقة', Icons.fit_screen, _fitSheetPage),
+      _sheetIconButton('معاينة PDF', Icons.description_outlined, () => _showPdfPreview(p)),
+      _sheetIconButton('تحرير الورقة', _sheetEditMode ? Icons.edit : Icons.edit_outlined, () {
+        final v = !_sheetEditMode;
+        setState(() => _sheetEditMode = v);
+        if (!v) unawaited(_commitSheetEdit());
+      }, active: _sheetEditMode),
+      _sheetIconButton('إظهار الأجوبة', answers ? Icons.visibility : Icons.visibility_off,
+        () => setState(() => answers = !answers), active: answers),
     ]),
   );
 
   Widget preview(ExamPaper p) => Column(children: [
-    SwitchListTile(title: const Text('إظهار الأجوبة'), value: answers, onChanged: (v) => setState(() => answers = v)),
     _sheetToolbar(p),
-    if (_sheetEditMode) const Padding(padding: EdgeInsets.only(bottom: 6), child: Text('وضع التحرير: انقر أي نص داخل الورقة لتعديله مباشرة', style: TextStyle(fontSize: 12, color: Color(0xff154c79)))),
-    if (p.stale) const Padding(padding: EdgeInsets.only(bottom: 6), child: Text('النطاق تغيّر منذ آخر توليد؛ راجع الورقة قبل التصدير.', style: TextStyle(color: Colors.deepOrange))),
+    if (p.stale) const Padding(padding: EdgeInsets.only(top: 4, bottom: 6), child: Text('النطاق تغيّر منذ آخر توليد؛ راجع الورقة قبل التصدير.', style: TextStyle(color: Colors.deepOrange))),
     Expanded(child: LayoutBuilder(builder: (context, constraints) {
       _sheetViewport = Size(constraints.maxWidth, constraints.maxHeight);
       if (!_zoomInitialized && constraints.maxWidth.isFinite && constraints.maxWidth > 0) {
@@ -474,7 +493,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
       return InteractiveViewer(
         constrained: false,
         transformationController: _sheetTx,
-        minScale: 0.25,
+        minScale: 0.1,
         maxScale: 4,
         boundaryMargin: const EdgeInsets.all(300),
         child: Align(alignment: Alignment.topCenter, child: _sheet(p)),
@@ -482,94 +501,206 @@ class _ComposerScreenState extends State<ComposerScreen> {
     })),
   ]);
 
+  // --- True A4 sheet preview -------------------------------------------------
+  // Every page is a fixed 794x1123 sheet (A4 at 96dpi). The paper's blocks
+  // (header, note, part labels, item rows, closing rules, footer — the same
+  // block granularity the PDF exporter uses) are measured with TextPainter
+  // at the exact styles/widths they are rendered with, then packed greedily
+  // into pages. Questions-only sheets shrink uniformly to fit one page
+  // (down to the shared 7pt floor), exactly like the PDF; with answers the
+  // configured size is kept and the content flows over as many pages as it
+  // needs. Pages are cached by content so pinch-zoom frames never re-measure.
+  static const double _pagePadH = 52;
+  static const double _pagePadV = 44;
+  double get _contentWidth => _pageWidth - 2 * _pagePadH;
+  double get _contentHeight => _pageHeight - 2 * _pagePadV;
+
   Widget _sheet(ExamPaper p) {
-    final base = TextStyle(fontFamily: p.font, fontSize: p.fontSize, height: p.lineSpacing.clamp(0.8, 2).toDouble(), color: Colors.black);
-    final bold = base.copyWith(fontWeight: FontWeight.bold);
-    final small = base.copyWith(fontSize: (p.fontSize - 1).clamp(8, 22).toDouble());
-    Widget partWidget(int i) {
-      final part = p.parts[i];
-      final columns = part.layoutColumns;
-      final gapW = p.columnSpacing.clamp(0, 24).toDouble();
-      Widget cell(int j) {
-        final item = part.items[j];
-        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${j + 1}- ', style: base),
-            Expanded(child: _sheetText('itemText:$i:$j', item.text, base)),
-          ]),
-          if (answers) Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('الإجابة: ', style: small),
-            Expanded(child: _sheetText('itemAnswer:$i:$j', item.answer, small)),
-          ]),
-        ]);
+    final sig = '${jsonEncode(p.toJson())}|$answers|$_sheetEditMode|$_editingKey';
+    if (_pagesSig != sig || _pagesCache == null) {
+      _pagesSig = sig;
+      _pagesCache = _buildSheetPages(p);
+    }
+    final pages = _pagesCache!;
+    return Column(mainAxisSize: MainAxisSize.min, children: [
+      for (var i = 0; i < pages.length; i++)
+        Container(
+          key: i == 0 ? _sheetKey : null,
+          width: _pageWidth,
+          height: _pageHeight,
+          margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(color: Colors.white,
+            boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 2))]),
+          padding: const EdgeInsets.symmetric(horizontal: _pagePadH, vertical: _pagePadV),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: pages[i]),
+        ),
+    ]);
+  }
+
+  List<List<Widget>> _buildSheetPages(ExamPaper p) {
+    final cap = _contentHeight - 24; // safety slack inside the page padding
+    double total(List<({double h, Widget w})> bs) => bs.fold(0.0, (a, b) => a + b.h);
+    var blocks = _sheetBlocks(p, 1);
+    if (!answers && total(blocks) > cap) {
+      final floor = (7.0 / p.fontSize).clamp(0.05, 1.0).toDouble();
+      final floorBlocks = _sheetBlocks(p, floor);
+      if (total(floorBlocks) > cap) {
+        blocks = floorBlocks;
+      } else {
+        var low = floor, high = 1.0;
+        for (var i = 0; i < 7; i++) {
+          final mid = (low + high) / 2;
+          if (total(_sheetBlocks(p, mid)) <= cap) { low = mid; } else { high = mid; }
+        }
+        blocks = _sheetBlocks(p, low);
       }
+    }
+    final pages = <List<Widget>>[<Widget>[]];
+    var used = 0.0;
+    for (final b in blocks) {
+      if (used > 0 && used + b.h > cap) { pages.add(<Widget>[]); used = 0; }
+      pages.last.add(b.w);
+      used += b.h;
+    }
+    return pages;
+  }
+
+  List<({double h, Widget w})> _sheetBlocks(ExamPaper p, double scale) {
+    final fs = p.fontSize * scale;
+    final base = TextStyle(fontFamily: p.font, fontSize: fs,
+      height: p.lineSpacing.clamp(0.8, 2).toDouble(), color: Colors.black);
+    final bold = base.copyWith(fontWeight: FontWeight.bold);
+    final small = base.copyWith(fontSize: ((p.fontSize - 1) * scale).clamp(6.0, 40.0).toDouble());
+    final shortageStyle = base.copyWith(fontSize: (fs - 2 * scale).clamp(6.0, 40.0).toDouble(), color: Colors.red[800]);
+    final colGap = p.columnSpacing.clamp(0, 24).toDouble() * scale;
+    final qGap = p.questionSpacing.clamp(0, 24).toDouble() * scale;
+    final cw = _contentWidth;
+    // In edit mode every editable text gains a border and padding (see
+    // _sheetText); account for it so measured and rendered heights agree.
+    final pad = _sheetEditMode ? 6.0 : 0.0;
+    double th(String s, TextStyle st, double w) {
+      final tp = TextPainter(text: TextSpan(text: s, style: st), textDirection: TextDirection.rtl)
+        ..layout(maxWidth: w);
+      return tp.height;
+    }
+    double tw(String s, TextStyle st) {
+      final tp = TextPainter(text: TextSpan(text: s, style: st), textDirection: TextDirection.rtl)
+        ..layout(maxWidth: double.infinity);
+      return tp.width;
+    }
+    double maxOf(List<double> vs) => vs.reduce((a, b) => a > b ? a : b);
+    final out = <({double h, Widget w})>[];
+    void add(double h, Widget w) => out.add((h: h + 1, w: w));
+
+    // Header: school | title block | grade/subject/duration.
+    final third = cw / 4, half = cw / 2;
+    final headerH = maxOf([
+      th(p.school, bold, third) + pad,
+      th(p.title, bold, half) + pad
+        + maxOf([th('للعام الدراسي ', bold, half), th(p.year, bold, (half - tw('للعام الدراسي ', bold)).clamp(20.0, half).toDouble())]) + pad
+        + th('الدور الأول', bold, half),
+      th('الصف: ${gradeNames[p.grade]}', bold, third) + th('المادة: الكيمياء', bold, third)
+        + maxOf([th('الوقت: ', bold, third), th(p.duration, bold, (third - tw('الوقت: ', bold)).clamp(20.0, third).toDouble())]) + pad,
+    ]);
+    add(headerH, Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Expanded(child: _sheetText('school', p.school, bold)),
+      Expanded(flex: 2, child: Column(children: [
+        _sheetText('title', p.title, bold, align: TextAlign.center),
+        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Text('للعام الدراسي ', style: bold),
+          Flexible(child: _sheetText('year', p.year, bold, align: TextAlign.center)),
+        ]),
+        Text('الدور الأول', style: bold, textAlign: TextAlign.center),
+      ])),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('الصف: ${gradeNames[p.grade]}', style: bold),
+        Text('المادة: الكيمياء', style: bold),
+        Row(children: [
+          Text('الوقت: ', style: bold),
+          Flexible(child: _sheetText('duration', p.duration, bold)),
+        ]),
+      ])),
+    ]));
+    add(14, const Divider(height: 14, thickness: 1.4, color: Colors.black87));
+    final noteH = 8 * scale
+      + maxOf([th('ملاحظة: ', bold, cw), th(p.note, bold, (cw - tw('ملاحظة: ', bold)).clamp(20.0, cw).toDouble())]) + pad;
+    add(noteH, Padding(padding: EdgeInsets.symmetric(vertical: 4 * scale), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      Text('ملاحظة: ', style: bold),
+      Flexible(child: _sheetText('note', p.note, bold, align: TextAlign.center)),
+    ])));
+
+    Widget cell(int i, int j) {
+      final item = p.parts[i].items[j];
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: _sheetText('label:$i', part.label, bold)),
-          const SizedBox(width: 12),
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            Text('(', style: bold),
-            _sheetText('marks:$i', '${part.marks}', bold, fieldWidth: 56, keyboardType: TextInputType.number),
-            Text(' درجات)', style: bold),
-          ]),
+          Text('${j + 1}- ', style: base),
+          Expanded(child: _sheetText('itemText:$i:$j', item.text, base)),
         ]),
-        const SizedBox(height: 2),
-        for (var first = 0; first < part.items.length; first += columns)
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (var col = 0; col < columns; col++) ...[
-              Expanded(child: first + col < part.items.length ? cell(first + col) : const SizedBox()),
-              if (col < columns - 1) SizedBox(width: gapW),
-            ],
-          ]),
-        if (part.items.length < part.count)
-          Text('[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]', style: base.copyWith(fontSize: (p.fontSize - 2).clamp(8, 22).toDouble(), color: Colors.red[800])),
+        if (answers) Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('الإجابة: ', style: small),
+          Expanded(child: _sheetText('itemAnswer:$i:$j', item.answer, small)),
+        ]),
       ]);
     }
-    final blocks = <Widget>[];
+
     for (var i = 0; i < p.parts.length; i += 2) {
-      blocks.add(partWidget(i));
-      if (i + 1 < p.parts.length) blocks.add(partWidget(i + 1));
-      blocks.add(Container(height: 1, margin: EdgeInsets.only(bottom: p.questionSpacing.clamp(0, 24).toDouble()), color: Colors.black));
+      for (var k = i; k < i + 2 && k < p.parts.length; k++) {
+        final part = p.parts[k];
+        final columns = part.layoutColumns;
+        final marksW = _sheetEditMode
+          ? tw('(', bold) + 56 + tw(' درجات)', bold)
+          : tw('(${part.marks} درجات)', bold);
+        final labelW = (cw - 12 * scale - marksW).clamp(40.0, cw).toDouble();
+        add(th(part.label, bold, labelW) + 2 * pad + 2 * scale,
+          Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: _sheetText('label:$k', part.label, bold)),
+              SizedBox(width: 12 * scale),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                Text('(', style: bold),
+                _sheetText('marks:$k', '${part.marks}', bold, fieldWidth: 56, keyboardType: TextInputType.number),
+                Text(' درجات)', style: bold),
+              ]),
+            ]),
+            SizedBox(height: 2 * scale),
+          ]));
+        final cellW = (cw - colGap * (columns - 1)) / columns;
+        for (var first = 0; first < part.items.length; first += columns) {
+          var rowH = 0.0;
+          final cells = <Widget>[];
+          for (var col = 0; col < columns; col++) {
+            final j = first + col;
+            if (j >= part.items.length) { cells.add(const Expanded(child: SizedBox())); continue; }
+            final item = part.items[j];
+            var cellH = th(item.text, base, (cellW - tw('${j + 1}- ', base)).clamp(20.0, cellW).toDouble()) + pad;
+            if (answers) {
+              cellH += th(item.answer, small, (cellW - tw('الإجابة: ', small)).clamp(20.0, cellW).toDouble()) + pad;
+            }
+            if (cellH > rowH) rowH = cellH;
+            cells.add(Expanded(child: cell(k, j)));
+          }
+          add(rowH, Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (var c = 0; c < cells.length; c++) ...[
+              cells[c],
+              if (c < cells.length - 1) SizedBox(width: colGap),
+            ],
+          ]));
+        }
+        if (part.items.length < part.count) {
+          final shortageText = '[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]';
+          add(th(shortageText, shortageStyle, cw), Text(shortageText, style: shortageStyle));
+        }
+      }
+      // The two parts of a question share one closing rule, as in the PDF.
+      add(1 + qGap, Container(height: 1, margin: EdgeInsets.only(bottom: qGap), color: Colors.black));
     }
-    return Container(
-      key: _sheetKey,
-      width: _pageWidth,
-      margin: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: Colors.white, boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 2))]),
-      padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 44),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: _sheetText('school', p.school, bold)),
-          Expanded(flex: 2, child: Column(children: [
-            _sheetText('title', p.title, bold, align: TextAlign.center),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text('للعام الدراسي ', style: bold),
-              Flexible(child: _sheetText('year', p.year, bold, align: TextAlign.center)),
-            ]),
-            Text('الدور الأول', style: bold, textAlign: TextAlign.center),
-          ])),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('الصف: ${gradeNames[p.grade]}', style: bold),
-            Text('المادة: الكيمياء', style: bold),
-            Row(children: [
-              Text('الوقت: ', style: bold),
-              Flexible(child: _sheetText('duration', p.duration, bold)),
-            ]),
-          ])),
-        ]),
-        const Divider(height: 14, thickness: 1.4, color: Colors.black87),
-        Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text('ملاحظة: ', style: bold),
-          Flexible(child: _sheetText('note', p.note, bold, align: TextAlign.center)),
-        ])),
-        ...blocks,
-        const SizedBox(height: 6),
-        Column(children: [
-          _sheetText('footer1', p.footer1, bold, align: TextAlign.center),
-          _sheetText('footer2', p.footer2, bold, align: TextAlign.center),
-        ]),
-      ]),
-    );
+    add(6 * scale, SizedBox(height: 6 * scale));
+    add(th(p.footer1, bold, cw) + th(p.footer2, bold, cw) + 2 * pad,
+      Column(children: [
+        _sheetText('footer1', p.footer1, bold, align: TextAlign.center),
+        _sheetText('footer2', p.footer2, bold, align: TextAlign.center),
+      ]));
+    return out;
   }
 
   Widget _sheetText(String key, String value, TextStyle style, {TextAlign align = TextAlign.start, double? fieldWidth, TextInputType? keyboardType}) {

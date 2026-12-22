@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
+import 'package:image/image.dart' as img;
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
@@ -287,10 +288,38 @@ class ExamExports {
     await Share.shareXFiles([XFile(file.path, mimeType: mime, name: '$name.$extension')], subject: 'أسئلة الكيمياء');
     return 'تم تجهيز الملف للمشاركة';
   }
+  /// Flattens a rasterized page onto an opaque white background so the
+  /// saved PNG is a true high-resolution white page (never transparent).
+  /// Every pixel is blended over white explicitly: relying on alpha
+  /// compositing alone leaves fully-transparent page pixels transparent.
+  static Uint8List flattenOnWhite(Uint8List pngBytes) {
+    try {
+      final decoded = img.decodeImage(pngBytes);
+      if (decoded == null) return pngBytes;
+      final out = decoded.convert(numChannels: 4);
+      for (var y = 0; y < out.height; y++) {
+        for (var x = 0; x < out.width; x++) {
+          final pixel = out.getPixel(x, y);
+          final a = pixel.a;
+          if (a == 255) continue;
+          final alpha = a / 255.0;
+          final inv = 1 - alpha;
+          out.setPixelRgba(x, y,
+            (pixel.r * alpha + 255 * inv).round(),
+            (pixel.g * alpha + 255 * inv).round(),
+            (pixel.b * alpha + 255 * inv).round(), 255);
+        }
+      }
+      return Uint8List.fromList(img.encodePng(out));
+    } catch (_) {
+      return pngBytes;
+    }
+  }
+
   static Future<String> images(ExamPaper paper, {bool answers = false}) async {
     final bytes = await pdf(paper, answers: answers);
     final images = <Uint8List>[];
-    await for (final page in Printing.raster(bytes, dpi: 300)) { images.add(await page.toPng()); }
+    await for (final page in Printing.raster(bytes, dpi: 300)) { images.add(flattenOnWhite(await page.toPng())); }
     if (images.isEmpty) return 'لم تُنتج صفحات';
     if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
       final folder = await getDirectoryPath(confirmButtonText: 'حفظ الصور هنا');
