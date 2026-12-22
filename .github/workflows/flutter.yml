@@ -76,6 +76,73 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  android-release:
+    name: Android release APK (signed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check signing secrets
+        id: signcheck
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Signing secrets are not configured (KEYSTORE_BASE64 is empty); skipping the signed release build. Add the four KEYSTORE_* repository secrets to enable it."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Decode signing keystore
+        if: steps.signcheck.outputs.ready == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.pkcs12
+          test -s android/app/upload-keystore.pkcs12
+      - name: Write key.properties from secrets
+        if: steps.signcheck.outputs.ready == 'true'
+        run: |
+          cat > android/key.properties <<EOF
+          storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}
+          keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}
+          keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}
+          storeFile=${{ github.workspace }}/android/app/upload-keystore.pkcs12
+          storeType=PKCS12
+          EOF
+      - uses: actions/setup-java@v6
+        if: steps.signcheck.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        if: steps.signcheck.outputs.ready == 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve Flutter dependencies
+        if: steps.signcheck.outputs.ready == 'true'
+        run: flutter pub get
+      - name: Build signed release APK
+        if: steps.signcheck.outputs.ready == 'true'
+        run: flutter build apk --release
+      - name: Verify signed artifact
+        if: steps.signcheck.outputs.ready == 'true'
+        run: |
+          test -f build/app/outputs/flutter-apk/app-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk chemistry-release.apk
+      - name: Upload signed release APK
+        if: steps.signcheck.outputs.ready == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: chemistry-android-release-apk
+          path: chemistry-release.apk
+          if-no-files-found: error
+          retention-days: 90
+
   windows-debug:
     name: Windows debug bundle
     runs-on: windows-2022
