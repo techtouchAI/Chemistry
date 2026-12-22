@@ -472,6 +472,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
         WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) _fitSheetWidth(); });
       }
       return InteractiveViewer(
+        constrained: false,
         transformationController: _sheetTx,
         minScale: 0.25,
         maxScale: 4,
