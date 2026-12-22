@@ -74,8 +74,15 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     expect(controller.current!.title, 'عنوان معدّل من الورقة');
 
-    // The footer line is editable in the sheet too.
+    // The footer line is editable in the sheet too. Zoom far out first so the
+    // footer (below the fold at fit-page zoom) is within the viewport.
     expect(controller.current!.footer1, ExamPaper.defaultFooter1);
+    await tester.tap(zoomLabel().first);
+    await tester.pump();
+    for (var k = 0; k < 8; k++) {
+      await tester.tap(find.byIcon(Icons.zoom_out));
+      await tester.pump(const Duration(milliseconds: 50));
+    }
     final footerText = find.descendant(
       of: find.byType(InteractiveViewer),
       matching: find.text(ExamPaper.defaultFooter1),
