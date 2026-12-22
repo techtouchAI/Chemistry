@@ -468,7 +468,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
         style: TextButton.styleFrom(minimumSize: const Size(44, 36), padding: EdgeInsets.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
         child: Text('${(_sheetZoom * 100).round()}%'))),
       _sheetIconButton('تكبير', Icons.zoom_in, () => _zoomBy(0.1)),
-      _sheetIconButton('ملاءمة العرض', Icons.stretch_horizontal, _fitSheetWidth),
+      _sheetIconButton('ملاءمة العرض', Icons.swap_horiz, _fitSheetWidth),
       _sheetIconButton('ملاءمة الورقة', Icons.fit_screen, _fitSheetPage),
       _sheetIconButton('معاينة PDF', Icons.description_outlined, () => _showPdfPreview(p)),
       _sheetIconButton('تحرير الورقة', _sheetEditMode ? Icons.edit : Icons.edit_outlined, () {
