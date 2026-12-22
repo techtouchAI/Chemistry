@@ -288,16 +288,28 @@ class ExamExports {
     await Share.shareXFiles([XFile(file.path, mimeType: mime, name: '$name.$extension')], subject: 'أسئلة الكيمياء');
     return 'تم تجهيز الملف للمشاركة';
   }
-  /// Composites a rasterized page onto an opaque white background so the
+  /// Flattens a rasterized page onto an opaque white background so the
   /// saved PNG is a true high-resolution white page (never transparent).
+  /// Every pixel is blended over white explicitly: relying on alpha
+  /// compositing alone leaves fully-transparent page pixels transparent.
   static Uint8List flattenOnWhite(Uint8List pngBytes) {
     try {
       final decoded = img.decodeImage(pngBytes);
       if (decoded == null) return pngBytes;
-      final out = img.Image(width: decoded.width, height: decoded.height);
-      img.fillRect(out, x1: 0, y1: 0, x2: decoded.width - 1, y2: decoded.height - 1,
-        color: img.ColorRgb8(255, 255, 255));
-      img.compositeImage(out, decoded);
+      final out = decoded.convert(numChannels: 4);
+      for (var y = 0; y < out.height; y++) {
+        for (var x = 0; x < out.width; x++) {
+          final pixel = out.getPixel(x, y);
+          final a = pixel.a;
+          if (a == 255) continue;
+          final alpha = a / 255.0;
+          final inv = 1 - alpha;
+          out.setPixelRgba(x, y,
+            (pixel.r * alpha + 255 * inv).round(),
+            (pixel.g * alpha + 255 * inv).round(),
+            (pixel.b * alpha + 255 * inv).round(), 255);
+        }
+      }
       return Uint8List.fromList(img.encodePng(out));
     } catch (_) {
       return pngBytes;
