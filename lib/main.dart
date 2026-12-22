@@ -442,7 +442,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
       IconButton(tooltip: 'تكبير', onPressed: () => _zoomBy(0.1), icon: const Icon(Icons.zoom_in)),
       TextButton(onPressed: _fitSheetWidth, child: const Text('ملاءمة العرض')),
       TextButton(onPressed: _fitSheetPage, child: const Text('ملاءمة الورقة')),
-      IconButton(tooltip: 'معاينة PDF', onPressed: () => _showPdfPreview(p), icon: const Icon(Icons.picture_as_picture)),
+      IconButton(tooltip: 'معاينة PDF', onPressed: () => _showPdfPreview(p), icon: const Icon(Icons.description_outlined)),
       FilterChip(
         avatar: const Icon(Icons.edit, size: 16),
         label: const Text('تحرير الورقة'),
