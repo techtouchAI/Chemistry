@@ -1,0 +1,4769 @@
+{
+ "summary": {
+  "grade1-book": {
+   "pages": 88,
+   "items": 303,
+   "classes": {
+    "signals_no_items": 10,
+    "no_questions": 1,
+    "extracted": 77
+   },
+   "signals_no_items_pages": [
+    1,
+    2,
+    3,
+    4,
+    22,
+    32,
+    46,
+    49,
+    68,
+    84
+   ],
+   "no_questions_pages": [
+    5
+   ]
+  },
+  "grade2-book": {
+   "pages": 96,
+   "items": 239,
+   "classes": {
+    "no_questions": 3,
+    "signals_no_items": 25,
+    "extracted": 68
+   },
+   "signals_no_items_pages": [
+    2,
+    3,
+    4,
+    5,
+    10,
+    11,
+    12,
+    14,
+    18,
+    20,
+    32,
+    35,
+    43,
+    49,
+    50,
+    52,
+    56,
+    57,
+    63,
+    64,
+    66,
+    69,
+    79,
+    90,
+    93
+   ],
+   "no_questions_pages": [
+    1,
+    95,
+    96
+   ]
+  },
+  "grade1-handout": {
+   "pages": 85,
+   "items": 291,
+   "classes": {
+    "no_questions": 3,
+    "signals_no_items": 4,
+    "extracted": 78
+   },
+   "signals_no_items_pages": [
+    2,
+    42,
+    50,
+    52
+   ],
+   "no_questions_pages": [
+    1,
+    3,
+    85
+   ]
+  },
+  "grade2-handout": {
+   "pages": 87,
+   "items": 204,
+   "classes": {
+    "no_questions": 2,
+    "signals_no_items": 11,
+    "extracted": 74
+   },
+   "signals_no_items_pages": [
+    2,
+    12,
+    15,
+    32,
+    40,
+    42,
+    48,
+    66,
+    70,
+    72,
+    74
+   ],
+   "no_questions_pages": [
+    1,
+    3
+   ]
+  }
+ },
+ "sources": [
+  {
+   "grade": 1,
+   "sourceKind": "book",
+   "pages": [
+    {
+     "page": 1,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 173
+     },
+     "class": "signals_no_items",
+     "snippet": "الكيمياء جمهورية العراق وزارة التربية المديرية العامة للمناهج الصف األول المتوسط الصف األول المتوسط تنقيح لجنة من وزارة التربية تأليف أ.د. ع"
+    },
+    {
+     "page": 2,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 120
+     },
+     "class": "signals_no_items",
+     "snippet": "رسم وتصميم أمل ابراهيم محسن المشرف العلمي على الطبع م. م. محمد عبد الخالق حسين المشرف الفني على الطبع م.م. محمد سعدي عزيز تصميم الغالف فراس "
+    },
+    {
+     "page": 3,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1078
+     },
+     "class": "signals_no_items",
+     "snippet": "مقدمة انطالقاً من االهتمام بمناهج التعليم وتحديثها على وفق التطورات العلمية والتربوية، وبعد ،انجاز االطار العام للمناهج، وتأليف كتب العلوم ف"
+    },
+    {
+     "page": 4,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 4,
+      "arabic_chars": 170
+     },
+     "class": "signals_no_items",
+     "snippet": "2 1 6................. خواص المادة : الفصل األول 25.........الذرات والعناصروالمركبات :الفصل الثاني 50 .........ترتيب العناصر واصنافها : الفص"
+    },
+    {
+     "page": 5,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 265
+     },
+     "class": "no_questions",
+     "snippet": "1 الوحدة االولى المادة الفصل االول : خواص المادة الدرس االول : حركة جزيئات المادة الدرس الثاني : طرائق فصل المواد الدرس الثالث : الكيمياء في"
+    },
+    {
+     "page": 6,
+     "items": 6,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 701
+     },
+     "class": "extracted",
+     "snippet": "حركة قطرات الماء :خطوات العمل . امال القطارة بالماء1 اضغط على القطارة برفق حتى تنزل قطرة ماء ولكن 2 حاول أال تترك القطرة تسقط تمامًا من القط"
+    },
+    {
+     "page": 7,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 19,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1314
+     },
+     "class": "extracted",
+     "snippet": ":الفكـــرة الرئيســــة المادة التي نراها حولنا موجودة أساسًا في ثالث حاالت ، صلبة وسائلة وغازية. يمكن تمييز حاالت المادة الثالث هذه بسهولة ب"
+    },
+    {
+     "page": 8,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 853
+     },
+     "class": "extracted",
+     "snippet": "8 وبسبب الحركة االهتزازية تحصل تصادمات بين جزيئات المادة، فتنبعث طاقة تسمح بتوصيل الحرارة .من جزء إلى جزء اخر كما في المعادن، وان تكون قابلة"
+    },
+    {
+     "page": 9,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 20,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1107
+     },
+     "class": "extracted",
+     "snippet": "9 ما الفرق بين حركة الجزئيات في الحالتين السائلة والغازية؟:سؤال تتحرك الجزيئات في الحالة السائلة فضالً عن الحركة االهتزازية نوعين اخريين من "
+    },
+    {
+     "page": 10,
+     "items": 5,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 744
+     },
+     "class": "extracted",
+     "snippet": "10 أن جزيئات الماء الساخن تتحرك على نحو أسرع من جزيئات الماء البارد، والسبب يعود الى ان من اهم عوامل زيادة حركة الجزيئات في المواد هي عملية "
+    },
+    {
+     "page": 11,
+     "items": 9,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 14,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 456
+     },
+     "class": "extracted",
+     "snippet": "11 كيف تحافظ المواد الصلبة على شكلها وصالبتها؟ 1 الجزيئات في الحالة السائلة تُظهر حركة اهتزازية وفي الوقت نفسه، يمكنها أيضًا 2 . إظهار حركات"
+    },
+    {
+     "page": 12,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1033
+     },
+     "class": "extracted",
+     "snippet": "12 :الفكـــرة الرئيســــة ترتبط المواد او العناصر مع بعضها بعض مكونة مخاليط او مركبات. بفضل تقنيات الفصل المختلفة الموجودة يمكن فصل هذه المر"
+    },
+    {
+     "page": 13,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 811
+     },
+     "class": "extracted",
+     "snippet": "13 برأيك ما الطريقة المناسبة لفصل الزيت الممزوج مع الماء؟:سؤال قمع الفصل-2 اداة زجاجية ذات شكل مخروطي مقلوب تعلوه نصف كرة لها فتحة، وفي أسفل"
+    },
+    {
+     "page": 14,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 801
+     },
+     "class": "extracted",
+     "snippet": "14 الطرد المركزي-5 هل الحظت عند ذهابك الى مختبر طبي لغرض اجراء فحص الدم، ان مساعد المختبر يضع سائل الدم في انبوبة ويغلقها ومن ثم يضعها في جه"
+    },
+    {
+     "page": 15,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1233
+     },
+     "class": "extracted",
+     "snippet": "15 (الكروماتوغرافيا الورقية) الكتابة الملونة-6 تقنية شائعة االستعمال لفصل خليط من المواد الكيميائية الى مكوناته األولية. تعتمدعلى خاصية االن"
+    },
+    {
+     "page": 16,
+     "items": 9,
+     "signals": {
+      "question_marks": 9,
+      "imperative_starts": 13,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 643
+     },
+     "class": "extracted",
+     "snippet": "16 كيف تتم عملية تحليل الماء كهربائياً؟1 يترسب الرمل على ورقة الترشيح بينما ينفذ الماء خالل ورقة الترشيح، ما تفسير ذلك؟2 يتفكك جزيء الماء ال"
+    },
+    {
+     "page": 17,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1033
+     },
+     "class": "extracted",
+     "snippet": "17 :الفكـــرة الرئيســــة للمواد أهمية كبيرة جدا في حياتنا اليومية ويمكن تصنيفها على أساس وجودها على أنها مواد طبيعية أو . مصنعة :نتاجات الت"
+    },
+    {
+     "page": 18,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 915
+     },
+     "class": "extracted",
+     "snippet": "18 ما أهمية الماء في حياتنا اليومية ؟ الماء مادةٌ شفافةٌ عديمة اللون والرائحة، وهو أكثر المركّبات الكيميائيّة انتشاراً على سطح األرض جزيء ال"
+    },
+    {
+     "page": 19,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 789
+     },
+     "class": "extracted",
+     "snippet": "19 ما أهمية النفط الخام في حياتنا اليومية ؟ تُعزى اهمية النفط الخام او الذهب االسود بأنه المصدر الرئيس للطاقة فهو عصب الحضارة الحديثة والصنا"
+    },
+    {
+     "page": 20,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 724
+     },
+     "class": "extracted",
+     "snippet": "20 ما المقصود بالمنظفات؟:سؤال ما المنظفات والمطهرات والمًعقمات ؟ تحتوي البيئة المحيطة بنا على انواع مختلفة من الجراثيم والفايروسات التي تكون"
+    },
+    {
+     "page": 21,
+     "items": 7,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 12,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 340
+     },
+     "class": "extracted",
+     "snippet": "21 كيف تفسر اهمية قطبية جزيء الماء، وضح ذلك؟1 . اذكر بعض الخصائص الفريدة لجزيء الماء2 . يُعد النفط الخام من مصادر الطاقة غير المتجددة، وضح ذ"
+    },
+    {
+     "page": 22,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 741
+     },
+     "class": "signals_no_items",
+     "snippet": "22 تطبيـقات الكيميـاء في الحيــاة الكيميــاء والهندسة تعتبر الهندسة الكيميائيّة من أحد فروع علم الهندسة التي تختص بتصميم، وتشغيل، وبناء اآلا"
+    },
+    {
+     "page": 23,
+     "items": 2,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 5,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 854
+     },
+     "class": "extracted",
+     "snippet": "23 تهتز فيها جزيئات المادة حول موضعها الثابت وتكون فيها .الحركة بطيئة وضئيلة مواد كيميائية لها القدرة على نزع األوساخ سواء كانت صلبة .أو سائ"
+    },
+    {
+     "page": 24,
+     "items": 9,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 12,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 651
+     },
+     "class": "extracted",
+     "snippet": "24 :اسئلة ذات اجابات قصيرة-3 بين الفرق بين المنظفات والمعقمات؟ 1 ؟ ما مكونات خلية التحليل الكهربائي للماء 2 قارن بين حاالت المادة الثالث من "
+    },
+    {
+     "page": 25,
+     "items": 5,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 580
+     },
+     "class": "extracted",
+     "snippet": "25 مــا مدارات الـــذرة ؟ :خطوات العمل أرسم اربع دوائر في الورقة، واكتب حول الدائرة المركزية1 ، والثانية1 (النواة) ، واكتب حول الدائرة االول"
+    },
+    {
+     "page": 26,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1181
+     },
+     "class": "extracted",
+     "snippet": "26 :الفكـــرة الرئيســــة تتـــكون الــــذرة من النــــواة وااللكترونــــات، تتمركـــــز ،النواة في وســـــط الذرة وتحتوي علــــــى البروتون"
+    },
+    {
+     "page": 27,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 51,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1022
+     },
+     "class": "extracted",
+     "snippet": "27 نيوترونات اكتب العدد8 بروتونات و8 يحتويO ذرة عنصر األوكسجين على :سؤال الذري والعدد الكتلي للذرة؟ ، ما عدد االلكترونات والبروتونات13 وعدده"
+    },
+    {
+     "page": 28,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 867
+     },
+     "class": "extracted",
+     "snippet": "28 -يعرف رموز بعض العنارص يف الطبيعة يستنتج كيف تتكون االيونات-2 يتعرف عىل بعض انواع الجزيئات-3 يقارن بني العنرص ونظريه-4 يحسب الكتلة الذرية"
+    },
+    {
+     "page": 29,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 27,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 612
+     },
+     "class": "extracted",
+     "snippet": "29 11 كيف يمكننا تمثيل العدد الذري والعدد الكتلي لعنصر الصوديوم الذي عدده الذري:سؤال ؟23 وعدد كتلته :)X( الطريقة املقبولة لإلشارة إىل العدد "
+    },
+    {
+     "page": 30,
+     "items": 4,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 25,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 878
+     },
+     "class": "extracted",
+     "snippet": "30 ما المدار األلكتروني؟:سؤال دوران اإللكترون حول النواة انظر إلى مروحة كهربائية وهي-1 .ساكنة هل يمكنك تمييز عدد األذرع-2 المتصلة بها؟ اشغل "
+    },
+    {
+     "page": 31,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 25,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1047
+     },
+     "class": "extracted",
+     "snippet": "31 .2 الذي عدده الذري يساويHe ارسم التوزيع االلكتروني لعنصر الهيليوم:سؤال كيف يتم التوزيع االلكتروني للذرة؟ هل سألنا انفسنا عن كيفية توزيع ا"
+    },
+    {
+     "page": 32,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 328
+     },
+     "class": "signals_no_items",
+     "snippet": "32 : = تانورتكلالا ددع = تانوتوربلا ددع = يرذلا ددعلا : نوروبل أمثلة5 5 = : العدد الذري = عدد البروتونات = عدد االلكتروناتB عنصر البورون 7 ="
+    },
+    {
+     "page": 33,
+     "items": 9,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 23,
+      "section_markers": 4,
+      "fill_blanks": 0,
+      "arabic_chars": 513
+     },
+     "class": "extracted",
+     "snippet": "33 ما العدد الذري والعدد الكتلي لعنصر االلمنيوم؟1 ارسم ذرة عنصر الفلور التي تحوي تسع الكترونات موضحا فيها التوزيع االلكتروني2 :على المدارات،"
+    },
+    {
+     "page": 34,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1364
+     },
+     "class": "extracted",
+     "snippet": "34 :الفكـــرة الرئيســــة العناصـــر تتحول إلى أيونــــات لغــــرض تكوين الجزيئات. هناك فرق .بين جزي العنصـــر وجزي المركب .لبعض العناصــر ن"
+    },
+    {
+     "page": 35,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 21,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1160
+     },
+     "class": "extracted",
+     "snippet": "35 )، وكذلك المجاميع الذرية+1 ( مما تقدم نجد ان الذرة التي تفقد الكتروناً تكون أيوناً موجب الشحنة ). والذرة التي تفقد الكترونين تصبح أيوناً "
+    },
+    {
+     "page": 36,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 798
+     },
+     "class": "extracted",
+     "snippet": "36 اذكــر اربـعة عناصــر جزيئاتــها ثنائيـــة الـذرة؟:سؤال مم تتكـــون الجزيئات؟ الجزيء هو اصغر وحدة في المادة توجد بحالة منفردة و تحتفظ بخو"
+    },
+    {
+     "page": 37,
+     "items": 6,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 24,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 906
+     },
+     "class": "extracted",
+     "snippet": "37 ما نظـــير العنصــــر؟ :سؤال :نشــاط العنصر؟ مــا نظيـــر االختالف الرئيسي بين العناصر يعــــود إلى اختـــــــالفها في عـــــدد .البروتون"
+    },
+    {
+     "page": 38,
+     "items": 14,
+     "signals": {
+      "question_marks": 9,
+      "imperative_starts": 25,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 508
+     },
+     "class": "extracted",
+     "snippet": "38 . هنا ؟ وضح ذلك بالرسم2 ، ماذا يمثل الرقمO2 وH2 الجزيئات1 ارسم ذرة وأيون عنصر النتروجين، ماذا تتوقع؟ أسيكون أيوناً موجباً ام سالباً؟ علما"
+    },
+    {
+     "page": 39,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1153
+     },
+     "class": "extracted",
+     "snippet": "39 ما جزيء المركب؟:سؤال :الفكـــرة الرئيســــة المركبات تتكون من اتحاد عنصرين أو اكثر بنسب وزنية ثابتة، وترتبط ذرات المركبات ،بوساطـــة رواب"
+    },
+    {
+     "page": 40,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1043
+     },
+     "class": "extracted",
+     "snippet": "40 ؟ كيف تصنف المركبات الكيميائية العالم من حولنا يتألف من مركبات كيميائية، وهذه المركبات تتكون من ارتباط ذرات العناصر المختلفة التي ترتبط ف"
+    },
+    {
+     "page": 41,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 611
+     },
+     "class": "extracted",
+     "snippet": "41 ما خواص المركبات األيونية؟:سؤال : وهي الرابطة التي تنشأ بين ذرتين ال تميالن إلى فقدان أو اكتساب الرابطة التساهمية الرابطة التساهمية 2 .ال"
+    },
+    {
+     "page": 42,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 849
+     },
+     "class": "extracted",
+     "snippet": "42 المركبات التي تتكون هي : المركبات التساهمية : المركبات التساهمية 2 عن طريق ارتباط عناصرها برابطة تساهمية. ولهذه المركبات خصائص، تكون مواد"
+    },
+    {
+     "page": 43,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 851
+     },
+     "class": "extracted",
+     "snippet": "43 : اذكـــر نـــوع وعدد الذرات التي يتـــألف منها كل من المركبــــات اآلتيــــة :سؤال حامض الكبريتيكH2SO4 ، الميثانCH4 كيف نعبر عن الصيغ ال"
+    },
+    {
+     "page": 44,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 16,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1144
+     },
+     "class": "extracted",
+     "snippet": "44 طريقة كتابة صيغة مركب هيدروكسيد المغنسيوم نكتب رموز عناصرالمركب-1 نكتب عدد الشحنات لكل آيون-2 نبادل عدد الشحنات بدون االشارة-3 نكتب الصيغ"
+    },
+    {
+     "page": 45,
+     "items": 8,
+     "signals": {
+      "question_marks": 9,
+      "imperative_starts": 10,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 335
+     },
+     "class": "extracted",
+     "snippet": "45 لماذا تكون للمركبات األيونية درجات انصهار عالية؟ 1 ما سبب تكون الروابط األيونية؟2 ال يمكن فصل المركب اال بالطرائق الكيميائية، فسر ذلك؟3 :"
+    },
+    {
+     "page": 46,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 662
+     },
+     "class": "signals_no_items",
+     "snippet": "46 الكيمياء والصناعة الصناعات الكيميائية هي التي تهتم بصورة رئيسة ،في انتاج انواع مختلفة من المواد الكيمياوية ،مثل عمليات إنتاج المواد البتر"
+    },
+    {
+     "page": 47,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 12,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 831
+     },
+     "class": "extracted",
+     "snippet": "47 . جسيمات تكون ذات احجام اصغر من الذرة . عدد البروتونات الموجودة داخل نواة العنصر ذرة أو مجموعة ذرات مرتبطة،غير متعادلة كهربائيًا ذات . شح"
+    },
+    {
+     "page": 48,
+     "items": 9,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 20,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 825
+     },
+     "class": "extracted",
+     "snippet": "48 :اسئلة ذات اجابات قصيرة-3 ما سبب اهمال كتلة االلكترون في حساب كتلة الذرة؟ 1 ما الفرق بين األيون الموجب واأليون السالب؟ 2 قارن بين خصائص ا"
+    },
+    {
+     "page": 49,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 315
+     },
+     "class": "signals_no_items",
+     "snippet": "49 الفصل الثالث: ترتيب العناصر واصنافها الدرس األول: الجدول الدوري الدرس الثاني: الفلزات الدرس الثالث: الالفلزات واشباه الفلزات الفصل الرابع"
+    },
+    {
+     "page": 50,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 732
+     },
+     "class": "extracted",
+     "snippet": "50 )7( أقطع ورق مقوى على اشكال هندسية وبواقع1 لكل شكل هندسي: مربع، مستطيل، مثلث، دائرة وأُرقم كل .)7ـ1( مجموعة باالرقام من أضع جميع االشكال "
+    },
+    {
+     "page": 51,
+     "items": 1,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 790
+     },
+     "class": "extracted",
+     "snippet": "51 :الفكـــرة الرئيســــة الجـــــدول الــــدوري مخطط لتنظــيم وعــــرض العناصر ووضعها فيه حســـــب تشابه .وتسلسل خواصها :نتاجات التعلم في ن"
+    },
+    {
+     "page": 52,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 16,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1308
+     },
+     "class": "extracted",
+     "snippet": "52 الجدول الدوري الحديث العناصر في جدول، واعتمد في ترتيبه على قيم االعداد الذرية لكل1913 رتب العالم موزلي عام عنصر منها، وهكذا اضاف تحديثاً "
+    },
+    {
+     "page": 53,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 309
+     },
+     "class": "extracted",
+     "snippet": "53 لماذا تسمى الزمر في الجدول الدوري بعض االحيان بالعائلة؟:سؤال .)B( )، وعشر زمر فرعية يرمز لها بالحرفA( يتألف الجدول الدوري بشكل عام من سبع"
+    },
+    {
+     "page": 54,
+     "items": 4,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 21,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 817
+     },
+     "class": "extracted",
+     "snippet": "54 كيف أقرأ مربع العنصر في الجدول الدوري عنصراً، ولكل118 يحتوي الجدول الدوري الحديث على :ًعنصر مربع خاص به، ويكتب في كل مربع اسم العنصر مثال"
+    },
+    {
+     "page": 55,
+     "items": 10,
+     "signals": {
+      "question_marks": 10,
+      "imperative_starts": 18,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 610
+     },
+     "class": "extracted",
+     "snippet": "55 ماذا يسمى الجدول الذي يحتوي على العناصر الكيميائية؟1 ماذا نسمي كل من االعمدة االفقية واالعمدة الرأسية في الجدول الدوري؟2 ما التحديث الذي "
+    },
+    {
+     "page": 56,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 912
+     },
+     "class": "extracted",
+     "snippet": "56 :الفكـــرة الرئيســــة تصنف العناصر إلى الفلزات والالفلزات واشباه الفلزات اعتمــــــاداً على التشابه في خصائصــها وباالعتــــــماد على مو"
+    },
+    {
+     "page": 57,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 878
+     },
+     "class": "extracted",
+     "snippet": "57 اذكر خاصيتـيـــن للفلزات؟:سؤال الفــــلزات جميع الفلزات مواد صلبة في درجة حرارة الغرفة، ماعدا .الزئبق يكون في حالته السائلة في هذه الدرجة"
+    },
+    {
+     "page": 58,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1151
+     },
+     "class": "extracted",
+     "snippet": "58 لماذا تشترك الفلزات في نفس الخواص؟ سبق ان ذكرنا ان الذرات لها الكترونات مرتبة في مدارات حول النواة. وااللكترونات التي توجد في .مداراتها ا"
+    },
+    {
+     "page": 59,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 981
+     },
+     "class": "extracted",
+     "snippet": "59 لماذا تعد الفلزات القلوية اكثر فعالية من الفلزات القلوية الترابية؟ :سؤال الفلزات في الجدول الدوري تتشابه خواص الفلزات في الزمرة (العائلة)"
+    },
+    {
+     "page": 60,
+     "items": 10,
+     "signals": {
+      "question_marks": 10,
+      "imperative_starts": 12,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 503
+     },
+     "class": "extracted",
+     "snippet": "60 بأي طريقة تكون الفلزات متشابهة؟ وبأي طريقة تكون مختلفة؟ 1 طلب إليك عمل مرآة ليست من الزجاج لوضعها في مكان يتعرض للحصى، اقترح 2 مادة تصنع "
+    },
+    {
+     "page": 61,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1304
+     },
+     "class": "extracted",
+     "snippet": "61 :الفكـــرة الرئيســــة الالفلزات عناصر ليس لها لمعان وغير قابلة للطرق والسحب، ورديئة التوصيل للكهرباء والحرارة، اما اشباه الفلزات فلها خو"
+    },
+    {
+     "page": 62,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1056
+     },
+     "class": "extracted",
+     "snippet": "62 ما العناصــر االســاســـية من الالفلـــزات التي لها اهميــة في حيــاتنا؟:سؤال مااهمية الالفلزات في حياتنا؟ أنظر إلى يمين الخط المتعرج من "
+    },
+    {
+     "page": 63,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1056
+     },
+     "class": "extracted",
+     "snippet": "63 عند استخدامك الجدول الدوري، اين تتوقع وجود العناصر المتماثلة في خواصها؟:سؤال ما خواص الفحم؟ أكسر قطعة من الفحم-1 وحركها بين أصابعك، وسجل "
+    },
+    {
+     "page": 64,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 664
+     },
+     "class": "extracted",
+     "snippet": "64 ما صور عنصر الكاربون؟ :سؤال :) بعض خواص الزمر( العائلة )الزمرة الثالثة (عائلة البورون ) شبه فلز سريع الكسر3A( ) هو العنصر الوحيد في الزمر"
+    },
+    {
+     "page": 65,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 649
+     },
+     "class": "extracted",
+     "snippet": "65 لماذا تحتاج الكائنات الحية إلى مركبات النتروجين؟ :سؤال )عائلة األوكسجين( الزمرة السادسة تقريبا من46% )، ويشكل6A( األوكسجين عنصر ال فلزي ي"
+    },
+    {
+     "page": 66,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 539
+     },
+     "class": "extracted",
+     "snippet": "66 ماذا تعني كلمة هالوجين؟ :سؤال )عائلة الفـــلور( الزمرة السابعة ) في7A( تسمى الهالوجينات، وهي العناصر الخمسة التي تقع في الزمرة السابعة ال"
+    },
+    {
+     "page": 67,
+     "items": 10,
+     "signals": {
+      "question_marks": 10,
+      "imperative_starts": 15,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 514
+     },
+     "class": "extracted",
+     "snippet": "67 كيف يمكنك التوضيح بان اشباه الفلزات ليست فلزات وال الفلزات؟1 ما الذي يجعل خواص الالفلزات في الزمرة الواحدة تتشابه؟2 ماذا تتنبأ لتغير الخو"
+    },
+    {
+     "page": 68,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 630
+     },
+     "class": "signals_no_items",
+     "snippet": "68 تطبيـقات الكيميـاء في الحيــاة الكيميــاء والبيئــة يعد تدوير فلز االلمنيوم المجمع من النفايات واستخراج االلمنيوم النقي منه ارخص بكثير من"
+    },
+    {
+     "page": 69,
+     "items": 4,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 777
+     },
+     "class": "extracted",
+     "snippet": "69 . عناصر يمكن طرقها وسحبها دون ان تنكسر . العناصر الموضوعة في الصفوف االفقية في الجدول الدوري توضع فيها العناصر التي تمتلك خواصاً كيميائية"
+    },
+    {
+     "page": 70,
+     "items": 10,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 11,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 637
+     },
+     "class": "extracted",
+     "snippet": "70 )؟A( بم يتشابه عنصر الهيدروجين مع عناصر الزمرة األولى1 كم زمرة يتألف منها الجدول الدوري؟2 . هل تتشابه خواص الصوديوم اكثر مع خواص الليثيوم"
+    },
+    {
+     "page": 71,
+     "items": 9,
+     "signals": {
+      "question_marks": 9,
+      "imperative_starts": 17,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 651
+     },
+     "class": "extracted",
+     "snippet": "71 كيف تستدل على حدوث التفاعل الكيميائي؟ :خطوات العمل . أحضر قطعة من الفحم ثم اكسرها، هل تغيرت خواصها1 أضع قطعة صغيرة من الفحم في قدح فيه ما"
+    },
+    {
+     "page": 72,
+     "items": 5,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1468
+     },
+     "class": "extracted",
+     "snippet": "72 ما التفاعل الكيميائي؟ عند حرق ورقة نالحظ انها تصبح سوداء اللون بعد حرقها، فماذا حدث لها؟ ولماذا اليمكن اعادتها إلى صورتها األولى؟ عندما ت"
+    },
+    {
+     "page": 73,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 900
+     },
+     "class": "extracted",
+     "snippet": "73 كيف نستدل على حدوث تفاعل كيميائي؟ نستطيع تمييز المواد بعضها من بعض، ونستدل عليها من خالل اشكالها، لونها، ملمسها، فكيف نستدل على حدوث التف"
+    },
+    {
+     "page": 74,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 747
+     },
+     "class": "extracted",
+     "snippet": "74 ؟ ماانواع التفاعالت الكيميائية نظراً لوجود عدد هائل من التفاعالت الكيميائية التي تجري طبيعيا أو في المختبرات الكيميائية أو صناعياً، لذا ا"
+    },
+    {
+     "page": 75,
+     "items": 3,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 869
+     },
+     "class": "extracted",
+     "snippet": "75 أذكر مثال على تفاعل استبدال احادي ومثال على تفاعل استبدال ثنائي؟:سؤال تفاعل االستبدال :ًرابعا : ويكون على نوعين استبدال احادي1 ، عملية تف"
+    },
+    {
+     "page": 76,
+     "items": 12,
+     "signals": {
+      "question_marks": 9,
+      "imperative_starts": 13,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 509
+     },
+     "class": "extracted",
+     "snippet": "76 لماذا النستطيع حفظ الخل في وعاء مصنوع من االلمنيوم؟ ونستطيع حفظه في وعاء زجاجي؟1 ما سبب حدوث الفوران عند اضافة الخل إلى خميرة الخبز؟2 :تف"
+    },
+    {
+     "page": 77,
+     "items": 4,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 21,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1309
+     },
+     "class": "extracted",
+     "snippet": "77 :كما يمكن ان نعبر عن التفاعل السابق عن طريق رسم النماذج الجزيئية يصبح التعبير في اعاله كاالتي عبر استعمال الرموز والصيغ الكيميائية عن تفا"
+    },
+    {
+     "page": 78,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 993
+     },
+     "class": "extracted",
+     "snippet": "78 عند التعبير عن التفاعل السابق فأنك تستطيع ان نستنتج ان جزيء هيدروجين اشترك في التفاعل مع .جزيء أوكسجين فنتج عن تفاعلهما جزيء ماء يوضح الت"
+    },
+    {
+     "page": 79,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1116
+     },
+     "class": "extracted",
+     "snippet": "79 ماالمعادلة الكيميائية الرمزية؟ يعبر عن العناصر وكذلك عن المركبات بصيغ تركيبية. وعند كتابة رموز هذه العناصر أو صيغ المركبات في المعادالت ع"
+    },
+    {
+     "page": 80,
+     "items": 7,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 5,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 532
+     },
+     "class": "extracted",
+     "snippet": "80 2 الدرس 2 الدرس مراجعة الدرس اختبـــر معلوماتي :الفكرة الرئيسة ماذا تمثل المعادلة الكيميائية الرمزية ؟1 ما اهمية التعبير عن التفاعالت الك"
+    },
+    {
+     "page": 81,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 22,
+      "section_markers": 1,
+      "fill_blanks": 1,
+      "arabic_chars": 1074
+     },
+     "class": "extracted",
+     "snippet": "81 :الفكـــرة الرئيســــة موازنة المعادلة الكيميائية طريقة حسابية يتم بها جعل مجموع عدد ذرات كل عنصر في طرفي المعادلة .ًمتساويا :نتاجات التع"
+    },
+    {
+     "page": 82,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 770
+     },
+     "class": "extracted",
+     "snippet": "82 المواد الناتجة المواد المتفاعلة الذرات ذرة4 ذرة4 هيدروجين ذرة2 ذرة2أوكسجين :واالن لنزن التفاعل اآلتي نالحظ ان جزيء هيدروجين متكون من ذرتي"
+    },
+    {
+     "page": 83,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1138
+     },
+     "class": "extracted",
+     "snippet": "83 طريقة موازنة المعادلة : نحسب عدد ذرات كل عنصر في المواد المتفاعلة وعدده في المواد الناتجة مثال:ًأوال N2 + H2 NH3 جزيء النتروجين اشتركت من"
+    },
+    {
+     "page": 84,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1284
+     },
+     "class": "signals_no_items",
+     "snippet": "84 وعند اخذ مثال اخر كتفاعل يوديد البوتاسيوم والبروم لتكوين بروميد البوتاسيوم واليود تكتب المعادلة KI + Br2 KBr + I2 :الرمزية كاالتي نالحظ م"
+    },
+    {
+     "page": 85,
+     "items": 9,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 19,
+      "section_markers": 3,
+      "fill_blanks": 1,
+      "arabic_chars": 499
+     },
+     "class": "extracted",
+     "snippet": "85 : في المعادلة اآلتية هناك نقص في المواد المتفاعلة، بين ماهي ثم وازن المعادلة1 Mg + .......... Mg3N2 : المعادلة اآلتية كتبت بشكل خاطئ وضح "
+    },
+    {
+     "page": 86,
+     "items": 4,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 756
+     },
+     "class": "extracted",
+     "snippet": "86 تطبيـقات الكيميـاء في الحيــاة االمالح المعدنية واهميتها لجسم االنسان الكيمياء والصحة تسمى المواد الغذائية غير العضوية التي تنظم العديد م"
+    },
+    {
+     "page": 87,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 10,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 650
+     },
+     "class": "extracted",
+     "snippet": "87 . تفاعل كيميائي احد نواتجه دائما أوكسيد العنصر عملية اتحاد كيميائي بين مادتين او اكثر لتكوين مادة واحدة .جديدة عندمـــا تكون عدد ذرات الع"
+    },
+    {
+     "page": 88,
+     "items": 8,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 16,
+      "section_markers": 2,
+      "fill_blanks": 0,
+      "arabic_chars": 601
+     },
+     "class": "extracted",
+     "snippet": "88 : مساوي الى 3NH3 عدد ذرات الهايدروجين في مركب االمونيا3 ذرات3 - ذرات ج6 - ذرات ب9 - أ : العدد الذي يجعل المعادلة اآلتية موزونة هو4 Mg + N"
+    }
+   ]
+  },
+  {
+   "grade": 2,
+   "sourceKind": "book",
+   "pages": [
+    {
+     "page": 1,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 160
+     },
+     "class": "no_questions",
+     "snippet": "جمهورية العراق وزارة الرتبية املديرية العامة للمناهج الكيمياء للصف الثاني املتوسط املؤلفون د.هدى صالح كريم خلود مهدي سامل كريم عبدالحسني كحي"
+    },
+    {
+     "page": 2,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 200
+     },
+     "class": "signals_no_items",
+     "snippet": "المشرف العلمي على الطبع د. هدى صالح كريم المشرف الفني على الطبع م.م. نور فخري خلف الخبير اللغوي د. كريم عبدالحسين تصميم الكتاب علي غازي جواد"
+    },
+    {
+     "page": 3,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1400
+     },
+     "class": "signals_no_items",
+     "snippet": "3 مقدمة نظراً لما للكيمياء من دور فاعل ورئيس في مجاالت الحياة جميعها فقد شُرع البدء .بتدريسها من الصف األول المتوسط مقرراً دراسياً مستقالً ب"
+    },
+    {
+     "page": 4,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 281
+     },
+     "class": "signals_no_items",
+     "snippet": "4 احملتوى الوحدة الوحدة الوحدة الفصل الأول الفصل الثالث الفصل اخلام~س الفصل الثاين الفصل الرابع الفصل ال~ساد6س 1 2 3 رقم الصفحة العنار"
+    },
+    {
+     "page": 5,
+     "items": 0,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 279
+     },
+     "class": "signals_no_items",
+     "snippet": "5 الفصلُ الأول: العنا8رصُ والرتابطُ الكيميائي )الدر6سُ الأول: البناءُ الذريُّ للعنا8رصِ (�ألكرتونات التكاف¥ؤ ُالدر6سُ الثاين: الروابطُ الكي"
+    },
+    {
+     "page": 6,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 705
+     },
+     "class": "extracted",
+     "snippet": "6 العناUرصُ والرتابطُ الكيميائيٌّ نشاطٌ ا6ستهاليل ميكنُ لجسيامتِ الصمغِ أن ترتبطَ بجسيامتِ مادة ِأخرى مام يجعلُ األجسامَ متامسكة، ينتجُ عن "
+    },
+    {
+     "page": 7,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 32,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 2003
+     },
+     "class": "extracted",
+     "snippet": "7 إن الكرتونات الغالفِ الخارجي هي املسؤولةُ عن السلوكِ الكيميايئ للذرةِ، لذلك متيلُ الذرةُ إىل فقدانِ أو اكتسابِ أو املشاركة بعددٍ من الكرتو"
+    },
+    {
+     "page": 8,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1361
+     },
+     "class": "extracted",
+     "snippet": "8 إن الذراتِ ذات الغالفِ األلكرتوين الخارجي (األخري) اململوء باأللكرتوناتِ متتازُ عنارصُها بدرجةٍ عاليةٍ من )Ne( )، وذرة عنرص النيونHe( االس"
+    },
+    {
+     "page": 9,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 16,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1041
+     },
+     "class": "extracted",
+     "snippet": "9 :ُالأيون ُتفقدُ أو تكتسبُ ذرات بعضِ العنارصِ ذات الغالف األلكرتوين الخارجي غري املمتلئ ألكرتوناً أو أكرث لتتحول .اىل أيونٍ موجب أو سالب هو"
+    },
+    {
+     "page": 10,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1024
+     },
+     "class": "signals_no_items",
+     "snippet": "10 :)F( مثال آخر لذرة وأيون الفلور تَبينَّ من الدراسةِ السابقةِ أنَّ الذرات ذات الغالفِ األلكرتوين الخارجي الـمُشبع تكونُ بدرجةٍ عاليةٍ من ا"
+    },
+    {
+     "page": 11,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 17,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1081
+     },
+     "class": "signals_no_items",
+     "snippet": "11 �ألكرتون التكاف�ؤ 9P+ 10n0 9P+ 10n0 تكتسب الكرتون واحد + e- F- �أيونF ذرة F- وأيون الفلورLi+ ومن األمثلة في أعاله نجدُ أن الذرةَ عندما تت"
+    },
+    {
+     "page": 12,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 681
+     },
+     "class": "signals_no_items",
+     "snippet": "12 :وهناك قواعدُ ألعدادِ التأكسد :الآتي املجموعُ الجربيُ ألعدادِ التأكسدِ املوجبةِ والسالبةِ للعنارصِ يف أي مركبٍ = صفر، كام يف املثال :)1(ق"
+    },
+    {
+     "page": 13,
+     "items": 6,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 22,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 935
+     },
+     "class": "extracted",
+     "snippet": "13 SO4 جدْ عددَ تأكسد الكربيت يف األيون -2 = علامً أن عدد تأكسد األوكسجني x = الحل: لنفرض أن عدد تأكسد الكربيت SO4 وهو عدد تأكسد الكربيت يف "
+    },
+    {
+     "page": 14,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 72
+     },
+     "class": "signals_no_items",
+     "snippet": "14 بعض العنارص ورمزها واعدادها الذرية واعداد كتلتها الكتلة عدد العدد الذري الرمز العنرص 1 1 H Hydrogen 4 2 He Helium 7 3 Li Lithium 9 4 Be B"
+    },
+    {
+     "page": 15,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1781
+     },
+     "class": "extracted",
+     "snippet": "15 أنظرُ حويل يف غرفةِ الصفِ. كل يشء أشاهده من سبورةٍ وأقالم وأوراق هي موادُ مكونةٌ من ذرات عنارص. والسّكرُ الذي أتناوله يومياً يتكون ُ التي"
+    },
+    {
+     "page": 16,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1405
+     },
+     "class": "extracted",
+     "snippet": "16 Ionic Bond ُ الرابطةُ األيونية- 1 .رابطةٌ تتكونُ عندما تنتقلُ ألكرتوناتٌ من ذرةٍ اىل ذرةٍ أخرى، إذ ينتقلُ ألكرتونُ تكافؤ أو أكرث من ذرةٍ "
+    },
+    {
+     "page": 17,
+     "items": 4,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1133
+     },
+     "class": "extracted",
+     "snippet": "17 نـشـاط القوة التي تربط الذرات مع بعضها Covalent Bond ُ الرابطةُ التساهمية- 2 إن معظمَ األشياءِ من حولِنا كاملاءِ والسكرِ واألوكسجني ٌوا"
+    },
+    {
+     "page": 18,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 611
+     },
+     "class": "signals_no_items",
+     "snippet": "18 ٍولتوضيح التآرص التساهمي سنذكرُ بعضَ األمثلةِ التي تبنيُ اتحادَ ذراتٍ متشابهةٍ (العنارص) وذراتٍ غري متشابهة :(املركبات) منها )9 = الرتابط"
+    },
+    {
+     "page": 19,
+     "items": 3,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 14,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 914
+     },
+     "class": "extracted",
+     "snippet": "19 عندما تتحدُ الذراتُ مع بعضِها لتكوينِ جزيئاتٍ، ما الذي يحصلُ لتلكَ الذرات عند االتحاد؟ .ٍأذكرُ األنواعَ الرئيسةَ للروابطِ، مع مثالٍ لكل ر"
+    },
+    {
+     "page": 20,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 659
+     },
+     "class": "signals_no_items",
+     "snippet": "20 علم الكيمياء تؤدي الكيمياء دورًا مركزيًا وغالبًا ما تتداخل مع فروع أخرى من العلوم، كعلوم االحياء والعلوم .الفيزيائية علم الكيمياء علم تط"
+    },
+    {
+     "page": 21,
+     "items": 12,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 8,
+      "section_markers": 3,
+      "fill_blanks": 6,
+      "arabic_chars": 1297
+     },
+     "class": "extracted",
+     "snippet": "21 :مراجعةُ املفرداتِ واملفاهيمِ والفكرة الرئي~سة :�أكملِ العباراتِ الآتية مبا ينا6سبها :اخرتِ الإجابةَ الصحيحةَ يف كل مما ي�أتي 1Sس 2Sس . "
+    },
+    {
+     "page": 22,
+     "items": 10,
+     "signals": {
+      "question_marks": 11,
+      "imperative_starts": 21,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 798
+     },
+     "class": "extracted",
+     "snippet": "22 :ٍ�أجبْ عمّا يلي ب�إجاباتٍ قصرية3Sس ألكرتوناتِ تكافؤ؟8 ما عددُ األلكرتونات املفقودة أو املكتسبة لذراتِ العنارصِ يف أدناه ليكونَ لها - 1 "
+    },
+    {
+     "page": 23,
+     "items": 5,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 679
+     },
+     "class": "extracted",
+     "snippet": "23 :ِخطواتُ العمل .أمألُ اإلناء الزجاجي باملاء .أرشُّ بعضاً من مسحوق الفلفل األسود عىل سطح املاء أغمسُ أصبعي يف وسط املاء سأجد مسحوق الفلفل "
+    },
+    {
+     "page": 24,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1445
+     },
+     "class": "extracted",
+     "snippet": "24 تتكون املركبات من اتحاد األيونات أوالجزيئات مع بعضها، وصنفت املاليني من املركبات اعتامداً عىل نوع الرابطة الكيميائية التي تربط .بني ذراته"
+    },
+    {
+     "page": 25,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1193
+     },
+     "class": "extracted",
+     "snippet": "25 : قابليةُ الذوبانِ والتو8صيلُ الكهربائي- 3 ُإن للكثريِ من املركباتِ األيونيةِ قابلية ذوبانٍ مرتفعة، إذ تذوب بسهولةٍ يف املاءِ فتجذبُ جزيئ"
+    },
+    {
+     "page": 26,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1365
+     },
+     "class": "extracted",
+     "snippet": "26 :ِخوا8صُ املركباتِ الت~ساهمية قابليةُ ذوبانٍ 9ضعيفة- 1 عند استعاملك لزيتِ الزيتونِ يف إعدادِ سلطةِ الخرضاوات حاولْ إضافةَ الزيتِ اىل قدحٍ"
+    },
+    {
+     "page": 27,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1261
+     },
+     "class": "extracted",
+     "snippet": "27 التوصيلُ الكهربايئ- 3 ،ِسبقَ أن ذكرنا أن بعضَ املركباتِ التساهميةِ ال تذوبُ يف املاء فالبعض منها يذوب يف املاء مكوناً محاليل تتكون من جزي"
+    },
+    {
+     "page": 28,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 8,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 811
+     },
+     "class": "extracted",
+     "snippet": "28 .أُبينُّ املركبات التي متتازُ بدرجةِ انصهارٍ وغليان مرتفعة .أُبينُّ املركبات غري املوصلة للتيار الكهربايئ .أُقارن بني املركبات التساهمية "
+    },
+    {
+     "page": 29,
+     "items": 1,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1369
+     },
+     "class": "extracted",
+     "snippet": "29 ت|سلق املباين إن قوى التجاذب أوالتنافر التي تربطُ بني )الجسيامت املتجاورة (ذرات، جزيئات أوأيونات .ضعيفة باملقارنة مع قوى الرتابط داخل الج"
+    },
+    {
+     "page": 30,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 1854
+     },
+     "class": "extracted",
+     "snippet": "30 ؟ُما الرابطةُ الهيدروجينية ُعلمتَ سابقاً أن الروابطَ التي تربطُ ذريت الهيدروجني مع االوكسجني يف جزيء املاءِ هي روابطُ تساهميةٌ. إذ ترجع ُ"
+    },
+    {
+     "page": 31,
+     "items": 7,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 11,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 971
+     },
+     "class": "extracted",
+     "snippet": "31 فعند انخفاض درجة الحرارة اىل ما تحت الصفر املئوي يتحول املاء اىل جليد فيقل عدد الجزيئات املرتابطة بالروابط .)2( الهيدروجينية ويزيد الفراغ"
+    },
+    {
+     "page": 32,
+     "items": 0,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 991
+     },
+     "class": "signals_no_items",
+     "snippet": "32 ربطُ الكيمياء باملباحث الأخرى ربط الكيمياء بالأحياء عنا8رصُ 9 ررضوريةٌ ال6ستمرارِ احلياة عالقة الكيمياء بج~سم الن~سان عالقةُ الروابطِ الك"
+    },
+    {
+     "page": 33,
+     "items": 11,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 7,
+      "section_markers": 4,
+      "fill_blanks": 7,
+      "arabic_chars": 1015
+     },
+     "class": "extracted",
+     "snippet": "33 مراجعة املفردات واملفاهيم والفكرة الرئي~سة :اخرتِ الإجابةَ الصحيحةَ يف كلٍ مما ي�أتي 1Sس 2Sس ................ تتكونُ املركبات األيونية م"
+    },
+    {
+     "page": 34,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 2,
+      "fill_blanks": 0,
+      "arabic_chars": 405
+     },
+     "class": "extracted",
+     "snippet": "34 �ألكرتونات التكاف�ؤ الذرة املركب الرتابط الكيميائي الروابط التساهمية الشبكة البلورية . هي رابطة هيدروجينيةNH3 لجزيءٍ آخر يفN لجزيءٍ وH "
+    },
+    {
+     "page": 35,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 343
+     },
+     "class": "signals_no_items",
+     "snippet": "35 ينتج عن تفاعل مادة كيميائية تدعى لوسفرين موجودة داخل ًاحلشرات املضيئة تصدر ضوءا .أجسامها مع أوكسجني الهواء الوحدة الثانية التفاعالت الكيم"
+    },
+    {
+     "page": 36,
+     "items": 4,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 9,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 1319
+     },
+     "class": "extracted",
+     "snippet": "36 وأغلقها بسداد بإحكام ليكون املسامر1 ضع مسامراً يف انبوبة 1 .محاطاً بالهواء فقط ، ضع مسامراً مع مادة مانعة للرطوبة (كلوريد2 يف انبوبة 2 .ا"
+    },
+    {
+     "page": 37,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1145
+     },
+     "class": "extracted",
+     "snippet": "37 َالصيغةُ الكيميائيةُ تعبريٌ عن االرتباطِ بني ُذرات العنرص الواحد املتشابهة فينتج عنه جزيءُ العنرصِ مثال ذلك عنرص ٍالهيدروجني والذي يُعبرّ"
+    },
+    {
+     "page": 38,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 17,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1001
+     },
+     "class": "extracted",
+     "snippet": "38 يوديد البوتاسيوم أوكسيد املغنيسيوم نرتات الكالسيوم نرتات األمونيوم NH4 NO3 Ca NO3 Mg O K I : نكتبُ فوقَ رمزِ الذرةِ أو صيغةِ املجموعةِ ال"
+    },
+    {
+     "page": 39,
+     "items": 4,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 19,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 692
+     },
+     "class": "extracted",
+     "snippet": "39 ما �أهميةُ الصيغة الكيميائية؟ تعبرُّ الصيغةُ الكيميائيةُ عن نوعِ ذراتِ العنارصِ وعددها املشرتكةِ يف تكوينِ جزيءِ املادةِ أو أبسطِ تركيبٍ"
+    },
+    {
+     "page": 40,
+     "items": 3,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 626
+     },
+     "class": "extracted",
+     "snippet": "40 :احلل Al2(SO4)3 ِماذا تعني األرقامُ املبينةُ يف املركب )3( 2 = عدد ذرات األملنيوم 3 = مجاميع الكربيتات عدد 4 = عدد ذرات االوكسجني ) الباد"
+    },
+    {
+     "page": 41,
+     "items": 6,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 16,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 924
+     },
+     "class": "extracted",
+     "snippet": "41 ما الصيغةُ الكيميائيةُ وأهميتُها؟ ماذا يعني العددُ الذي يُكتبُ بحجمٍ كبريٍ يسارَ الصيغةِ الكيميائيةِ؟ تدلُ عىل مركبِ ثاليث أوكسيدِ الكربي"
+    },
+    {
+     "page": 42,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 16,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1143
+     },
+     "class": "extracted",
+     "snippet": "42 المعادلة الكيميائية تعبير عن التفاعل الكيميائي وما يحدث من تغييرات على المواد المتفاعلة والناتجة، على ان تكون المعادلة متوازنة أي ان عدد"
+    },
+    {
+     "page": 43,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1052
+     },
+     "class": "signals_no_items",
+     "snippet": "43 ) يستخدم لتوضيح أن المادة المتفاعلة أو الناتجةs( :ًهنالك رموز توضع بعد الصيغة (أسفل يمين الصيغة)، مثال ) يستخدم لتوضيحg( .) يستخدم لتوضيح"
+    },
+    {
+     "page": 44,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 645
+     },
+     "class": "extracted",
+     "snippet": "44 يتحد الحديد مع الكبريت بالتسخين. لذلك يشار-4 . فوق السهمΔ الى الحرارة في التفاعل بوضع Fe + S FeS تعد المعادلة االخيرة التعبير المناسب لتف"
+    },
+    {
+     "page": 45,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 411
+     },
+     "class": "extracted",
+     "snippet": "45 1) 2) 3) 1) 2) 3) ان املعادلة يف ادناه غري موزونة N2 + H2 NH3 اي مام ييل هي املعادلة الكيميائية املوزونة الصحيحة؟ N2 + 3H2 2NH3 N2 + H2 2"
+    },
+    {
+     "page": 46,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 562
+     },
+     "class": "extracted",
+     "snippet": "46 نـشـاط موازنة املعادلة الكيميائية مراجعة الدرSس �أخترب معلوماتي التفكري الناقد :َزنِ المعادالتِ اآلتيةCO + O2 CO2 Fe + O2 Fe2O3 Mg + O2 "
+    },
+    {
+     "page": 47,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1611
+     },
+     "class": "extracted",
+     "snippet": "47 التفاعل الكيميائي عملية يتم من خاللها تغيير المواد المتفاعلة الى مواد جديدة لها خصائص كيميائية وفيزيائية جديدة. وخالل التفاعل تتفكك الروا"
+    },
+    {
+     "page": 48,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 807
+     },
+     "class": "extracted",
+     "snippet": "48 .وقد يكونُ تفاعلُ االتحادِ بداللةِ تفاعل مركبات لتكوين مركب جديد مثل مركب هيدروكسيد الكالسيوم :أوتفاعلُ اتحادِ عنصر مع مركب لتكوين مركب ك"
+    },
+    {
+     "page": 49,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 690
+     },
+     "class": "signals_no_items",
+     "snippet": "49 : تفاعالتُ االستبدالِ الثنايئ-4 ُيحدثُ تبادلُ المواقعِ بين األيوناتِ الموجبةِ واأليوناتِ السالبةِ في مركبينِ في أثناءَ التفاعلِ ويُسمى هذ"
+    },
+    {
+     "page": 50,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1257
+     },
+     "class": "signals_no_items",
+     "snippet": "50ُ التفاعالتُ والطاقة ِإن الطاقةَ الكيميائيةَ جزءٌ من جميعِ التفاعالتِ الكيميائيةِ. ونحتاجُ الى الطاقةِ في تفكيكِ الروابطِ الكيميائية ِفي ا"
+    },
+    {
+     "page": 51,
+     "items": 5,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 15,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 559
+     },
+     "class": "extracted",
+     "snippet": "51 نـشـاط:حتديد �أنواع بعض التفاعالت أبيّنُ كيفَ يحصلُ التفاعلُ الكيميائي؟ مراجعة الدرSس �أخترب معلوماتي 1 2 3 4 . وضح ذلك[AB + CD AD + CB"
+    },
+    {
+     "page": 52,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1232
+     },
+     "class": "signals_no_items",
+     "snippet": "52 تطبيقات الكيمياء يف احلياةِ �أكيا6سُ الهواءِ عالقةُ الكيمياءِ بج~سمِ الن~سان احلرائق تُستعملُ في السياراتِ الحديثةِ أكياسُ هواءٍ لمنعِ اص"
+    },
+    {
+     "page": 53,
+     "items": 10,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 3,
+      "fill_blanks": 5,
+      "arabic_chars": 1018
+     },
+     "class": "extracted",
+     "snippet": "53 :مراجعة املفردات واملفاهيم والفكرة الرئي~سة :�أكملِ العبارات الآتية مبا ينا6سبها :اخرتِ الإجابةَ الصحيحةَ يف كلٍ مما ي�أتي 1Sس 2Sس .ً .."
+    },
+    {
+     "page": 54,
+     "items": 6,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 13,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 608
+     },
+     "class": "extracted",
+     "snippet": "54 . نترات الكالسيوم- اوكسيد البوتاسيوم. جـ- كلوريد المغنيسيوم. ب- أ . هيدروكسيد االلمنيوم- كبريتيد الهيدروجين. و- نتريت الصوديوم. هـ- د . ك"
+    },
+    {
+     "page": 55,
+     "items": 8,
+     "signals": {
+      "question_marks": 8,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 585
+     },
+     "class": "extracted",
+     "snippet": "55 .أمزجُ قليالً من الدقيقِ يف املاء أحركُ املخلوطَ، أالحظُ هل اختفى الدقيقُ يف املاءِ؟ .َّ) قليالً حتى يستقر1( ِأتركُ املخلوطَ يف الخطوة ما"
+    },
+    {
+     "page": 56,
+     "items": 0,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 807
+     },
+     "class": "signals_no_items",
+     "snippet": "56 ميكنُ أن متتزجَ املواد لتكوّنَ املخاليط .وتحتفظَ كلُ مادةٍ يف املخلوطِ بخصائصِها ٍكام يتكونُ املحلولُ من مذيبٍ ومذاب وميكنُ فصل مكونات ام"
+    },
+    {
+     "page": 57,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 673
+     },
+     "class": "signals_no_items",
+     "snippet": "57 ميكنُ فصلُ بعضِ املخاليطِ اىل مكوناتِها بطرائقَ فيزيائيةٍ تساعدُ عىل فصلِ أجزاء املخلوطِ دون أن تغريَ من خصائصِها أونوعها، ميكنكَ استخدام"
+    },
+    {
+     "page": 58,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 618
+     },
+     "class": "extracted",
+     "snippet": "58 يعدُّ ماءُ الصنبورِ مخلوطاً متجانساً (محلول) من املاء وبعض املواد الذائبة فيه، كيف ميكن فصل مكونات ماء الصنبور؟ ِميكن فصل مكونات ماء الصن"
+    },
+    {
+     "page": 59,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 976
+     },
+     "class": "extracted",
+     "snippet": "59 ْمخاليطَ غري متجانسةٍ مكونةً من مواد ينفصلُ بعضُها عن بعضٍ مع مرورِ الوقتِ اذا تُركت املعلقات تُعد ساكنةً، وهناك بعضُ املنتجاتِ كالصلصات "
+    },
+    {
+     "page": 60,
+     "items": 5,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 17,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 662
+     },
+     "class": "extracted",
+     "snippet": "60 نـشـاط ف~صل خملوط من مادة 7صلبة و5سائلة ما املخلوطُ؟ وما الفرقُ بينه وبني املحلولِ؟ .أعدّدُ بعض املخاليط وأرتبها ىف جدول .أذكرُ طرائقَ ف"
+    },
+    {
+     "page": 61,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1372
+     },
+     "class": "extracted",
+     "snippet": "61 املحاليل مخاليط متجانسة، وميكن أن .تكون صلبة أو سائلة أو غازية تشري عملية الذوبان اىل كمية املذاب التي ميكن أن تذوب يف كمية معينة من املذ"
+    },
+    {
+     "page": 62,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1180
+     },
+     "class": "extracted",
+     "snippet": "62 ِ سائل) فيكونُ يف هذا النوعِ من املحاليلِ كلٌ من املذابِ واملذيبِ يف الحالة- (سائلُ املحاليلُ السائلة- 1 .) من حامضِ الخلّيكِ (املذاب/سائ"
+    },
+    {
+     "page": 63,
+     "items": 0,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1001
+     },
+     "class": "signals_no_items",
+     "snippet": "63 املاءُ مذيبٌ عام ُيوجدُ املاءُ بصورةِ مذيب يف العديدِ من املحاليلِ مثل عصري الفاكهة وحامض الخليك وتُسمى هذه املحاليل باملحاليلِ املائيةِ،"
+    },
+    {
+     "page": 64,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 841
+     },
+     "class": "signals_no_items",
+     "snippet": "64ِ زيادةُ مساحة سطحِ املذاب- 1 عند إذابة السكر يف املاءِ فأن جزيئاته تنفصلُ عن البلورةِ وتختلطُ بجزيئاتِ املاءِ، وهذا ممكن حدوثه يف حالة أي"
+    },
+    {
+     "page": 65,
+     "items": 7,
+     "signals": {
+      "question_marks": 9,
+      "imperative_starts": 10,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 984
+     },
+     "class": "extracted",
+     "snippet": "65 نـشـاط 5سرعة الذوبان درجة الحرارة - 3 َرمبا حاولتَ مرة أن تذيبَ السكرَ يف الشاي املثلجِ، فعرفتَ أن السكر َيُذابُ أرسع يف حالةِ الشاي الس"
+    },
+    {
+     "page": 66,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1102
+     },
+     "class": "signals_no_items",
+     "snippet": "66 املاءِ واملعادنُ املذابةُ عىل هيئةِ قطراتٍ من سقفِ الكهفِ. ومع تبخرِ قطراتِ املحلولِ املوجودةِ عىل ِسقفِ الكهفِ ترتاكمُ املعادنُ فيشكلُ ت"
+    },
+    {
+     "page": 67,
+     "items": 12,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 9,
+      "section_markers": 3,
+      "fill_blanks": 6,
+      "arabic_chars": 872
+     },
+     "class": "extracted",
+     "snippet": "67 ................ ِ عند خلطِ قليل من الطمي مع املاءِ يتكونُ محلولُ ................ ميكنُ فصل مكوناته عن طريق - 1 .ِ كلام زادتْ كميةُ املذ"
+    },
+    {
+     "page": 68,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 5,
+      "section_markers": 2,
+      "fill_blanks": 3,
+      "arabic_chars": 405
+     },
+     "class": "extracted",
+     "snippet": "68 . سائل- غاز- سائل د- صلب- سائل جـ- سائل- صلب ب- صلب- أ ....... ........ ....... :ٍ�أجبْ عما ي�أتي ب�إجاباتٍ قصرية4Sس 5Sس 6Sس 7Sس :ِاكتبْ"
+    },
+    {
+     "page": 69,
+     "items": 0,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 257
+     },
+     "class": "signals_no_items",
+     "snippet": "69 اللمعان لألوعية يستعمل عصير الليمون وامللح إلضفاء ما سبب ذلك؟ .النحاسية الوحدة الثالثة احلوامض والقواعد و المالح3 الفصل اخلام~س: احلوام"
+    },
+    {
+     "page": 70,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 413
+     },
+     "class": "extracted",
+     "snippet": "70 . اعرث عىل عدد من العمالت املعدنية القدمية1 حرض محاليل يف ثالثة أو أربعة أكواب شفافة بخلط املاء2 مع املواد االتية: عصري الليمون، مرشوب غا"
+    },
+    {
+     "page": 71,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 914
+     },
+     "class": "extracted",
+     "snippet": "71 الحوامض مرّكبات كيميائية تنترش من حولنا بكرثة سواءً طبيعية موجودة يف الطعام والرشاب، او مركباتُ تحرض صناعيًا .تستعمل يف حياتنا :نتاجات ال"
+    },
+    {
+     "page": 72,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1106
+     },
+     "class": "extracted",
+     "snippet": "72 واقرتح أنه عند ذوبان املركبات يف املاء، تتفكك العديد من الجزيئات مكونة األيونات، وهذه االيونات ُتحدد فيام اذا كان املركب يسلك سلوكاً حام"
+    },
+    {
+     "page": 73,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 772
+     },
+     "class": "extracted",
+     "snippet": "73 حامض ثنايئ الربوتون- ب .H2SO4 الحامض الذي يولد بروتونني عند تأين جزيء واحد منه يف املاء مثل حامض الكربيتيك H2SO4 2H+ + SO4 -2 حامض ثاليث "
+    },
+    {
+     "page": 74,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 664
+     },
+     "class": "extracted",
+     "snippet": "74 :وتكون عىل انواع منها : الحوامض التي تحتوي عىل كمية أقل من االوكسجني تتبع يف تسميتها القاعدة االتية- ٔا ) املقطع (وز+ اسم الالفلز+ حامض "
+    },
+    {
+     "page": 75,
+     "items": 7,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 11,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 721
+     },
+     "class": "extracted",
+     "snippet": "75 مراجعة الدرSس �أخترب معلوماتي 1 1 2 2 3 التفكري الناقد نـشـاط ت�أثري احلامض على املواد .اجعل قرشة البيضة تختفي .ضع بيضة نيئة يف وعاء أ"
+    },
+    {
+     "page": 76,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1046
+     },
+     "class": "extracted",
+     "snippet": "76 القواعد مركبات كيميائية ذات طعم مر وملمس زلق نستعمل الكثري منها يف حياتنا اليومية بوضعها مواد غذائية .اوصناعية :نتاجات التعلم ًيف نهاية ه"
+    },
+    {
+     "page": 77,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 806
+     },
+     "class": "extracted",
+     "snippet": "77 توصل العامل ارينيوس اىل ان القاعدة مركب عندما يذوب يف املاء يتأين ويحرر ايون الهيدروكسيل السالب . وايونا اخر موجباOH- NaOH Na+ + OH- ت~سم"
+    },
+    {
+     "page": 78,
+     "items": 3,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 10,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 642
+     },
+     "class": "extracted",
+     "snippet": "78 انواع القواعد كام هو الحال يف الحوامض فالقواعد تكون عىل أنواع، تقسم نسبة اىل عدد مجاميع الهيدروكسيل القابلة :للتأين فيها عىل : قاعدة احا"
+    },
+    {
+     "page": 79,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1667
+     },
+     "class": "signals_no_items",
+     "snippet": "79 الكيمياء يف احلياة خماطر ا6ستعمال احلوامض والقواعد وطرق الوقاية منها مادة مؤكسدة مادة قابلة لالشتعال خطر االنفجار مادة آكلة مادة مؤكسدة "
+    },
+    {
+     "page": 80,
+     "items": 5,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 2,
+      "section_markers": 2,
+      "fill_blanks": 6,
+      "arabic_chars": 550
+     },
+     "class": "extracted",
+     "snippet": "80 :مراجعة املفردات واملفاهيم والفكرة الرئي~سة :اخرت الجواب الصحيح يف كل مام يأيت :صنف املواد التالية اىل حوامض او قواعد 1Sس 2Sس 5 مراجعة ال"
+    },
+    {
+     "page": 81,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 5,
+      "arabic_chars": 290
+     },
+     "class": "extracted",
+     "snippet": "81 :امأل الفراغات التالية مبا يناسبها4Sس 5Sس 6Sس امثلة لقواعد مألوفة يف حياتنا اليومية3 امثلة لحوامض و3 عدد كيف ميكنك التمييز بني محاليل الح"
+    },
+    {
+     "page": 82,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 1,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 752
+     },
+     "class": "extracted",
+     "snippet": "82 الدالئل الكيميائية و المالحٌ نشاطٌ ا6ستهاليل الفصل ال~ساد6س6 الدالئل الكيميائية يف املنزل خل عصري ليمون منظف غسيل صودا الخبز اكرث قاعدي"
+    },
+    {
+     "page": 83,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1077
+     },
+     "class": "extracted",
+     "snippet": "83 الفينولنفثالني املثيل الربتقايل الدليل العام املواد الكيميائية التي تستعمل للتعرف إىل طبيعة املحلول وتعطي إشارة مرئية عادة عن طريق تغيري "
+    },
+    {
+     "page": 84,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 675
+     },
+     "class": "extracted",
+     "snippet": "84 القواعد. مثل-فالدالئل التي يتغري لونها بسبب التغريات يف درجة الحموضة تعرف باسم دالئل الحوامض دليل الفينولنفثالني ودليل املثيل الربتقايل، "
+    },
+    {
+     "page": 85,
+     "items": 4,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 818
+     },
+     "class": "extracted",
+     "snippet": "85 pHالرقم الهيدروجيني اذا أعطيت محلولني أحدهام لحامض الهيدروكلوريك، واالخر لحامض الخليك، ولهام الرتكيز نفسه، فأيهام يف املحلول؟ وكيف ميكن ق"
+    },
+    {
+     "page": 86,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 578
+     },
+     "class": "extracted",
+     "snippet": "86 ؟10 لهPH ما اللون الذي يظهر عند اضافة دليل الفينولفثالني اىل محلول قيمة 6سـ¥ؤال بغمر قطب يف املحلولpH للمحلول، منها استعامل اجهزة خاصة لق"
+    },
+    {
+     "page": 87,
+     "items": 10,
+     "signals": {
+      "question_marks": 12,
+      "imperative_starts": 14,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 899
+     },
+     "class": "extracted",
+     "snippet": "87 مراجعة الدرSس �أخترب معلوماتي 1 1 2 2 3 4 التفكري الناقد نـشـاط كيف متيز احلامض عن القاعدة با5ستعمال م}شروب ال}شاي يتسأل بعضهم هل ميكن "
+    },
+    {
+     "page": 88,
+     "items": 3,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 870
+     },
+     "class": "extracted",
+     "snippet": "88 لتتعرف اىل االمالح اجرِ نشاط تفاعل الحامض مع القاعدة ،)NaOH وباستعامل محلول هيدروكسيد الصوديوم (قاعدة )، محلولHCl محلول حامض الهيدروكلوري"
+    },
+    {
+     "page": 89,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 958
+     },
+     "class": "extracted",
+     "snippet": "89 وقاعدة هيدروكسيدHCl من النشاط البد انك الحظت حدوث تفاعل بني حامض الهيدروكلوريك املخفف . ناتج تفاعل التعادل بني الحامض والقاعدة مادة ليست "
+    },
+    {
+     "page": 90,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 713
+     },
+     "class": "signals_no_items",
+     "snippet": "90 2NaOH + H2SO4 Na2SO4 + 2H2O NaOH + H2SO4 NaHSO4 + H2O ، مسحوق(CaSO4)2. H2O ملح كربيتات الكالسيوم املائية .أبيض ناعم يطلق عليه جبس باريس ي"
+    },
+    {
+     "page": 91,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 596
+     },
+     "class": "extracted",
+     "snippet": "91 ت~سمية المالح تسمى االمالح بذكر اسم االيون السالب للحامض ثم اسم االيون املوجب للقاعدة ) اسم االيون املوجب من القاعدة (فلز+ يد+ )اسم االيو"
+    },
+    {
+     "page": 92,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 7,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 618
+     },
+     "class": "extracted",
+     "snippet": "92 مراجعة الدرSس �أخترب معلوماتي 1 1 2 3 التفكري الناقد نـشـاط اال5ستمطار باستخدام تقنيات التنبؤ بالطقس، تحدد السحب املناسبة بناءً عىل موقع"
+    },
+    {
+     "page": 93,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1232
+     },
+     "class": "signals_no_items",
+     "snippet": "93 الكيمياء والتكنولوجيا تقنية امللح املصهور للطاقة الشم~سية تساعد تقنية امللح املصهور عىل زيادة كفاية التخزين وسعته ملحطات الطاقة الشمسية"
+    },
+    {
+     "page": 94,
+     "items": 14,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 3,
+      "section_markers": 3,
+      "fill_blanks": 6,
+      "arabic_chars": 892
+     },
+     "class": "extracted",
+     "snippet": "94 :مراجعة املفردات واملفاهيم والفكرة الرئي~سة :اخرتِ الإجابةَ الصحيحةَ لكلٍ مما ي�أتي :أجب بصح او خطأ لكل من العبارات التالية مع تصحيح الخ"
+    },
+    {
+     "page": 95,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 0
+     },
+     "class": "no_questions",
+     "snippet": "95"
+    },
+    {
+     "page": 96,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 0
+     },
+     "class": "no_questions",
+     "snippet": "96"
+    }
+   ]
+  },
+  {
+   "grade": 1,
+   "sourceKind": "handout",
+   "pages": [
+    {
+     "page": 1,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 53
+     },
+     "class": "no_questions",
+     "snippet": "‎i] 3‏ 8©\" ال ‎has §‏ ‎TS A‏ الصف الاول £. | المتوسط ‎wv,‏| ‎GC‏| :]| ب ا'سج\" و2: | ل- ‎١ |‏ا ‎Y‏ الاستاذ حسين حمزة2027 ‎Husso5_ain Hussein "
+    },
+    {
+     "page": 2,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 270
+     },
+     "class": "signals_no_items",
+     "snippet": "@5adsHelp ‏تعليمية تهدف الى توفير جميعالاحتياجات‎ GS 1s 3 ee‏العراق‎ Lil ‏الدراسية للطلاب في جميع‎ (iragedu.net) © (@sadshelp) BoD ‏لسو‎ ‎Oa"
+    },
+    {
+     "page": 3,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 195
+     },
+     "class": "no_questions",
+     "snippet": "دداا شبكةالمساعد ‎@5adsHelp‏ ‏3أأشبكة تعليمية تهدف الى توفير جميعالاحتياجات الدراسية للطلاب في جميع انحاء العراقمم ‎iragedu.net) @(@sadshelp"
+    },
+    {
+     "page": 4,
+     "items": 6,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 653
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net ‏4د ى‎ Telegram: @SadsHelp - > Bot: @EDIRQBot I mr —Mo ‏...م‎ ‎1 ‏المادة ال‎ oF ‏الوحدة الأولى‎ ‎TD |‏ا | © الدرس ‎Ta"
+    },
+    {
+     "page": 5,
+     "items": 5,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1057
+     },
+     "class": "extracted",
+     "snippet": "]~~تب ‎Website: iragedu.net .. > Telegram: @SadsHelp gy Bot: @EDIRQBot‏© المت الت ‎mn‏ ا لد الم دايساع8 رك [ما الحركة الامتزارية اق‎Cans‏ ‏ج"
+    },
+    {
+     "page": 6,
+     "items": 4,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 965
+     },
+     "class": "extracted",
+     "snippet": "‎Website: iraqedu.net = <q Telegram: @SadsHelp (> Bot: @EDIRQBot :‏@ ‎SL‏ احا‎rw mv‏ را اذكر مميزات حالات المادة الثلاث (الصلبة والسائلة وال"
+    },
+    {
+     "page": 7,
+     "items": 7,
+     "signals": {
+      "question_marks": 8,
+      "imperative_starts": 16,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1017
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net <q Telegram: @SadsHelp ‏ت ى‎ Bot: @EDIR QBot fe. 1 ny rm BO ‏ل‎ ‎0 ‎(CATERED) ‎0 ‏ج/ تمت الاجابة عليه سابقاً.‎ Slay ‏"
+    },
+    {
+     "page": 8,
+     "items": 6,
+     "signals": {
+      "question_marks": 8,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 924
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net = «gq Telegram: @SadsHelp . © Bot: @EDIRQ B ot ‏حلا . م احجاج‎ w= | - ‏ا‎ ‎[ ‏الدرس الثاني/ طرائق فصل المواد‎ o SUE 0"
+    },
+    {
+     "page": 9,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 795
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net - > Telegram: @SadsHelp + © Bot: @EDIRQBot -_ wy eed wc nw ‏ا‎ B Sell) ‏الطريقة المناسبة لفصل الزيت الممزوج مع‎ Lo ‏ا"
+    },
+    {
+     "page": 10,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 890
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net <q Telegram: @SadsHelp (@} Bot: @EDIRQBot my ‏سا‎ mm ee Be ee Sr | ue=o ‏ا‎ ‏عن طريق تطبيق قوة الطرد المركزيومبدأً‎ J"
+    },
+    {
+     "page": 11,
+     "items": 6,
+     "signals": {
+      "question_marks": 8,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1066
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net - <q Telegram: @SadsHelp = > Bot: @EDIRQBot ‏اقا‎ BT # » WES I WE | ‏نم‎ ‎BR | ‏كيف يتم التحليل الكهربائي للماء؟ ث‎ l"
+    },
+    {
+     "page": 12,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1044
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net ‏كو‎ Telegram: @SadsHelp -- © Bot: @EDIR Q Bot ‏حح نهبويج‎ se ‏بل )= > َع\"‎ - ‏كيف تتم عملية تحليل الماءكهربائياً؟‎ )"
+    },
+    {
+     "page": 13,
+     "items": 4,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 961
+     },
+     "class": "extracted",
+     "snippet": "‎TEE‏مج ‎Website: iragedu.net «gq Telegram: @SadsHelp gy © Bot: @EDIRQBot‏© 7 القفسي_ اناقل كبساح اا7 ,4 = ما أهميت الماء ف حياتنا ‎Sagal)‏ "
+    },
+    {
+     "page": 14,
+     "items": 4,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 866
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net <q Telegram: @SadsHelp .. © Bot: @EDIRQBot ‏ال — ساسة ساسعمس‎ 8 i . ‏ف حياتنا اليومية؟‎ visas ‏عرف النفط الخام ؟ وما‎"
+    },
+    {
+     "page": 15,
+     "items": 4,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1000
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «gq Telegram: ‏تي ال‎ Bot: @EDIR QBot ke. wo ‏به‎ e— CR » w— — ‏د‎ — Re debgalsseiite 2 0\" ‏ج/ المطهرات: هي مواد كيمي"
+    },
+    {
+     "page": 16,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 957
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net = «gq Telegram: @SadsHelp -. © Bot: @EDIRQBot TY ‏ب ب :و ته د‎ ht 1 ‏وو‎ = il | [ms oie ‏ل كيف تفسر اهمية قطبية‎ 1 ‏ا"
+    },
+    {
+     "page": 17,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 928
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «4 Telegram: @saastieln oy (@} Bot: @EDIRQBot oi Wo — WE PE. WN ‏الاستخدامات:‎ ‎BR ‏تستطيع ألياف النانو تحسين مقاومة "
+    },
+    {
+     "page": 18,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1146
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «gq Telegram: @SadsHelp - © Bot: @EDIRQBot a ‏د د ب‎ vd Bom 7 | - ‏ل‎ ‏من المواد الطبيعية والتي لم يتدخل الانسان في و"
+    },
+    {
+     "page": 19,
+     "items": 7,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 964
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «4 Telegram: @SadsHelp = (@} Bot: @EDIRQBot ‏تمع الاتهادا رز باط‎ a ‏الطور التحرك ف الكروماتوغرافيا الورقية؟‎oe ‏ب اا"
+    },
+    {
+     "page": 20,
+     "items": 4,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 32,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 920
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net <q Telegram: @SadsHelp - © 801: @EDIRQBot i E——— T= pl, - ‏بو‎ 17 ‏ملاحظة / حجم النواة يشغل مركز صغير جدا ف الذرة مقا"
+    },
+    {
+     "page": 21,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 30,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 923
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net ٠. > Telegram: @SadsHelp ‏تو ى‎ Bot: @EDIRQBot 1 = WY ‏اده ١ه هه[و مح ب‎ j ‏ذرة العدد الكتلي لها يساوي 27 وعددها الذر"
+    },
+    {
+     "page": 22,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 445
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net = <q Telegram: @SadsHelp - © Bot: @EDIRQBot ‏الدج لاسا جاع أذا‎ ١ ‏يجب على الطالب حفظ جدول العناصرالاتي‎ ٍْ | WH ١ / "
+    },
+    {
+     "page": 23,
+     "items": 4,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 21,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 582
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net <q Telegram: @SadsHelp oy ‏تن‎ Bot: @EDIRQBot =F vEE—— | ‏كد «هتسالصانا ددح‎ mm ‏نتصاعي‎ ‏جد العدد الذري والكتلي للبو"
+    },
+    {
+     "page": 24,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 27,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 867
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net ‏ىو‎ Telegram: @SadsHelp - ‏تت‎ Bot: @EDIRQBot ——— El ‏يسما‎ LP) ‏ل‎FE, ‏لممسالن لنيحين‎ aA spade‏تت‎ | ‏ج/ المنطقة ا"
+    },
+    {
+     "page": 25,
+     "items": 3,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 324
+     },
+     "class": "extracted",
+     "snippet": "0 Website: iragedu.net - > Telegram: @SadsHelp & ‏ت‎ Bot: @EDIRQBot 7 7 WY ‏ب‎ E—‏م‎ b EE ‏ليوا متف‎ [SE | .2 - ‏الذي عدده الذري‎ He ‏رق | أ"
+    },
+    {
+     "page": 26,
+     "items": 6,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 17,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 761
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net ‏ى‎ «gq Telegram: @SadsHelp . © Bot: @EDIR Q Bot en ee Bm ee 7 ‏ف جدول واذكرعدد‎ Bal ‏الأول‎ AMIN ‏رات رتب المدارات‎ "
+    },
+    {
+     "page": 27,
+     "items": 5,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 12,
+      "section_markers": 2,
+      "fill_blanks": 0,
+      "arabic_chars": 830
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net >12 Telegram: @SadsHelp — (@} Bot: @EDIRQBot ١٠ج‎. ve— - p— ~~ ‏لياص‎ TRE ‏ممست‎ ‏بسي 6/ قارت بيت النواة والذرة من حي"
+    },
+    {
+     "page": 28,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 582
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net <q Telegram: @SadsHelp - ¢ Bot: @EDIRQBot er seme 2 Wl ‏حا‎ = ‏س3/ لديك ذرة عنصر تحوي على ثلاث مدارات ممتلنة بالالكتر"
+    },
+    {
+     "page": 29,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 674
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «gq Telegram: @SadsHelp ‏تو ى‎ Bot: @EDIRQBot ~~ Wo —‏و‎ © Ey REC ‏ل تسا‎ olde pe ‏واحداً‎ Lg sisal) ‏يفقد عنصر الصود"
+    },
+    {
+     "page": 30,
+     "items": 5,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 19,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 877
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net ‏جك‎ 4 Telegram: @SadsHelp - > Bot: @EDIRQBot | T— ‏دلوم جين‎»_ - - ‏قارن بين ذرة عنصر الفلور وأيون الفلور السالب الش"
+    },
+    {
+     "page": 31,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 625
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net |. «<q Telegram: @SadsHelp gy © Bot: @EDIRQBot ‏التي بلبالسة اليابيا‎ - , ‏بوت مم يتكون جزيءالعنصر؟‎ ‏ج/ يتكون من إرت"
+    },
+    {
+     "page": 32,
+     "items": 4,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 12,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 707
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net == <q Telegram: @SadsHelp © Bot: @EDI RQ Bo t Tr vn ‏الت‎ “i ‏أذكر اربع عناصر جزيئات ثنائيةالذرة؟‎ | =, 1 ‏الهيدروجين"
+    },
+    {
+     "page": 33,
+     "items": 5,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 16,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 892
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net <q Telegram: ‏تن ال‎ 801: @EDIRQBot 2 To— i ‏دح‎ b Em memes BE 0 ETRE ‏انواعالابون:‎ ‏نتيجةفقدانها‎ (SIT ‏آ1- الأيون "
+    },
+    {
+     "page": 34,
+     "items": 5,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 689
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net -- > Telegram: @SadsHelp (@} Bot: @EDIR Q Bot ‏اعبس‎ —— dw | - 3 | . ‏تفكيرناقت__‎ | | ‏ذلكبالرسم.‎ ang ‏و :0 ؛ ماذا "
+    },
+    {
+     "page": 35,
+     "items": 4,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 913
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «4 Telegram: @SadsHelp = (@} Bot: @EDIRQBot 2‏لمملدهد #,بم ل معنا‎ . ‏وضح كيف يمكن أن يتحول عنصر الحديد الى مركب دونت"
+    },
+    {
+     "page": 36,
+     "items": 6,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 729
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net » >12 Telegram: @SadsHelp = © Bot: @EDIRQ Bot BE er tr tet LI. 3 ‏ما الرابطة الأيونية « وكيفتنشا؟‎ | =, | ‏ا ج/ الراب"
+    },
+    {
+     "page": 37,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 598
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net ٠ > Telegram: @SadsHelp ‏ع‎ +” Bot: @EDIRQBot — 4 ‏إلايي'يبببلالستتة عا .ا‎ | aw) | ‏أنواع المركبات الكيميائية آ‎ | J"
+    },
+    {
+     "page": 38,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 670
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net > Telegram: @SadsHelp =~ © Bot: @EDIRQBo t ‏عرف المركبات التساهمية؟ واذكر اهمخصائصها؟‎ | = ‏الشاهمية : هى المركبات ال"
+    },
+    {
+     "page": 39,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 818
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «4 Telegram: @SadsHelp — (@} Bot: @EDIRQBot wo ‏اسن لقا اساسا لساب ساعتما‎ AU ‏اذكر نوع وعدد الذرات التي يتألف منها ك"
+    },
+    {
+     "page": 40,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 799
+     },
+     "class": "extracted",
+     "snippet": "‎ebsite: iragedu.net > elegram: @SadsHelp ot: 0‏ ‎Website: i du.net > Tel @SadsHelp - © Bot: @EDIRQBot‏© ‎Wm em 1 we— TE‏ لدبا‎ma‏ ‏15 . | ط"
+    },
+    {
+     "page": 41,
+     "items": 7,
+     "signals": {
+      "question_marks": 10,
+      "imperative_starts": 14,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 1023
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net - > Telegram: @SadsHelp = © Bot: @EDIRQBot ‏لماعنينا‎ — « J ‏مراجعة الدرس (3) / صفحة 45 في الكتاب المنهجي‎ )) ‏س1/ ما"
+    },
+    {
+     "page": 42,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 637
+     },
+     "class": "signals_no_items",
+     "snippet": "© Website: iragedu.net ‏كل‎ Telegram: @SadsHelp © Bot: @EDIRQBot — ‏ال“‎ _ J | 0 : Be ‏تطبيقات الكيمياء في الحياة‎ ! | ‏أ اال‎ ‏الهس‎ | 5 1 "
+    },
+    {
+     "page": 43,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 17,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 995
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net >12 Telegram: @SadsHelp = ‏تي‎ Bot: @EDIRQBot cm we lh ‏د للدت .ل‎ ™ 0 1 ‏مراجعة الفصل الثاني‎ )) J: -(a) ‏امام العبا"
+    },
+    {
+     "page": 44,
+     "items": 7,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 14,
+      "section_markers": 2,
+      "fill_blanks": 0,
+      "arabic_chars": 1266
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net = <q Telegram: @SadsHelp - © Bot: @EDI RQ Bot rr ‏بات الال‎ : ‏نظير العنصر ؛ نوع مث العناصر الكيميائيةالتي:‎ -6 ‏ب ) "
+    },
+    {
+     "page": 45,
+     "items": 4,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 450
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net <q Telegram: @SadsHelp ‏ىج‎ > Bot: @EDIRQBot 2 ct en MR - ‏جد‎ ‎©, ‏ا‎ ‎85 ‏الجدول الدوري‎ oF ‏الوحدة الثانية‎ ‏إ‎ 1 "
+    },
+    {
+     "page": 46,
+     "items": 5,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1349
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net <q Telegram: @SadsHelp - > Bot: @EDIRQBot Ey ‏ا 2.|دقل <> بو‎ owe i 1 ‏رتب العالم موزلي عام 1913 العناصرفي جدول واعتم"
+    },
+    {
+     "page": 47,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 17,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 770
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net ٠. <q Telegram: @SadsHelp ‏ى‎ > Bot: @EDIRQBot \"_ — Gy ‏اليتنب ينيد‎ ‏الزمرةالزمرة‎ ‏الثامنةالاولى‎ | yd ‏ع كن مت من "
+    },
+    {
+     "page": 48,
+     "items": 6,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 15,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 579
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net 2 <q Telegram: @SadsHelp (@} Bot: @EDIRQBot ‏ا‎ — v— | my 3 « LO Jol ‏مراجعة الدرس‎ )) ‏ماذا يسمى الجدول الذي يحتوي ع"
+    },
+    {
+     "page": 49,
+     "items": 4,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 932
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net <q Telegram: @SadsHelp ‏وي‎ Bot: @EDIRQBot E — ‏فت اتاسنا. رح ب‎ ‏تاقد‎ RV | : 0 © ‏يقع في نفس زمرة العنصر 8 والذي بد"
+    },
+    {
+     "page": 50,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 658
+     },
+     "class": "signals_no_items",
+     "snippet": "© Website: iragedu.net mq 0 @SadsHelp (@} Bot: @ED IRQB ot ١‏ب\"-ب ب اط‎ — Ek. 5 ‏سق‎ ‏8م‎ ١ I 1 B= TE 1 ‏ا د م | | ابب(االل‎ p+ ‏ا ا 1 جعتت "
+    },
+    {
+     "page": 51,
+     "items": 3,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1167
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «4 Telegram: @SadsHelp ‏و‎ (@} Bot: @EDIRQBot ? o—or — ‏تصاسد‎ i ‏تست‎ ‏بوت | ناذا تشترك الفلزات في نفسالخواص؟‎ ‏ج/ أ"
+    },
+    {
+     "page": 52,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 749
+     },
+     "class": "signals_no_items",
+     "snippet": "© Website: iraqedu.net = <q Telegram: @SadsHelp - © Bot: @EDIRQBot : J EE ‏مسا‎ E mw ‏تتشابه خواص الفلزات في الزمرة (العائلة ) الواحدة. وتتد"
+    },
+    {
+     "page": 53,
+     "items": 3,
+     "signals": {
+      "question_marks": 8,
+      "imperative_starts": 15,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 1075
+     },
+     "class": "extracted",
+     "snippet": "Rp Timm © Website: iragedu.net <q Telegram: @SadsHelp og Bot: @EDIRQBot . i ME er rr re LL > ‏ل خخ‎ ‏برك اذا تعتبر الفلزات القلوبة أكثر فعحا"
+    },
+    {
+     "page": 54,
+     "items": 3,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1128
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net = <q Telegram: 058051007. ‏ت‎ Bot: @EDI RQ Bot BY.) — re ‏جد‎AB we Ee 1 rE ١! ‏بإي طريقة تكون الفلزات متشابهة؟ وبإي ط"
+    },
+    {
+     "page": 55,
+     "items": 4,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 756
+     },
+     "class": "extracted",
+     "snippet": "‎EE _————‏ ‎Bot: @EDIRQBot‏ > ي ‎Website: iraqedu.net ٠ > Telegram: @SadsHelp‏© ‎WED GTR‏ دحتا لاا ‎١‏ _ ال د تسيالل« ‎SILI =‏ رديئة التوصيل"
+    },
+    {
+     "page": 56,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 768
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net > Telegram: @SadsHelp . © Bot: @EDIRQBot or wre ee Whe | — Ce (ci ‏من اللافلزات لها أهمية كبيرة في حياتنا لأنها تكون "
+    },
+    {
+     "page": 57,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 626
+     },
+     "class": "extracted",
+     "snippet": "0 Website: iragedu.net - > Telegram: @SadsHelp ت‎ Bot: @EDIRQBot -— ‏د البس ب اللبماع‎ cits : | | ‏مواقع العناصر في الجدول الدوري وخواصها‎ |"
+    },
+    {
+     "page": 58,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 739
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net = «gq Telegram: @SadsHelp (@} Bot: @EDIRQBot po ml | 2 6 ‏الزمرة الرابعة (عائلة الكاربون)‎ C ‏وله صور عدة‎ (4A) ‏الكا"
+    },
+    {
+     "page": 59,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 719
+     },
+     "class": "extracted",
+     "snippet": "الوحت ص ‎١‏ص ‎Website: iragedu.net «4 Telegram: @SadsHelp — (@} Bot: @EDIRQBot‏@ الزمرة السادسة (عائلة الأوكسجين) 08 الأوكسجين عنصر لا فلزي "
+    },
+    {
+     "page": 60,
+     "items": 6,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 12,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 880
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net = > Telegram: ©88051616- © Bot: @EDIRQBot 23 ‏الزمرة الثامنة (عائلةالهيليوم)‎ He 1 ‏وهي عناصر الزمرة الثامنة (ردةق)ء "
+    },
+    {
+     "page": 61,
+     "items": 4,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1123
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net + <q Telegram: @sadstising © Bot: @EDIRQBot ‏ار‎ wy ‏امد جح اجيم وو :له سح‎ ‏أشبياه الفلزات ليست فنزات ولافلزات؟‎ ub "
+    },
+    {
+     "page": 62,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 729
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net ‏4ج‎ Telegram: @SadsHelp - © Bot: @EDIR QBo t ‏وو‎ m—— ll - ‏اود وو‎ (CETTE) ‏امام الحبارة التي يناسبهامن‎ (b) ‏أاكتب"
+    },
+    {
+     "page": 63,
+     "items": 4,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 8,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 862
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net «<q Telegram: @SadsHelp ‏ثتى‎ Bot: @EDIRQBot yell ——n ‏ساد‎ 7 — ‏أي من الخواص التالية لا تعد خاصيةفلزية؟‎ -4 ‏أ) قابل"
+    },
+    {
+     "page": 64,
+     "items": 6,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1300
+     },
+     "class": "extracted",
+     "snippet": "‎epsite: irageau.ne : elegram:. 805160 ot: 0‏ ‎Website: i d Uy Tel @SadsHel Bot EDIRQBot‏© ‎Bm Es‏ يفل‎FY ~ S—‏ ب ) موزلي: أعتمد في ترتيبه ل"
+    },
+    {
+     "page": 65,
+     "items": 5,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1054
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «4 Telegram: @SadsHelp © (@} Bot: @EDIRQBot -_ 7 -_ ‏:ا‎ p—‏يي‎ » EE WER ‏الحا‎ FR [ vale ‏إعادة المواد الناتجتة بعد "
+    },
+    {
+     "page": 66,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1125
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net = «gq Telegram: @SadsHelp (@} Bot: @EDIRQBot 4 3 ‏ذوبان الفلزات (التآكل): تذوب أوتتآكل بعض الفلزات عند تفاعلها . فعند"
+    },
+    {
+     "page": 67,
+     "items": 5,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 8,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 1100
+     },
+     "class": "extracted",
+     "snippet": "= TEE @ Website: iragedu.net >12 Telegram: @SadsHelp = ‏ت‎ Bot: @EDIRQBot ‏ب‎ wr me lw er ‏ماذا تقترحأن‎ slo ‏يتفاعل الهيدروجين مع الأوكسجين"
+    },
+    {
+     "page": 68,
+     "items": 6,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 11,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 971
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net >46 Telegram: @SadsHelp © Bot: @EDIRQBot mm ‏م‎ ol Ww + ‏بحسي ب‎ ‏للا المفرحجات:‎ ‏تستدل بها على حدوث تفاعل كيميائي ب"
+    },
+    {
+     "page": 69,
+     "items": 5,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 19,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 939
+     },
+     "class": "extracted",
+     "snippet": "يمإ صصح= ‎Website: iragedu.net >12 Telegram: @SadsHelp = (®) Bot: @EDIRQBot‏@ »ءا التلتيبباع ‏— © الدرس الثاني/ التعبير عن التفاعل الكيميائي"
+    },
+    {
+     "page": 70,
+     "items": 6,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1028
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net = <q Telegram: @SadsHelp - © Bot: @EDIRQ Bot re ‏ا بات _ حا :ل‎ ‏الكيميائية عن تفاعلالكاربون‎ dually ‏عبر بإستخدام ال"
+    },
+    {
+     "page": 71,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 760
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net = «gq Telegram: @SadsHelp + © Bot: @EDIRQBot ET Cel po 11. Ba | ‏بإستخدامك الجدول أعلاه وضح تفاعل غاز الأوكسجين مع‎ 0"
+    },
+    {
+     "page": 72,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 2,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 707
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net <q Telegram: @SadsHelp ٠ © Bot: @EDIRQBot rm vr 4# ‏بن با ا‎ ‏بمعادلاتكيميائية:‎ AY) ‏عبرعن التفاعلات‎ |=, 1 ‏تفاعل ا"
+    },
+    {
+     "page": 73,
+     "items": 5,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 3,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 634
+     },
+     "class": "extracted",
+     "snippet": "_ SET © Website: iraqedu.net <q Telegram: @SadsHelp ‏تي‎ Bot: @EDIRQBot ‏حدصت 0 بودنا‎mm ‏اتاد انا محتقت أصساا‎ ‏آلاالمفردات:‎ 6 ‏عبر بمعادل"
+    },
+    {
+     "page": 74,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 16,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 805
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net an Telegram: @SadsHelp < Bot: @EDI RQBot ‏د حم لحت بتجور‎ red i wn | ‏ا بحم‎ ١ ‎WH 0‏ ا الفكرةالرئيسية: 2,= | لماذا ن"
+    },
+    {
+     "page": 75,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 686
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net <q Telegram: @SadsHelp ‏تو ي‎ Bot: @EDIRQBot ١ — — ‏لد‎ p— A » OTE Er ENTS | del ‏قم بموازنة‎ ١ od, ik H, +0, — H,0 3"
+    },
+    {
+     "page": 76,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1038
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net — > Telegram: @SadsHelp (© Bot: @EDIRQBot ab ata Ol . A 010 \"( ‏طريقة موازنة المعادلة‎ | ‏نحسب عدد ذرات كل عنصرفي الم"
+    },
+    {
+     "page": 77,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 757
+     },
+     "class": "extracted",
+     "snippet": "‎BE‏ححا ‎Website: iraqedu.net <q Telegram: @SadsHelp ثت Bot: @EDIRQBot‏© ذا‎ —— wr me Bh np‏ 5 = | عند إحتراق الصوديوم يتكون أوكسيد الصوديوم"
+    },
+    {
+     "page": 78,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 816
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net = > Telegram: @SadsHelp © ‏ث‎ Bot: @EDIRQBot ‏ف بو الا اا‎ fossa ‏عبر بمعادلة كيميائية إحتراق‎ ١ ts 0H HO ‏ج/ أما عند"
+    },
+    {
+     "page": 79,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 19,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 611
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net «qd Telegram: @SadsHelp = ‏ت‎ Bot: @EDIRQBot ١ ‏جو‎ wr ms Ther ‏والجزيئات للمواد المتفاعدة والناتجت للتفاعلالمحبر‎ GL"
+    },
+    {
+     "page": 80,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 15,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 817
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net > Telegram: @SadsHelp © Bot: @EDIRQBot a w—— wl — — ‏وأخرى غيرموزونة؟‎ digjgo ‏قارن بين معادلة‎ (5 It 90k ‏ع‎ ‏المعاد"
+    },
+    {
+     "page": 81,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 790
+     },
+     "class": "extracted",
+     "snippet": "جود وس اكت لوس0 ‎Website: iraqedu.net ٠. > Telegram: @SadsHelp - © Bot: @EDIRQBot‏@ ‎IX. wr es ١١‏ ‎aw‏ ‏| تطبيقات الكيمياء في الحياة |ب ‎HN"
+    },
+    {
+     "page": 82,
+     "items": 5,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 796
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net ‏44ج‎ Telegram: ©58050100.- © Bot: @ED IRQB ot ‏ةا بلا متاا‎ — w 01 ( CETTE) ‏(مراجعة المفردات والمفاهيم والافكارالرئ"
+    },
+    {
+     "page": 83,
+     "items": 9,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1046
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iraqedu.net >4 Telegram: @SadsHelp © Bot: @EDIRQBot CE vom morn fy Tr ‏امسو ا‎ : ‏بين بالخطوات كيفية العبير عن التفاعل الآتي بمعا"
+    },
+    {
+     "page": 84,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 270
+     },
+     "class": "extracted",
+     "snippet": "@5adsHelp ‏تعليمية تهدف الى توفير جميعالاحتياجات‎ GS 1s 3 ee‏العراق‎ Lil ‏الدراسية للطلاب في جميع‎ (iragedu.net) © (@sadshelp) BoD ‏لسو‎ ‎Oa"
+    },
+    {
+     "page": 85,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 195
+     },
+     "class": "no_questions",
+     "snippet": "دداا شبكةالمساعد ‎@5adsHelp‏ ‏3أأشبكة تعليمية تهدف الى توفير جميعالاحتياجات الدراسية للطلاب في جميع انحاء العراقمم ‎iragedu.net) @(@sadshelp"
+    }
+   ]
+  },
+  {
+   "grade": 2,
+   "sourceKind": "handout",
+   "pages": [
+    {
+     "page": 1,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 39
+     },
+     "class": "no_questions",
+     "snippet": "©( 077 38 1s © yor RE 4 0 1 - ‏لظا‎ = =—— — E os 2 n : | : || of 5 i ‏للد‎ | pss fj) EY 3 x م دا المي ‎qd‏موك ‎Sy A‏ شغرب 4يف ا ‎of =A‏ ‎2K "
+    },
+    {
+     "page": 2,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 246
+     },
+     "class": "signals_no_items",
+     "snippet": "@SadsHelp ‏#أشبكة تعليمية تهدف الى توفير جميعالاحتياجات‎ ee ‏اتحاءالعراق‎ g 103 ‏في‎ ullh U ‏الدراسية‎ ‎(iragedu.net) @(@sadshelp) Ar AAD we"
+    },
+    {
+     "page": 3,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 176
+     },
+     "class": "no_questions",
+     "snippet": "58 شبكةالمساعر ‎@SadsHelp‏ ‏لالأشبكة تعليمية تهدف الى توفير جميعالاحتياجات ‎ullh U dar will‏ في 103 ‎g‏ اتحاءالعراق‎ee‏ ‎(iragedu.net) @(@sa"
+    },
+    {
+     "page": 4,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 999
+     },
+     "class": "extracted",
+     "snippet": "الص ‎Bot: @EDIRQBot‏ ® م ‎Website: iragedu.net i)<q Telegram: @SadsHelp‏@ 5 . ري ‎rv‏ ري ‎ho Wa 7 yf oo x AA Dd‏ اسار‎Cs A, Bova‏ ‎5S [-) | "
+    },
+    {
+     "page": 5,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1173
+     },
+     "class": "extracted",
+     "snippet": "‎i 23 % / 3‏ ‎Website: iragedu.net Telegram: @SadsHel :‏© ‎eR > Teleg ng He Pg © Bot: @EDIRQBot |‏ ا 2. النيوترونات : جسيمات متناهية في الصف"
+    },
+    {
+     "page": 6,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1100
+     },
+     "class": "extracted",
+     "snippet": "‎INE ai |‏ ‎Website: iragedu.net nd Telegram: @SadsHelp© Bot: @EDIRQBot |‏© م . و ‎Ord 7 Ld‏ حت وبي 2 -‎woe‏ ‏الترتيب الالكتروني للغازات الن"
+    },
+    {
+     "page": 7,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 830
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net <q Telegram: @SadsHelp © Bot: @EDIRQBot Uribe Sb ‏جاللمرا ها‎ URL wy yp (oJ ‏تابد سسا بد‎ ‏ا ذرة أو مجموعة ذرات اكتسب"
+    },
+    {
+     "page": 8,
+     "items": 4,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1071
+     },
+     "class": "extracted",
+     "snippet": "نه كدفوج ‎ot: 23DI RQBot 4‏ 8 @( م ‎Website: iragedu.net 4 Telegram: @SadsHelp‏|0 ‎A 7‏ مثال2 ‎Eee oa : TE aa‏= ذرة وآيون الفلور ‎F‏ (ذرة ال"
+    },
+    {
+     "page": 9,
+     "items": 1,
+     "signals": {
+      "question_marks": 5,
+      "imperative_starts": 23,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 861
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net <q Telegram: @SadsHelp . © Bot: @EDIRQBot ‏تآ مس بد ملل يا صما ه < د <<خءئسهادي‎ = Ju ‏الب فهو عدد موجب أو سالب يشير "
+    },
+    {
+     "page": 10,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 687
+     },
+     "class": "extracted",
+     "snippet": "8 2 مجه ‎Bot: @EDIRQBot 4‏ © زم ‎Website: iragedu.net 1 <4 Telegram: @SadsHelp‏© ٍ ِ 2 تت ‎wy Oc‏ . , اوي ه عدد التأكسد : فهو عدد موجب أو سا"
+    },
+    {
+     "page": 11,
+     "items": 4,
+     "signals": {
+      "question_marks": 8,
+      "imperative_starts": 18,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1129
+     },
+     "class": "extracted",
+     "snippet": "ٍِ سم مي7< ‎Website: iraqedu.net <q Telegram: @SadsHelp © Bot: @EDIRQBot‏© ‎HT =‏ — حا انا بال ‎LL) Jip]‏ اا« بدا‎UL‏ ‎Fe 3Jigw‏ وح مجه + 7 "
+    },
+    {
+     "page": 12,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 1,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 197
+     },
+     "class": "signals_no_items",
+     "snippet": "‎Bot: @EDIRQBot 4‏ © م ‎Website: iragedu.net ;; <4 Te @SadsHelp‏© بعض العناصر ورمزها واعدادها الذرية واعداد كتلتها* العنصر الرمز العدد الذري"
+    },
+    {
+     "page": 13,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1378
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net <q Telegram: @SadsHelp - © Bot: @EDIRQBot UTI ty ‏بي‎ asp ‏را‎ ee wv ‏ليها‎ - Hu 0 ‏الدرس الثاني : الروابط الكيميائية"
+    },
+    {
+     "page": 14,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1360
+     },
+     "class": "extracted",
+     "snippet": "‎we 8‏ “دسزب ‎Bot: ©6080806‏ ® م ‎Telegram: @SadsHelp‏ 1 رثا ‎Website: iragedu.net‏© ‎oo 4 -— 7 - AA Ls 7 Ld 7 . 7‏ ماذا ينتج عن اتحاد العنا"
+    },
+    {
+     "page": 15,
+     "items": 0,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1226
+     },
+     "class": "signals_no_items",
+     "snippet": "‎١ 9 7 4 »‏ ‎Website: iragedu.net >14 Telegram: @SadsHelp _ © Bot: @EDIRQBot‏0 ا تت صلوب وي ‎Ry‏ العناص 0وأنرابا لاك‎Util‏ ‏بق الرابطة التسا"
+    },
+    {
+     "page": 16,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 12,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 708
+     },
+     "class": "extracted",
+     "snippet": "ند وال ‎Bot: @EDIRQBot 4‏® زم ‎Website: iragedu.net LJ<q Telegram: @SadsHelp‏© ‎FJ . ’‏ برهلل ري 4 ‎Or‏ حت 2 ‎ye‏ يح -‎v‏ ‏متالد الترابط بين"
+    },
+    {
+     "page": 17,
+     "items": 5,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 972
+     },
+     "class": "extracted",
+     "snippet": "‎Website: iragedu.net | | Telegram: @SadsHelp, ® Bot: @EDIRQBot |‏© ‎g‏ = = سس بار‎LR TD‏ ال3 اجو8 ‎Jig‏ بين كيف يتكون المركب الأيوني؟7 ! 3 "
+    },
+    {
+     "page": 18,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 8,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 783
+     },
+     "class": "extracted",
+     "snippet": "817 7 ‏ني ا‎ id © Website: iragedu.net ‏رق‎ <q Telegram: @SadsHelp ‏لم‎ © Bot: @EDIRQBot p < — wv = ctl athe 2 ‏علم الكيمياء‎ ‏عن علمالكيميا"
+    },
+    {
+     "page": 19,
+     "items": 2,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 13,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 1259
+     },
+     "class": "extracted",
+     "snippet": "‎Website: iragedu.net <q Telegram: @SadsHelp | ® Bot: @EDIRQBot |‏© | دلي نب‎Bo‏ ‏2. ذرات العناصر التي ‎Jani‏ إلى فقدان الكترونات تكون روابط"
+    },
+    {
+     "page": 20,
+     "items": 7,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 28,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 1508
+     },
+     "class": "extracted",
+     "snippet": "‎Bot: @EDIRQBot 4‏ ث ‎Telegram: @SadsHelp,|‏ 48> زن ‎Website: iraqedu.net‏© الفا أجب ‎Loc‏ يلي بإجابات قصيرة:)5 |4 | 1 ما ‎aac‏ الالكترونات "
+    },
+    {
+     "page": 21,
+     "items": 2,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 351
+     },
+     "class": "extracted",
+     "snippet": "a ca © Website: iragedu.net <q Telegram: @SadsHelp,, © Bot: @EDIRQBot | ‏و‎ ss ang = ‏خا وب ارو‎ ٠ 2 Eades ans = : ‏لل .م‎ ٍ ‏ه. ما نوع الرا"
+    },
+    {
+     "page": 22,
+     "items": 1,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 470
+     },
+     "class": "extracted",
+     "snippet": "® Website: iragedu.net‏از‎ 1 Telegram:@SadsHelp ‏م‎Q Bot: @E0)RQBot f | CL=17 ‏و‎ Ca=20 ‏علما أن‎ CaCl. ‏كلوريد الكالسيوم‎ .5 ‏جره ».(طثرره)"
+    },
+    {
+     "page": 23,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1353
+     },
+     "class": "extracted",
+     "snippet": "‎Ee WA : ]‏ ‎Website: iragedu.net <q Telegram: @SadsHelp. © Bot: @EDIRQBot‏© ‎Hu 7‏ ب‎mem aie sin RAG Jin aod x‏ | المركبات الأبونية وخواصها"
+    },
+    {
+     "page": 24,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 1079
+     },
+     "class": "extracted",
+     "snippet": "7 —رلب ‎iWebsite: iragedu.net id Telegram: @SadsHelp a © Bot: @EDIRQBot :‏® ‎A fA‏ ا المحلول المتكون عند إذابة المركب الأيوني في الماء لهخاص"
+    },
+    {
+     "page": 25,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1103
+     },
+     "class": "extracted",
+     "snippet": ": 71177-7777 ‎Website: iraqedu.net <q Telegram: @SadsHelp - © Bot: @EDIRQBot‏@ ال ‎5s‏ نهذ مدا يمينا 211 بلط ‎1١‏نم وهذا سبب بقاء جزيئات الم"
+    },
+    {
+     "page": 26,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 4,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 875
+     },
+     "class": "extracted",
+     "snippet": "yo — i © Website: iragedu.net ‏انم‎ Telegram: @SadsHelp; © Bot: @EDIRQBot | ‏جدول )2-2( أمثلة لبعض المركباتالتساهمية‎ | NH, ‏الامونيا‎ ‎co, "
+    },
+    {
+     "page": 27,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1161
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net «gq Telegram: @SadsHelp‏لو‎ © Bot: @EDIRQBot ‏ل الا ايقا‎ Ca = 7 5 ‏سؤال4 اي الخواص التالية تصف المحلول المركب الاايو"
+    },
+    {
+     "page": 28,
+     "items": 4,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 20,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1456
+     },
+     "class": "extracted",
+     "snippet": "0 ال ‎Website: iragedu.net ,; <q Telegram: @SadsHelp, . 0 Bot: @EDIRQBot‏© ‎٠ :‏ ’7 - بح ® الدرس الثاني : قوى الترابط بينالجزيثات أن قوى الت"
+    },
+    {
+     "page": 29,
+     "items": 5,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 1215
+     },
+     "class": "extracted",
+     "snippet": "‎Website: iragedu.net <q Telegram: @SadsHelp © Bot: @EDIRQBot |‏© | اد محا يت با ع * للق .ب @ لم مدو ما ‎AP ALI.‏ + ورد‎Mad‏ ‏تمثل الرابطة ا"
+    },
+    {
+     "page": 30,
+     "items": 6,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 12,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 1514
+     },
+     "class": "extracted",
+     "snippet": "1 الوحب ‎Bot: @EDIRQBot §‏ ث _ ‎Website: iragedu.net _. 2 Telegram: @SadsHelp.‏© 9 9 كك الهاو تي انا ‎sg .S20. Pad‏ = لاب مسد اممممدتة اللاي"
+    },
+    {
+     "page": 31,
+     "items": 4,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1453
+     },
+     "class": "extracted",
+     "snippet": "| قر اتيز‎PE‏ ‎Bot: @EDIRQBot |‏ تن ‎Website: iragedu.net «qd Telegram: @SadsHelp‏© | دي مت بن مص سبللل ما. ماب اذب =‎WAT bala baa”‏17 ربط ا"
+    },
+    {
+     "page": 32,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 830
+     },
+     "class": "signals_no_items",
+     "snippet": "© Website: iragedu.net _.A Telegram: @SadsHelp. ( Bot: @EDIRQBot Vy ‏لض :موسا‎ tama ‏واي‎ TARE (Tu ‏لاب‎ = A 1‏عقر‎ CS AT tr A TET ‏و‎ ‏مراج"
+    },
+    {
+     "page": 33,
+     "items": 2,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 2,
+      "fill_blanks": 0,
+      "arabic_chars": 841
+     },
+     "class": "extracted",
+     "snippet": "‎I > E F ¢ Gif : 1‏ ‎Website: iragedu.net «gq Telegram: @SadsHelp Ju © Bot: @EDIRQBot‏© 3 الات ‎Vt‏ لحا اا 4. المركبات التساهمية تكونذوات: أ"
+    },
+    {
+     "page": 34,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 870
+     },
+     "class": "extracted",
+     "snippet": "كل 1 ‎Pi)‏ 7اي ‎Bot: @EDIRQBot‏ © ف ‎Website: iragedu.net ,;«q Telegram: @SadsHelp‏© الوحدةالتانيبة التفاعلات الكيميائية والمحاليل| 5 الفصل‎"
+    },
+    {
+     "page": 35,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 951
+     },
+     "class": "extracted",
+     "snippet": "‎PFE be 3 / ; > 8‏ ‎Website: iragedu.net <q Telegram: @SadsHelp = ¢ Bot: @EDIRQBot‏ ©- © اجنو ا 2 >( ‎BALL LJ Jk 3b Ty wd| po‏نبا 4. نكتب فو"
+    },
+    {
+     "page": 36,
+     "items": 4,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 15,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 532
+     },
+     "class": "extracted",
+     "snippet": "- :251 ‎Bot: @EDIRQBot‏© ب ‎Website: iragedu.net ny <4 Telegram:@SadsHelp‏0 مثال: ‎Jie )2‏ عما ‎Sh‏ بصيغكيميائية 1 - خمس جزيثات نترورجين 2 -"
+    },
+    {
+     "page": 37,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 619
+     },
+     "class": "extracted",
+     "snippet": "17777777 Foor ‏تي‎ > . © Website: iragedu.net <q Telegram: @SadsHelp © Bot: @EDIRQBot ‏با االحصليتهايا‎ Jit 8# ‏تيع‎J ‏ل‎ c=\" ‏اران‎ = = ‏وا"
+    },
+    {
+     "page": 38,
+     "items": 3,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 17,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 796
+     },
+     "class": "extracted",
+     "snippet": "SOR 50 Dod ny ‘kl © Website: iragedu.net ‏از‎ 41 Telegram: @SadsHelp, , © Bot: @EDIRQBot | ‏روكت يق ©ب‎ AA Or 7 LI 27 . 9 ‏مراجعة الدرسالاول"
+    },
+    {
+     "page": 39,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 692
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net 2 Telegram: @SadsHelp _ © Bot: @EDIRQBot ‏ب ررد ا لل‎ 20 T= ‏افق\" يحتوي جزيء ثنائي اوكسيد الكبريت على ذرة كبريت وذرتي"
+    },
+    {
+     "page": 40,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1194
+     },
+     "class": "signals_no_items",
+     "snippet": "عد اساال ‎Website: iragedu.net The Telegram: @SadsHelp, .© Bot: @EDIRQBot ;‏@ ‎LIF A 2 .‏ 7 0 2 ب 5 لاب التو ‎Or‏ جد حا‎books iT © coment‏ ض"
+    },
+    {
+     "page": 41,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 818
+     },
+     "class": "extracted",
+     "snippet": "‎Fa : |‏£ ‎Website: iragedu.net 4 Telegram: @SadsHelp © Bot: @EDIRQBot‏@ ‎2g |‏ 0ن : ليب‎CAA OI Se ww pny © ww © y=]‏ مثال2 8 2 ‎i RET‏ 8 3 "
+    },
+    {
+     "page": 42,
+     "items": 0,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 347
+     },
+     "class": "signals_no_items",
+     "snippet": "‎Telegram: @SadsHelp,, © Bot: @EDIRQBot |‏ كارن ‎Website: iragedu.net‏© ‎AA‏ ‏مثال6‎Te Sl‏ ان المعادلة في ادناه غير موزونة‎NaBr + Cl, —— NaC"
+    },
+    {
+     "page": 43,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1077
+     },
+     "class": "extracted",
+     "snippet": "‎pa _‏ب\" ‎Website: iragedu.net _ <q Telegram: @SadsHelp © Bot: @EDIRQBot‏© ‎mn =D‏ ——حو 2 ساب وي ْ لصب ا تبي ير نا |‎Ladys) ddd‏ | اختبرمعلو"
+    },
+    {
+     "page": 44,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 800
+     },
+     "class": "extracted",
+     "snippet": "لحت —‎Th‏ ‎Website: iragedu.net | 1 Telegram: @SadsHelpbd Q B 0t : @E D IR QBot 1‏0 | سوال ما التفاعل الكيميائي ؟#7 شحخخ : تغير كيميائي يتضم"
+    },
+    {
+     "page": 45,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 984
+     },
+     "class": "extracted",
+     "snippet": "‎Nat TOR i &‏ ‎Bot: @EDIRQBot‏ 0لو ‎Website: iragedu.net ,;«q Telegram: @SadsHelp‏© وقد يكون تفاعل الاتحاد ‎allay‏ تفاعل مركبات لتكوين مم‎Ca"
+    },
+    {
+     "page": 46,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 10,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 899
+     },
+     "class": "extracted",
+     "snippet": "© Website: iraqedu.net ‏انم‎ 4 Telegram: @SadsHelp0 © 8 0 @E DIRQBot ey | C .0. 2 CO ++ ‏أ تفاعلات طاردة (باعثة للحرارة) طاقة‎ Hus 28 ‏وهو ا"
+    },
+    {
+     "page": 47,
+     "items": 3,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 888
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net ‏ق> الا‎ Telegram: @SadsHelp9 0 Bot: @EDIRQBot 2) : ‏ذرات الهيدروجين المتفاعلة في المعادلة الاتية‎ sac ‏ما‎ Pow ‏بو ا"
+    },
+    {
+     "page": 48,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 878
+     },
+     "class": "signals_no_items",
+     "snippet": "© Website: iragedu.net ‏صر‎ Telegram: @SadsHelp,, © Bot: @EDIRQBot f ‏م - - - .5 = ب 0مما‎ .: ‏الهواء تت‎ Sus ‎Jamia ad‏ في السيارات الحديثة"
+    },
+    {
+     "page": 49,
+     "items": 4,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 10,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 846
+     },
+     "class": "extracted",
+     "snippet": "- - . يا دن+ ‎RY Foal La z‏ ‎Website: iraqedu.net | «q Telegram: @SadsHelp - © Bot: @EDIRQBot‏© اا = ‎Gy ——G‏| للبم اا ‎Lid‏ خير نا مستي‎LI‏"
+    },
+    {
+     "page": 50,
+     "items": 3,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 6,
+      "section_markers": 2,
+      "fill_blanks": 0,
+      "arabic_chars": 563
+     },
+     "class": "extracted",
+     "snippet": "| ب‎Za Es‏ ‎Website: iragedu.net <q Telegram: @SadsHelp. © Bot: @EDIRQBot‏© لاا ‎Ry‏ زيم دار‎١‏ برب يبعال كاناب لسر لس اللساللل ‎NA |‏ 5. ال"
+    },
+    {
+     "page": 51,
+     "items": 5,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 558
+     },
+     "class": "extracted",
+     "snippet": "@ Website: iragedu.net 4 Telegram: @SadsHelp, ® Bot: @EDIRQBot lb bi bas ‏شود الخد‎ 7 og 4 5 ‏...ع رجي‎ 9 3 Ge yr 8 = ‏سؤال5‎ ‎©( | ‏اكتب ال"
+    },
+    {
+     "page": 52,
+     "items": 4,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 753
+     },
+     "class": "extracted",
+     "snippet": "5 7 اجا ‎Telegram: @SadsHelp © Bot: @EDIRQBot ¢‏ از ‎Website: iragedu.net‏© ‎Arr SRR eT ’‏ نور‎HO‏ عفرب ‎OE rt °F =f AA‏ او سين ا‎NAT rE err"
+    },
+    {
+     "page": 53,
+     "items": 4,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 11,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1390
+     },
+     "class": "extracted",
+     "snippet": "eX - : eli. © Website: iragedu.net <q Telegram: @SadsHelp ‏ود‎ © Bot: @EDIRQBot p ho? ‏ليه‎ ‏بي‎ : : oo > ‏سؤال‎ ‏هل يعتبر ماء الحنفية (الصن"
+    },
+    {
+     "page": 54,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 11,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 773
+     },
+     "class": "extracted",
+     "snippet": "‎Na‏ 7 انا الحررب ‎Telegram: @SadsHelp,, , 0 Bot: @EDIRQBot |‏ كان ‎Website: iragedu.net‏© | لحلل ا ‎sac‏ بعض ‎glgil‏ المحاليل الغروية2% ‎١‏"
+    },
+    {
+     "page": 55,
+     "items": 6,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1030
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net [<q Telegram: @SadsHelp Ia © Bot: @EDIRQBot Se oa ‏داه‎ ‎) ‎) = | ‏التفكبر الناقد‎ ) 8 ١ 2 ‏ماذا يحدث إذا خلطتا محلول"
+    },
+    {
+     "page": 56,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 971
+     },
+     "class": "extracted",
+     "snippet": "‎Telegram: @SadsHelp, , © Bot: @EDIRQBot |‏ صر ‎Website: iragedu.net‏© ىا المادة التي تتواجد بكثرة في المحلول .نت المادة التي تتواجد بقلة في"
+    },
+    {
+     "page": 57,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1665
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net <q Telegram: @SadsHelp _ © Bot: @EDIRQBot 8 Jord bm deed} CQ) ==‏ص د‎ a ‏لطاسسم‎ ‎8 ‏هي المحاليل التي يوجد فيها الماء"
+    },
+    {
+     "page": 58,
+     "items": 5,
+     "signals": {
+      "question_marks": 7,
+      "imperative_starts": 12,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 868
+     },
+     "class": "extracted",
+     "snippet": "‎rl or les, |‏ ‎Website: iragedu.net |. <q Telegram: @SadsHelp (@} Bot: @EDIRQBot 7‏© ‎its 23‏ با سير زيم نار المسرن و الكاداب‎C= Maas ad‏ |"
+    },
+    {
+     "page": 59,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 16,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1433
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net >14 Telegram: @SadsHelp © Bot: @EDIRQBot ‏و39 ردجي« المت ست بح لصح التجز‎ ِِ ‏اا‎ 3Jlg 2) - ‏عملية الذوبان كيميائية أ"
+    },
+    {
+     "page": 60,
+     "items": 5,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 7,
+      "section_markers": 3,
+      "fill_blanks": 0,
+      "arabic_chars": 847
+     },
+     "class": "extracted",
+     "snippet": "EAS a © Website: iraqedu.net .,.-q Telegram: @SadsHelp (> Bot: @EDIRQBot © ‏يسن لباصع‎ # nts ‏لاسي اسمس رممار لمسدق بجت6 تناد ممص‎ iv .. ٠. "
+    },
+    {
+     "page": 61,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 444
+     },
+     "class": "extracted",
+     "snippet": "©0 Website: iragedu.net | Telegram: 656050616 © Bot: @EDIRQBot - : ‏المذيب في مخلوط الشيكولاته واللبن هو‎ .3 ‏الماء‎ J ‏ب.اللين‎ ‏ج.الشيكولا"
+    },
+    {
+     "page": 62,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 2,
+      "section_markers": 1,
+      "fill_blanks": 0,
+      "arabic_chars": 554
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net ;; «<q Telegram: @SadsHelp ‏ثم‎ © Bot: @EDIRQBot i C . had rd - AA a - . - ‏ب‎ v v 5 ‏يأتي باجابات قصيرة:‎ Loc ‏أجب‎ "
+    },
+    {
+     "page": 63,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 253
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net > Telegram: @SadsHelp 2g © Bot: @EDIRQBot 2) g ‏أذكر مثال لكل نوع من المخاليط الآتية:‎ Mkts wl 7 ‏أ. صلب - صنب(السبائ"
+    },
+    {
+     "page": 64,
+     "items": 2,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 10,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1672
+     },
+     "class": "extracted",
+     "snippet": "0 Website: iragedu.net ili ‏ق>‎ Telegram: @SadsHelp ‏لم‎ © Bot: @EDIRQBot i _— 7 ‏الفصلالخامس‎ acigallg ‏الحوامض‎ 5 (7 ) ‏ما الحوامض؟‎ — ‏ال"
+    },
+    {
+     "page": 65,
+     "items": 1,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 12,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 887
+     },
+     "class": "extracted",
+     "snippet": "‎oe Fa :‏ ‎Website: iraqedu.net <q Telegram: @SadsHelp > Bot: @EDIRQBot‏© ا د ——— ‎Seng‏ )=( انحن عين و نمواعد ‎GEER 3‏ تقسم الحوائض نسبة ال"
+    },
+    {
+     "page": 66,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 2,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 621
+     },
+     "class": "signals_no_items",
+     "snippet": "‎yr T \"3 iN 1‏> ‎aso ns al |‏ ‎«qd Telegram: @SadsHelp© Bot: @EDIRQBot |‏ لا ‎Website: iragedu.net‏@ ‎Fmd momen 7‏ لجر لسرب حي‎hres ni ED Ee"
+    },
+    {
+     "page": 67,
+     "items": 4,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 13,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 712
+     },
+     "class": "extracted",
+     "snippet": "‎I < r A .‏ ‎Website: iragedu.net «gq Telegram: @SadsHelp gi ® Bot: @EDIRQBot‏© . و7‎rr C/N Cd‏ ‎TE = TL 1J lio‏ من الاسماء التالية اكتب الص"
+    },
+    {
+     "page": 68,
+     "items": 3,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 584
+     },
+     "class": "extracted",
+     "snippet": "48 —:از ‎ol‏ ‏و ‎Bot: @EDIRQBot‏ ® زد ‎Telegram: @SadsHelp‏ رق ‎Website: iragedu.net‏© 9 7 0 ري ‎AA Dar 7 Ld‏ 0 ب -_- | معلو الست عرف كل ما "
+    },
+    {
+     "page": 69,
+     "items": 3,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 699
+     },
+     "class": "extracted",
+     "snippet": "لها ‎Website: iragedu.net «gq Telegram: 85305010 0 Bot: @EDIRQBot‏© ‎Mkt‏ ما الصيفة الكيميائية لحامض الهيدرويوديك وحامض اليوديك 37 ِ حامض ال"
+    },
+    {
+     "page": 70,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 5,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 522
+     },
+     "class": "signals_no_items",
+     "snippet": "انا‎yo) —‏ ‎Bot: @EDIRQBot i‏ 2 م ‎Telegram: @SadsHelp‏ 4 ثان ‎Website: iragedu.net‏3 7 زح احب 4 ىن‎Na‏ ‏8 نستعمل القواعد بشكل ‎jus‏ في حيات"
+    },
+    {
+     "page": 71,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 840
+     },
+     "class": "extracted",
+     "snippet": "2 SEAS © Website: iragedu.net «gq Telegram: (@SELEL PM © Bot: @EDIRQBot ‏لكي تتعرف الى القواعد عليك معرفة تركيبها ومما تتكون القواعد الهيدرو"
+    },
+    {
+     "page": 72,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 415
+     },
+     "class": "signals_no_items",
+     "snippet": "‎Telegram: @SadsHelp,, © Bot: @EDIRQBot |‏ كان ‎Website: iragedu.net‏@ ب- قاعدة ثنائية الهيدروكسيل : تتكون من مجموعتي هيدروكسيل قابلة للتاين"
+    },
+    {
+     "page": 73,
+     "items": 1,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 468
+     },
+     "class": "extracted",
+     "snippet": "ra — r 0 ‏ا ال‎ Eacas.net 4d Slo (@} Bot: @EDIRQBot | ‏ب‎ 5 EETE : 70 ‏الملزمة صفحة‎ gol) ..... ‏القاعذة‎ +: 73 ‏قاعدة ثنائية الهيدروكسيل .."
+    },
+    {
+     "page": 74,
+     "items": 0,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1683
+     },
+     "class": "signals_no_items",
+     "snippet": "‎Bot: @EDIRQBot 4‏ © له ‎Telegram: @SadsHelp‏ قكرثر ‎Website: iragedu.net‏© % : = 6 : الكيمياء في الحياة< مخاطر استعمال الحوامض والقواعد وطر"
+    },
+    {
+     "page": 75,
+     "items": 2,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 3,
+      "section_markers": 2,
+      "fill_blanks": 0,
+      "arabic_chars": 407
+     },
+     "class": "extracted",
+     "snippet": "© Website: iragedu.net «4 Telegram: @SadsHelp a ® Bot: @EDIRQBot 9 \" i h ‏مراجعة الفصل الخامس‎ 5 ‏اختر الجواب الصحيح في كل مما ياتي؟‎ 5 ‏يدع"
+    },
+    {
+     "page": 76,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 8,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 687
+     },
+     "class": "extracted",
+     "snippet": "‎Website: iragedu.net |;j<q Telegram: @SadsHelp,) © Bot: @EDIRQBot 2‏© الم ‎oy‏ — .5 | ‎messesZI =‏ ا@ أ- عصارة المعدة ‎ge‏حامض ب- هيدروكسيد"
+    },
+    {
+     "page": 77,
+     "items": 1,
+     "signals": {
+      "question_marks": 1,
+      "imperative_starts": 9,
+      "section_markers": 0,
+      "fill_blanks": 1,
+      "arabic_chars": 653
+     },
+     "class": "extracted",
+     "snippet": "‎dé = 1‏: ‎Website: iraqedu.net 4 Telegram: @SadsHelp . © Bot: @EDIRQBot‏© نو ب 4 ‎GE AY AGO‏ إلا بي لب > بي اسسامال 6 الفصل السادسِ الدلائل"
+    },
+    {
+     "page": 78,
+     "items": 1,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 0,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 654
+     },
+     "class": "extracted",
+     "snippet": "و> ‎Bot: @EDIRQBot‏ تت -_ ‎Website: iragedu.net ud Telegram: @SadsHelp‏© ‎Sn |Vim mm og Coygsen 3‏ يج ‎wd WL‏ ———— —0 و 0 ماهي استعمالات الد"
+    },
+    {
+     "page": 79,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 757
+     },
+     "class": "extracted",
+     "snippet": "‎r A ,‏ -\" ‎Website: iragedu.net >14 Telegram: @SadsHelp ou © Bot: @EDIRQBot‏© ‎(hi tion | elie se =‏ * بما ان جميع المحاليل المائية تحتوي ع"
+    },
+    {
+     "page": 80,
+     "items": 3,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 863
+     },
+     "class": "extracted",
+     "snippet": "‎Bot: @EDIRQBot §4‏ @( ثم 9580511610 ‎<q Telegram:‏ زر ‎Website: iragedu.net‏© ما الفرض من استعمال ورق الكاشف العام وقياس ‎oman‏)@ ‎EX‏ لتحد"
+    },
+    {
+     "page": 81,
+     "items": 4,
+     "signals": {
+      "question_marks": 6,
+      "imperative_starts": 6,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 638
+     },
+     "class": "extracted",
+     "snippet": "‎eli |‏= ‎Website: iragedu.net <q Telegram: @SadsHelp 0 © Bot: @EDIRQBot‏© 1 = = الس; = الذي يظهر عند اضافة دليل الفينولفثالين الى محلول فيه"
+    },
+    {
+     "page": 82,
+     "items": 2,
+     "signals": {
+      "question_marks": 3,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 828
+     },
+     "class": "extracted",
+     "snippet": "| لت ‎ —‏2 و ‎Website: iragedu.net |;j<q Telegram: @SadsHelp,; © Bot: @EDIRQBot‏© ‎EY IR 2‏عا فنا ما الالوان التي يتحول اليها الكاشف العام ف"
+    },
+    {
+     "page": 83,
+     "items": 2,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 4,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 521
+     },
+     "class": "extracted",
+     "snippet": "EY 3 ‏كتنب‎ x T © Website: iragedu.net <q Telegram: @SadsHelp gi ® Bot: @EDIRQBot a) “ ‏يستعمل كمادة تمتص الرطوبة ؟‎ CaCl, ‏كلوريد الكالسيوم"
+    },
+    {
+     "page": 84,
+     "items": 2,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 14,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1171
+     },
+     "class": "extracted",
+     "snippet": "‎comme;‏ :اطق ‎Bot: @EDIRQBot )‏ ت ‎Website: iragedu.net ;; <q Telegram: @SadsHelpq|‏© ‎geal Crowds |‏ » تسمى الاملاح بذكر اسم الأيون السالب"
+    },
+    {
+     "page": 85,
+     "items": 5,
+     "signals": {
+      "question_marks": 4,
+      "imperative_starts": 7,
+      "section_markers": 0,
+      "fill_blanks": 2,
+      "arabic_chars": 891
+     },
+     "class": "extracted",
+     "snippet": "Le 7 *” & 7 \"1 @ Website: iraqedu.net <q Telegram: @SadsHelp _ © Bot: @EDIRQBot (AA WINS ‏نو ص . رحبي اند بد ا اي« متتيانيبام‎ | ‎LZ‏ تحتوي "
+    },
+    {
+     "page": 86,
+     "items": 5,
+     "signals": {
+      "question_marks": 2,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 0,
+      "arabic_chars": 1187
+     },
+     "class": "extracted",
+     "snippet": "‎“WE 7 0 2 A‏ا ‎Bot: @EDIRQBot‏ ب | ‎Website: iragedu.net . <q Telegram: @SadsHelp‏© ‎Seppe YN‏ ذه م ‎wa] Jim‏ ع +|‎al‏ يدان لي — سس‎mm ms‏ "
+    },
+    {
+     "page": 87,
+     "items": 7,
+     "signals": {
+      "question_marks": 0,
+      "imperative_starts": 3,
+      "section_markers": 0,
+      "fill_blanks": 7,
+      "arabic_chars": 708
+     },
+     "class": "extracted",
+     "snippet": "£ a - y .© Website: iragedu.net <q Telegram: @SadsHelp ,, © Bot: @EDIRQBot G% ‏لو 8 لهب بد الب يس مس لما ا‎ ‏يتفاعل هيدروكسيد الصوديوم مع ال"
+    }
+   ]
+  }
+ ]
+}
