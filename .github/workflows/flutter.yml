@@ -38,7 +38,13 @@ jobs:
       - name: Resolve Flutter dependencies
         run: flutter pub get
       - name: Analyze Dart
-        run: flutter analyze --no-fatal-infos
+        shell: bash
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos 2>&1 | tee flutter-analyze.log || {
+            python3 -c 'from pathlib import Path; s=Path("flutter-analyze.log").read_text(errors="replace")[-12000:]; print("::error title=Flutter analyze output::" + s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          }
       - name: Run Flutter tests
         shell: bash
         run: |
