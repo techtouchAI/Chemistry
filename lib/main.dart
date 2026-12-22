@@ -536,7 +536,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
       margin: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: Colors.white, boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 2))]),
       padding: const EdgeInsets.symmetric(horizontal: 52, vertical: 44),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: _sheetText('school', p.school, bold)),
           Expanded(flex: 2, child: Column(children: [
