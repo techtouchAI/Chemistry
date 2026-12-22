@@ -104,9 +104,23 @@ jobs:
         if: steps.signcheck.outputs.ready == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
         run: |
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.pkcs12
+          set -eo pipefail
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' > /tmp/keystore.b64
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path('/tmp/keystore.b64')
+          text = p.read_text().strip()
+          text += '=' * (-len(text) % 4)
+          p.write_text(text)
+          PYEOF
+          base64 --ignore-garbage --decode /tmp/keystore.b64 > android/app/upload-keystore.pkcs12
           test -s android/app/upload-keystore.pkcs12
+          if ! openssl pkcs12 -info -in android/app/upload-keystore.pkcs12 -passin env:KEYSTORE_STORE_PASSWORD -nokeys -nocerts -out /dev/null 2>/dev/null; then
+            echo "::error title=Keystore validation failed::KEYSTORE_BASE64 does not decode to a valid PKCS12 keystore openable with KEYSTORE_STORE_PASSWORD. Re-paste KEYSTORE_BASE64 as one single line (3608 chars, no backticks or extra text) and make sure KEYSTORE_STORE_PASSWORD matches the keystore password exactly."
+            exit 1
+          fi
       - name: Write key.properties from secrets
         if: steps.signcheck.outputs.ready == 'true'
         run: |
