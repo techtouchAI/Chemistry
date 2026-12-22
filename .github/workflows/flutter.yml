@@ -67,7 +67,13 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Build debug APK
-        run: flutter build apk --debug
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 600s flutter build apk --debug 2>&1 | tee flutter-apk.log || {
+            python3 -c 'from pathlib import Path; s=Path("flutter-apk.log").read_text(errors="replace")[-12000:]; print("::error title=Android build output::" + s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          }
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
@@ -128,7 +134,13 @@ jobs:
         run: flutter pub get
       - name: Build signed release APK
         if: steps.signcheck.outputs.ready == 'true'
-        run: flutter build apk --release
+        shell: bash
+        run: |
+          set -o pipefail
+          timeout 600s flutter build apk --release 2>&1 | tee flutter-release.log || {
+            python3 -c 'from pathlib import Path; s=Path("flutter-release.log").read_text(errors="replace")[-12000:]; print("::error title=Android release output::" + s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          }
       - name: Verify signed artifact
         if: steps.signcheck.outputs.ready == 'true'
         run: |
