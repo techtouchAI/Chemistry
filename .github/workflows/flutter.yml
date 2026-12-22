@@ -108,6 +108,9 @@ jobs:
         run: |
           set -eo pipefail
           printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' > /tmp/keystore.b64
+          LEN=$(wc -c < /tmp/keystore.b64 | tr -d ' ')
+          FP=$(sha256sum /tmp/keystore.b64 | cut -c1-12)
+          echo "::warning title=Keystore secret fingerprint::KEYSTORE_BASE64 length=$LEN sha256=$FP (expected length=1620 sha256=5fcbab08206e)"
           python3 - <<'PYEOF'
           import pathlib
           p = pathlib.Path('/tmp/keystore.b64')
@@ -115,7 +118,11 @@ jobs:
           text += '=' * (-len(text) % 4)
           p.write_text(text)
           PYEOF
-          base64 --ignore-garbage --decode /tmp/keystore.b64 > android/app/upload-keystore.pkcs12
+          if ! base64 --ignore-garbage --decode /tmp/keystore.b64 > android/app/upload-keystore.pkcs12 2>/tmp/base64.err; then
+            echo "::error title=Keystore base64 decode failed::length=$LEN sha256=$FP expected length=1620 sha256=5fcbab08206e. KEYSTORE_BASE64 is truncated or corrupted; replace it with the full single-line value."
+            cat /tmp/base64.err
+            exit 1
+          fi
           test -s android/app/upload-keystore.pkcs12
           if ! openssl pkcs12 -info -in android/app/upload-keystore.pkcs12 -passin env:KEYSTORE_STORE_PASSWORD -nokeys -nocerts -out /dev/null 2>/dev/null; then
             echo "::error title=Keystore validation failed::KEYSTORE_BASE64 does not decode to a valid PKCS12 keystore openable with KEYSTORE_STORE_PASSWORD. Re-paste KEYSTORE_BASE64 as one single line (3608 chars, no backticks or extra text) and make sure KEYSTORE_STORE_PASSWORD matches the keystore password exactly."
