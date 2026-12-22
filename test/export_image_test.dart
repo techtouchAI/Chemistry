@@ -6,7 +6,8 @@ import 'package:image/image.dart' as img;
 
 void main() {
   test('flattenOnWhite paints a transparent page white and fully opaque', () {
-    final transparent = img.Image(width: 6, height: 4);
+    final transparent = img.Image(width: 6, height: 4, numChannels: 4);
+    expect(transparent.getPixel(0, 0).a, 0);
     final png = Uint8List.fromList(img.encodePng(transparent));
 
     final decoded = img.decodeImage(ExamExports.flattenOnWhite(png))!;
