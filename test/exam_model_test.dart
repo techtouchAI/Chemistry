@@ -111,6 +111,7 @@ void main() {
   });
   test('Word and PDF exporters create document signatures', () async {
     final p = bank.create(1, 'final'); bank.generate(p, random: Random(1));
+    p.parts[0].items = [p.parts[0].items.first.edit(text: 'وازن المعادلة: 2H₂ + O₂ → 2H₂O')];
     final word = ExamExports.docx(p), pdf = await ExamExports.pdf(p);
     expect(word.take(4).toList(), [0x50, 0x4b, 0x03, 0x04]);
     expect(utf8.decode(word, allowMalformed: true), contains('<w:rtl w:val="0"/>'));
