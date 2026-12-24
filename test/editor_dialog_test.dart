@@ -37,14 +37,8 @@ void main() {
       of: find.byType(ListView).first, matching: find.byType(Scrollable)).first);
     await tester.tap(header);
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
-    final lineSlider = find.byType(Slider).at(1);
-    final questionSlider = find.byType(Slider).at(2);
-    await tester.ensureVisible(lineSlider);
-    await tester.drag(lineSlider, const Offset(500, 0));
-    await tester.pump();
-    await tester.ensureVisible(questionSlider);
-    await tester.drag(questionSlider, const Offset(500, 0));
-    await tester.pump();
+    // Font/spacing tools moved to the preview tab: the dialog has no sliders.
+    expect(find.byType(Slider), findsNothing);
     final note = find.widgetWithText(TextField, 'الملاحظة');
     await tester.ensureVisible(note);
     await tester.tap(note);
@@ -53,8 +47,6 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     expect(tester.takeException(), isNull);
     expect(controller.current!.note, 'ملاحظة للاختبار');
-    expect(controller.current!.lineSpacing, 1);
-    expect(controller.current!.questionSpacing, 0);
     await tester.pumpWidget(const SizedBox());
     controller.dispose();
   });

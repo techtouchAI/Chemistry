@@ -174,6 +174,8 @@ class _ComposerScreenState extends State<ComposerScreen> {
   bool _sheetEditMode = false;
   String? _editingKey;
   TextEditingController? _editController;
+  String? _openTool;
+  double? _draftFontSize, _draftLineGap, _draftQuestionSpacing, _draftColumnSpacing;
 
   @override
   void initState() {
@@ -263,7 +265,10 @@ class _ComposerScreenState extends State<ComposerScreen> {
             PopupMenuItem(value: 'pdf', child: Text('حفظ أو مشاركة PDF')), PopupMenuItem(value: 'word', child: Text('حفظ أو مشاركة Word')),
             PopupMenuItem(value: 'png', child: Text('صور PNG لكل صفحة'))])],
         bottom: const TabBar(tabs: [Tab(icon: Icon(Icons.edit_note), text: 'تحرير'), Tab(icon: Icon(Icons.visibility_outlined), text: 'معاينة')])) ,
-      body: TabBarView(children: [editor(p), preview(p)]),
+      // While zoomed in, horizontal drags pan the sheet and must never page
+      // between the editor and preview tabs.
+      body: TabBarView(physics: _sheetZoom > 1.001 ? const NeverScrollableScrollPhysics() : null,
+        children: [editor(p), preview(p)]),
     ));
   });
   Widget editor(ExamPaper p) {
@@ -337,26 +342,17 @@ class _ComposerScreenState extends State<ComposerScreen> {
   Future<void> editHeader(ExamPaper p) async {
     final school = TextEditingController(text: p.school), title = TextEditingController(text: p.title),
       year = TextEditingController(text: p.year), duration = TextEditingController(text: p.duration), note = TextEditingController(text: p.note);
-    String font = p.font; double size = p.fontSize, lineGap = ((p.lineSpacing - 1) * p.fontSize).clamp(0, 10).toDouble(), spacing = p.questionSpacing, columnsGap = p.columnSpacing;
     final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(
-      title: const Text('الترويسة والتنسيق'), content: SizedBox(width: 460, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
+      title: const Text('الترويسة'), content: SizedBox(width: 460, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(controller: school, decoration: const InputDecoration(labelText: 'المدرسة')),
         TextField(controller: title, decoration: const InputDecoration(labelText: 'عنوان الامتحان')),
         TextField(controller: year, decoration: const InputDecoration(labelText: 'السنة الدراسية')),
         TextField(controller: duration, decoration: const InputDecoration(labelText: 'الوقت')),
         TextField(controller: note, maxLines: null, textAlign: TextAlign.center, decoration: const InputDecoration(labelText: 'الملاحظة')),
-        DropdownButtonFormField<String>(value: font, isExpanded: true, decoration: const InputDecoration(labelText: 'خط الورقة'),
-          items: const [DropdownMenuItem(value: 'Cairo', child: Text('Cairo (حديث)')), DropdownMenuItem(value: 'Amiri', child: Text('Amiri (نسخي)'))],
-          onChanged: (v) => update(() => font = v ?? font)),
-        Text('حجم الخط: ${size.toStringAsFixed(0)}'), Slider(value: size.clamp(10, 22).toDouble(), min: 10, max: 22, divisions: 12, onChanged: (v) => update(() => size = v)),
-        Text('المسافة الإضافية بين الأسطر: ${lineGap.toStringAsFixed(2)} نقطة'), Slider(value: lineGap, min: 0, max: 10, divisions: 40, onChanged: (v) => update(() => lineGap = v)),
-        Text('تباعد الأسئلة: ${spacing.toStringAsFixed(0)}'), Slider(value: spacing.clamp(0, 24).toDouble(), min: 0, max: 24, divisions: 24, onChanged: (v) => update(() => spacing = v)),
-        Text('المسافة بين البنود في السطر: ${columnsGap.toStringAsFixed(0)}'), Slider(value: columnsGap.clamp(0, 24).toDouble(), min: 0, max: 24, divisions: 24, onChanged: (v) => update(() => columnsGap = v)),
-        TextButton(onPressed: () => update(() { size = 14; lineGap = (ExamPaper.compactLineSpacing - 1) * 14; spacing = ExamPaper.compactQuestionSpacing; columnsGap = ExamPaper.defaultColumnSpacing; }), child: const Text('استعادة التباعد المضغوط')),
       ]))), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
         FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))])));
     if (result == true) c.edit((paper) { paper.school = school.text; paper.title = title.text; paper.year = year.text;
-      paper.duration = duration.text; paper.note = note.text; paper.font = font; paper.fontSize = size; paper.lineSpacing = 1 + lineGap / size; paper.questionSpacing = spacing; paper.columnSpacing = columnsGap; });
+      paper.duration = duration.text; paper.note = note.text; });
     school.dispose(); title.dispose(); year.dispose(); duration.dispose(); note.dispose();
   }
 
@@ -481,24 +477,139 @@ class _ComposerScreenState extends State<ComposerScreen> {
     ]),
   );
 
+  // Second narrow row (preview only): paper font and spacing tools. Tapping
+  // a tool opens its control panel as a floating card under the strips;
+  // sliders edit a draft while dragging and commit once on release.
+  Widget _sheetToolsToolbar() => Container(
+    height: 42,
+    color: Colors.white,
+    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+      _sheetIconButton('خط الورقة', Icons.text_fields, () => _toggleTool('font'), active: _openTool == 'font'),
+      _sheetIconButton('المسافة بين الأسطر', Icons.format_line_spacing, () => _toggleTool('line'), active: _openTool == 'line'),
+      _sheetIconButton('تباعد الأسئلة', Icons.view_agenda, () => _toggleTool('question'), active: _openTool == 'question'),
+      _sheetIconButton('المسافة بين البنود', Icons.view_column, () => _toggleTool('column'), active: _openTool == 'column'),
+    ]),
+  );
+
+  void _toggleTool(String tool) => setState(() => _openTool = _openTool == tool ? null : tool);
+
+  void _commitToolSlider() {
+    final fontSize = _draftFontSize, lineGap = _draftLineGap,
+      questionSpacing = _draftQuestionSpacing, columnSpacing = _draftColumnSpacing;
+    _draftFontSize = _draftLineGap = _draftQuestionSpacing = _draftColumnSpacing = null;
+    if (fontSize == null && lineGap == null && questionSpacing == null && columnSpacing == null) return;
+    c.edit((p) {
+      if (fontSize != null) p.fontSize = fontSize;
+      if (lineGap != null) p.lineSpacing = 1 + lineGap / p.fontSize;
+      if (questionSpacing != null) p.questionSpacing = questionSpacing;
+      if (columnSpacing != null) p.columnSpacing = columnSpacing;
+    });
+  }
+
+  Widget _sheetToolPanel(ExamPaper p) {
+    final (String title, Widget body) = switch (_openTool) {
+      'font' => ('خط الورقة', _toolFontBody(p)),
+      'line' => ('المسافة الإضافية بين الأسطر', _toolLineBody(p)),
+      'question' => ('تباعد الأسئلة', _toolQuestionBody(p)),
+      _ => ('المسافة بين البنود', _toolColumnSpacingBody(p)),
+    };
+    return Card(
+      elevation: 6,
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 2, 2, 8),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+            const Spacer(),
+            IconButton(icon: const Icon(Icons.close, size: 18), tooltip: 'إغلاق',
+              constraints: const BoxConstraints(minWidth: 36, minHeight: 36), padding: EdgeInsets.zero,
+              onPressed: () => setState(() => _openTool = null)),
+          ]),
+          body,
+        ]),
+      ),
+    );
+  }
+
+  Widget _toolFontBody(ExamPaper p) => Column(mainAxisSize: MainAxisSize.min, children: [
+    Row(children: [
+      ChoiceChip(key: const ValueKey('tool-font-cairo'), label: const Text('Cairo'),
+        selected: p.font == 'Cairo', onSelected: (_) => c.edit((paper) => paper.font = 'Cairo')),
+      const SizedBox(width: 8),
+      ChoiceChip(key: const ValueKey('tool-font-amiri'), label: const Text('Amiri'),
+        selected: p.font == 'Amiri', onSelected: (_) => c.edit((paper) => paper.font = 'Amiri')),
+    ]),
+    Row(children: [
+      const Text('حجم الخط'),
+      Expanded(child: Slider(
+        key: const ValueKey('tool-font-size-slider'),
+        value: (_draftFontSize ?? p.fontSize).clamp(10, 22).toDouble(), min: 10, max: 22, divisions: 12,
+        onChanged: (v) => setState(() => _draftFontSize = v),
+        onChangeEnd: (_) => _commitToolSlider())),
+      SizedBox(width: 32, child: Text((_draftFontSize ?? p.fontSize).toStringAsFixed(0), textAlign: TextAlign.end)),
+    ]),
+  ]);
+
+  Widget _toolLineBody(ExamPaper p) {
+    final value = _draftLineGap ?? (((p.lineSpacing - 1) * p.fontSize).clamp(0, 10).toDouble());
+    return Row(children: [
+      Expanded(child: Slider(
+        key: const ValueKey('tool-line-spacing-slider'),
+        value: value, min: 0, max: 10, divisions: 40,
+        onChanged: (v) => setState(() => _draftLineGap = v),
+        onChangeEnd: (_) => _commitToolSlider())),
+      SizedBox(width: 44, child: Text(value.toStringAsFixed(2), textAlign: TextAlign.end)),
+    ]);
+  }
+
+  Widget _toolQuestionBody(ExamPaper p) {
+    final value = _draftQuestionSpacing ?? p.questionSpacing.clamp(0, 24).toDouble();
+    return Row(children: [
+      Expanded(child: Slider(
+        key: const ValueKey('tool-question-spacing-slider'),
+        value: value, min: 0, max: 24, divisions: 24,
+        onChanged: (v) => setState(() => _draftQuestionSpacing = v),
+        onChangeEnd: (_) => _commitToolSlider())),
+      SizedBox(width: 36, child: Text(value.toStringAsFixed(0), textAlign: TextAlign.end)),
+    ]);
+  }
+
+  Widget _toolColumnSpacingBody(ExamPaper p) {
+    final value = _draftColumnSpacing ?? p.columnSpacing.clamp(0, 24).toDouble();
+    return Row(children: [
+      Expanded(child: Slider(
+        key: const ValueKey('tool-column-spacing-slider'),
+        value: value, min: 0, max: 24, divisions: 24,
+        onChanged: (v) => setState(() => _draftColumnSpacing = v),
+        onChangeEnd: (_) => _commitToolSlider())),
+      SizedBox(width: 36, child: Text(value.toStringAsFixed(0), textAlign: TextAlign.end)),
+    ]);
+  }
+
   Widget preview(ExamPaper p) => Column(children: [
     _sheetToolbar(p),
+    _sheetToolsToolbar(),
     if (p.stale) const Padding(padding: EdgeInsets.only(top: 4, bottom: 6), child: Text('النطاق تغيّر منذ آخر توليد؛ راجع الورقة قبل التصدير.', style: TextStyle(color: Colors.deepOrange))),
-    Expanded(child: LayoutBuilder(builder: (context, constraints) {
-      _sheetViewport = Size(constraints.maxWidth, constraints.maxHeight);
-      if (!_zoomInitialized && constraints.maxWidth.isFinite && constraints.maxWidth > 0) {
-        _zoomInitialized = true;
-        WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) _fitSheetWidth(); });
-      }
-      return InteractiveViewer(
-        constrained: false,
-        transformationController: _sheetTx,
-        minScale: 0.1,
-        maxScale: 4,
-        boundaryMargin: const EdgeInsets.all(300),
-        child: Align(alignment: Alignment.topCenter, child: _sheet(p)),
-      );
-    })),
+    Expanded(child: Stack(children: [
+      LayoutBuilder(builder: (context, constraints) {
+        _sheetViewport = Size(constraints.maxWidth, constraints.maxHeight);
+        if (!_zoomInitialized && constraints.maxWidth.isFinite && constraints.maxWidth > 0) {
+          _zoomInitialized = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) _fitSheetWidth(); });
+        }
+        return InteractiveViewer(
+          constrained: false,
+          transformationController: _sheetTx,
+          minScale: 0.1,
+          maxScale: 4,
+          boundaryMargin: const EdgeInsets.all(300),
+          child: Align(alignment: Alignment.topCenter, child: _sheet(p)),
+        );
+      }),
+      if (_openTool != null)
+        Positioned(top: 6, left: 8, right: 8, child: _sheetToolPanel(p)),
+    ])),
   ]);
 
   // --- True A4 sheet preview -------------------------------------------------
