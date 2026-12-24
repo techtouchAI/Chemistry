@@ -67,7 +67,7 @@ class ExamController extends ChangeNotifier {
       final paper = ExamPaper.fromJson(Map<String, dynamic>.from(rawPaper as Map));
       if (paper.id.isEmpty || paper.id.length > 200 || !ids.add(paper.id) || !gradeNames.containsKey(paper.grade) ||
           !['mid', 'final'].contains(paper.term) || !['all', 'book', 'handout'].contains(paper.sourceScope) ||
-          paper.parts.length != 12 || paper.title.length > 2000 || paper.footer1.length > 500 || paper.footer2.length > 500 || !['Cairo', 'Amiri'].contains(paper.font) ||
+          (paper.parts.length != 8 && paper.parts.length != 12) || paper.title.length > 2000 || paper.footer1.length > 500 || paper.footer2.length > 500 || !['Cairo', 'Amiri'].contains(paper.font) ||
           paper.fontSize < 10 || paper.fontSize > 22 || paper.lineSpacing < 0.8 || paper.lineSpacing > 2 ||
           paper.selectedChapters.any((x) => x < 1 || x > chapters[paper.grade]!.length) ||
           paper.parts.any((part) => part.items.length > 100 || part.label.length > 2000 || part.count < 0 || part.count > 100 ||

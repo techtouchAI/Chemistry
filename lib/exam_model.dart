@@ -38,6 +38,8 @@ class ExamPart {
   int get layoutColumns {
     if (columns >= 1 && columns <= 3) return columns;
     if (type == 'def' || type == 'formula' || type == 'symbol') return 3;
+    if (type == 'fill') return 1;
+    if (type == 'formulaCheck') return 2;
     if (items.length == 1) return 1;
     if (items.any((item) => item.text.length > 110 || item.text.contains('\n'))) return 1;
     return 2;
@@ -56,7 +58,7 @@ class ExamPaper {
   ExamPaper({required this.id, required this.grade, required this.term, required this.selectedChapters,
     required this.parts, required this.title, this.name = '', this.school = 'إدارة متوسطة',
     this.year = '٢٠٢٥ – ٢٠٢٦', this.duration = 'ساعة ونصف',
-    this.note = 'الإجابة عن خمسة أسئلة فقط، لكل سؤال ٢٠ درجة.', this.footer1 = defaultFooter1, this.footer2 = defaultFooter2, this.sourceScope = 'all',
+    this.note = 'الإجابة عن أربعة أسئلة فقط، لكل سؤال ٢٥ درجة.', this.footer1 = defaultFooter1, this.footer2 = defaultFooter2, this.sourceScope = 'all',
     this.font = 'Cairo', this.fontSize = 14, this.lineSpacing = compactLineSpacing, this.questionSpacing = compactQuestionSpacing, this.columnSpacing = defaultColumnSpacing,
     this.stale = false, this.updated = 0});
   String id, term, title, name, school, year, duration, note, sourceScope, font, footer1, footer2;

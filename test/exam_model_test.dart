@@ -16,7 +16,7 @@ void main() {
   test('same image template for midyear and final in each grade', () {
     for (final grade in [1, 2]) {
       final mid = bank.create(grade, 'mid'), finalExam = bank.create(grade, 'final');
-      expect(mid.parts.length, 12);
+      expect(mid.parts.length, 8);
       expect(finalExam.parts.map((p) => p.label), mid.parts.map((p) => p.label));
       expect(finalExam.parts.map((p) => p.marks), mid.parts.map((p) => p.marks));
       expect(finalExam.selectedChapters.length, chapters[grade]!.length);
@@ -55,9 +55,9 @@ void main() {
     expect(ascii.decode((await ExamExports.pdf(paper)).take(4).toList()), '%PDF');
   });
   test('automatic columns and saved overrides preserve item order', () {
-    final paper = bank.create(2, 'final');
+    final paper = bank.create(1, 'final');
     expect(paper.parts.firstWhere((p) => p.type == 'def').layoutColumns, 3);
-    expect(paper.parts.firstWhere((p) => p.type == 'formula').layoutColumns, 3);
+    expect(paper.parts.firstWhere((p) => p.type == 'symbol').layoutColumns, 3);
     final explain = paper.parts.firstWhere((p) => p.type == 'explain');
     expect(explain.layoutColumns, 2);
     explain.columns = 1;
@@ -68,13 +68,13 @@ void main() {
     final legacy = paper.toJson()..remove('columnSpacing');
     expect(ExamPaper.fromJson(legacy).columnSpacing, ExamPaper.defaultColumnSpacing);
   });
-  test('Word arranges six definitions and formulae in two RTL rows', () {
+  test('Word arranges six definitions and symbols in two RTL rows', () {
     final paper = bank.create(2, 'final');
     final def = paper.parts.firstWhere((p) => p.type == 'def');
-    final formula = paper.parts.firstWhere((p) => p.type == 'formula');
+    final symbol = paper.parts.firstWhere((p) => p.type == 'symbol');
     def.items = bank.items.where((q) => q.grade == 2 && q.type == 'def').take(6).toList();
-    formula.items = bank.items.where((q) => q.grade == 2 && q.type == 'formula').take(6).toList();
-    paper.parts = [def, formula];
+    symbol.items = bank.items.where((q) => q.grade == 2 && q.type == 'symbol').take(6).toList();
+    paper.parts = [def, symbol];
     final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
     final tables = RegExp(r'<w:tbl>.*?</w:tbl>').allMatches(xml).map((m) => m.group(0)!).toList();
     expect(tables.length, 2);
@@ -85,7 +85,7 @@ void main() {
     }
     for (var i = 0; i < 6; i++) {
       expect(tables[0], contains(def.items[i].text));
-      expect(tables[1], contains(formula.items[i].text));
+      expect(tables[1], contains(symbol.items[i].text));
       if (i > 0) expect(tables[0].indexOf(def.items[i].text), greaterThan(tables[0].indexOf(def.items[i - 1].text)));
     }
   });
@@ -111,6 +111,7 @@ void main() {
   });
   test('Word and PDF exporters create document signatures', () async {
     final p = bank.create(1, 'final'); bank.generate(p, random: Random(1));
+    p.parts[0].items = [p.parts[0].items.first.edit(text: 'وازن المعادلة: 2H₂ + O₂ → 2H₂O')];
     final word = ExamExports.docx(p), pdf = await ExamExports.pdf(p);
     expect(word.take(4).toList(), [0x50, 0x4b, 0x03, 0x04]);
     expect(utf8.decode(word, allowMalformed: true), contains('<w:rtl w:val="0"/>'));
