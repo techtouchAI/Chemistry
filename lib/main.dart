@@ -814,7 +814,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
         final columns = part.layoutColumns;
         final marksW = _sheetEditMode
           ? tw('(', bold) + 56 + tw(' درجات)', bold)
-          : tw('(${part.marks} درجات)', bold);
+          : tw('(', bold) + tw('${part.marks}', bold) + tw(' درجات)', bold);
         final labelW = (cw - 12 * scale - marksW).clamp(40.0, cw).toDouble();
         add(th(part.label, bold, labelW) + 2 * pad + 2 * scale,
           Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
