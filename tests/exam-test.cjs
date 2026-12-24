@@ -3,8 +3,8 @@ const values={};const ctx={console,TextEncoder,Blob,Date,Math,document:{addEvent
 vm.runInContext(fs.readFileSync('exam-bank.js','utf8')+'\n'+fs.readFileSync('exam.js','utf8')+`\nconst books={1:{name:'الأول',units:[['أ'],['ب'],['ج'],['د']]},2:{name:'الثاني',units:[['أ'],['ب'],['ج'],['د'],['ه'],['و']]}};let state={grade:1};const load=(k,f)=>JSON.parse(localStorage.getItem('chem-'+k)||'null')??f;const save=(k,v)=>localStorage.setItem('chem-'+k,JSON.stringify(v));const esc=s=>String(s??'');const openView=()=>{};const render=()=>{};`,ctx);
 for(let grade of [1,2]){
  const result=vm.runInContext(`state.grade=${grade}; examNew(); ({count:examSession.slots.length, deficits:examSession.slots.filter(s=>s.items.length<s.count).map(s=>s.type),ids:examSession.slots.flatMap(s=>s.items.map(q=>q.id)), saved:examPapers().length,html:examPaperHTML()})`,ctx);
- assert.equal(result.count,12);assert.deepEqual(Array.from(result.deficits),[]);assert.equal(new Set(result.ids).size,result.ids.length);assert(result.saved>0);assert(result.html.includes('الإجابة عن خمسة'));
- console.log(`grade ${grade}: ${result.ids.length} distinct items, 12 populated parts`);
+ assert.equal(result.count,8);assert.deepEqual(Array.from(result.deficits),[]);assert.equal(new Set(result.ids).size,result.ids.length);assert(result.saved>0);assert(result.html.includes('الإجابة عن أربعة أسئلة فقط، لكل سؤال ٢٥ درجة'));
+ console.log(`grade ${grade}: ${result.ids.length} distinct items, 8 populated parts`);
 }
 vm.runInContext(`examSession.chapters=[6];examGenerate();`,ctx);assert(vm.runInContext('examSession.slots.some(s=>s.items.length<s.count)',ctx));
 vm.runInContext(`examSession.chapters=[];examGenerate();`,ctx);assert.equal(vm.runInContext('examSession.slots.flatMap(s=>s.items).length',ctx),0);
