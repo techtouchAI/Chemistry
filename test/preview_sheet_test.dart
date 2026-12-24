@@ -88,6 +88,30 @@ void main() {
     await tester.pump();
     expect(find.byIcon(Icons.visibility_off), findsOneWidget);
 
+    // Second-row font/spacing tools with floating panels.
+    expect(find.byTooltip('خط الورقة'), findsOneWidget);
+    expect(find.byTooltip('المسافة بين الأسطر'), findsOneWidget);
+    expect(find.byTooltip('تباعد الأسئلة'), findsOneWidget);
+    expect(find.byTooltip('المسافة بين البنود'), findsOneWidget);
+    await tester.tap(find.byTooltip('تباعد الأسئلة'));
+    await tester.pump();
+    final questionSlider = find.byKey(const ValueKey('tool-question-spacing-slider'));
+    expect(questionSlider, findsOneWidget);
+    tester.widget<Slider>(questionSlider).onChanged!(18);
+    await tester.pump();
+    tester.widget<Slider>(questionSlider).onChangeEnd!(18);
+    await tester.pump();
+    expect(controller.current!.questionSpacing, 18);
+    // Font tool: switch the sheet font to Amiri, then close the panel.
+    await tester.tap(find.byTooltip('خط الورقة'));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('tool-font-amiri')));
+    await tester.pump();
+    expect(controller.current!.font, 'Amiri');
+    await tester.tap(find.byTooltip('خط الورقة'));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('tool-font-amiri')), findsNothing);
+
     // Tap-to-edit the exam title inside the sheet itself.
     await tester.tap(find.byTooltip('تحرير الورقة'));
     await tester.pump();
@@ -104,6 +128,20 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
     expect(controller.current!.title, 'عنوان معدّل من الورقة');
+
+    // Zoomed in, tab paging locks: dragging the sheet pans it and must not
+    // switch between the editor and preview tabs.
+    await tester.tap(find.byIcon(Icons.zoom_in));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.zoom_in));
+    await tester.pump();
+    expect(tester.widget<TabBarView>(find.byType(TabBarView)).physics,
+      isA<NeverScrollableScrollPhysics>());
+    final tabController = DefaultTabController.of(tester.element(find.byType(TabBarView)));
+    final indexBefore = tabController.index;
+    await tester.drag(find.byType(InteractiveViewer).first, const Offset(-240, 0));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    expect(tabController.index, indexBefore);
 
     // Footer lines exist with their defaults and use the same in-sheet
     // editing mechanism as the title (proven above); tapping the footer
