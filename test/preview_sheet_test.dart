@@ -102,6 +102,19 @@ void main() {
     tester.widget<Slider>(questionSlider).onChangeEnd!(18);
     await tester.pump();
     expect(controller.current!.questionSpacing, 18);
+    // Line-gap tool: the extra gap between lines now goes up to 15 points.
+    await tester.tap(find.byTooltip('المسافة بين الأسطر'));
+    await tester.pump();
+    final lineSlider = find.byKey(const ValueKey('tool-line-spacing-slider'));
+    expect(lineSlider, findsOneWidget);
+    expect(tester.widget<Slider>(lineSlider).max, 15);
+    tester.widget<Slider>(lineSlider).onChanged!(15);
+    await tester.pump();
+    tester.widget<Slider>(lineSlider).onChangeEnd!(15);
+    await tester.pump();
+    expect(controller.current!.lineSpacing, closeTo(1 + 15 / controller.current!.fontSize, 1e-9));
+    await tester.tap(find.byTooltip('المسافة بين الأسطر'));
+    await tester.pump();
     // Font tool: switch the sheet font to Amiri, then close the panel.
     await tester.tap(find.byTooltip('خط الورقة'));
     await tester.pump();

@@ -307,6 +307,8 @@ class _ComposerScreenState extends State<ComposerScreen> {
         subtitle: const Text('اسم المدرسة والوقت والعنوان والخط'), trailing: const Icon(Icons.chevron_left), onTap: () => editHeader(p))),
       const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Text('٣. تحرير الأسئلة', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17))),
       for (var i = 0; i < p.parts.length; i++) partCard(p, i),
+      Align(alignment: Alignment.centerRight, child: TextButton.icon(key: const ValueKey('add-part-button'),
+        onPressed: () => addPart(p), icon: const Icon(Icons.add), label: const Text('إضافة فقرة جديدة'))),
       Card(child: ListTile(leading: const Icon(Icons.search), title: const Text('٤. البحث في بنك الأسئلة'),
         subtitle: Text('$available بنداً في النطاق المختار'), onTap: () => showBank(p))),
       const SizedBox(height: 30),
@@ -317,7 +319,14 @@ class _ComposerScreenState extends State<ComposerScreen> {
     final part = p.parts[index];
     return Card(child: ExpansionTile(key: ValueKey('${p.id}-$index'), title: Text(part.label, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
       subtitle: Text('${part.marks} درجات · ${part.items.length} من ${part.count}'), childrenPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6), children: [
-        Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => editPart(index), icon: const Icon(Icons.edit_outlined), label: const Text('تعديل عنوان الفقرة ودرجاتها'))),
+        Row(children: [
+          const SizedBox(width: 4),
+          Expanded(child: Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => editPart(index), icon: const Icon(Icons.edit_outlined), label: const Text('تعديل عنوان الفقرة ودرجاتها')))),
+          IconButton(key: ValueKey('delete-part-$index'), icon: const Icon(Icons.delete_outline), tooltip: 'حذف الفقرة', onPressed: () async {
+            if (p.parts.length <= 1) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('يجب أن تبقى فقرة واحدة على الأقل في الورقة.'))); return; }
+            if (await confirm(context, 'حذف هذه الفقرة وبنودها من الورقة؟')) c.edit((paper) => paper.parts.removeAt(index));
+          }),
+        ]),
         if (part.items.length < part.count) const Text('لا توجد بنود كافية ضمن النطاق. وسّع النطاق أو أضف يدوياً.', style: TextStyle(color: Colors.red)),
         for (var j = 0; j < part.items.length; j++) ListTile(
           title: Text('${j + 1}- ${part.items[j].text}'), subtitle: Text('${part.items[j].source} · صفحة PDF ${part.items[j].page}\nالإجابة: ${part.items[j].answer}'),
@@ -341,7 +350,8 @@ class _ComposerScreenState extends State<ComposerScreen> {
 
   Future<void> editHeader(ExamPaper p) async {
     final school = TextEditingController(text: p.school), title = TextEditingController(text: p.title),
-      year = TextEditingController(text: p.year), duration = TextEditingController(text: p.duration), note = TextEditingController(text: p.note);
+      year = TextEditingController(text: p.year), duration = TextEditingController(text: p.duration), note = TextEditingController(text: p.note),
+      teacherRight = TextEditingController(text: p.teacherRight), teacherLeft = TextEditingController(text: p.teacherLeft);
     final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(
       title: const Text('الترويسة'), content: SizedBox(width: 460, child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
         TextField(controller: school, decoration: const InputDecoration(labelText: 'المدرسة')),
@@ -349,19 +359,51 @@ class _ComposerScreenState extends State<ComposerScreen> {
         TextField(controller: year, decoration: const InputDecoration(labelText: 'السنة الدراسية')),
         TextField(controller: duration, decoration: const InputDecoration(labelText: 'الوقت')),
         TextField(controller: note, maxLines: null, textAlign: TextAlign.center, decoration: const InputDecoration(labelText: 'الملاحظة')),
+        TextField(key: const ValueKey('teacher-right-field'), controller: teacherRight, decoration: const InputDecoration(labelText: 'اسم المدرس (يمين الورقة)')),
+        TextField(key: const ValueKey('teacher-left-field'), controller: teacherLeft, decoration: const InputDecoration(labelText: 'اسم المدرس الثاني (يسار الورقة)')),
       ]))), actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
         FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('حفظ'))])));
     if (result == true) c.edit((paper) { paper.school = school.text; paper.title = title.text; paper.year = year.text;
-      paper.duration = duration.text; paper.note = note.text; });
-    school.dispose(); title.dispose(); year.dispose(); duration.dispose(); note.dispose();
+      paper.duration = duration.text; paper.note = note.text; paper.teacherRight = teacherRight.text; paper.teacherLeft = teacherLeft.text; });
+    school.dispose(); title.dispose(); year.dispose(); duration.dispose(); note.dispose(); teacherRight.dispose(); teacherLeft.dispose();
+  }
+
+  Future<void> addPart(ExamPaper p) async {
+    var type = 'explain';
+    final label = TextEditingController(text: partTypeStems[type]);
+    final count = TextEditingController(text: '1');
+    final marks = TextEditingController(text: '5');
+    final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(title: const Text('إضافة فقرة جديدة'),
+      content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [
+        DropdownButtonFormField<String>(key: const ValueKey('add-part-type-dropdown'), value: type, isExpanded: true,
+          decoration: const InputDecoration(labelText: 'نوع الفقرة'),
+          items: [for (final e in partTypeNames.entries) DropdownMenuItem(value: e.key, child: Text('${e.value} (${e.key})'))],
+          onChanged: (v) => update(() { type = v ?? type;
+            if (label.text.trim().isEmpty || partTypeStems.values.contains(label.text.trim())) label.text = partTypeStems[type] ?? ''; })),
+        TextField(controller: label, maxLines: null, decoration: const InputDecoration(labelText: 'التعليمات')),
+        TextField(controller: count, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'عدد البنود المطلوبة')),
+        TextField(controller: marks, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'الدرجات')),
+      ])),
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('إضافة'))])));
+    if (result == true) {
+      final newPart = ExamPart(type: type, label: label.text.trim(), count: (int.tryParse(count.text) ?? 1).clamp(1, 50).toInt(),
+        marks: (int.tryParse(marks.text) ?? 5).clamp(0, 100).toInt(), items: []);
+      c.edit((paper) => paper.parts.add(newPart));
+    }
+    label.dispose(); count.dispose(); marks.dispose();
   }
 
   Future<void> editPart(int index) async {
     final part = c.current!.parts[index];
     final title = TextEditingController(text: part.label), marks = TextEditingController(text: '${part.marks}');
-    var columns = part.columns;
+    var columns = part.columns, type = part.type;
     final result = await showEditorDialog<bool>(context, (ctx) => StatefulBuilder(builder: (ctx, update) => AlertDialog(title: const Text('تعديل الفقرة'),
       content: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [TextField(controller: title, maxLines: null, decoration: const InputDecoration(labelText: 'التعليمات')),
+        DropdownButtonFormField<String>(key: const ValueKey('part-type-dropdown'), value: type, isExpanded: true,
+          decoration: const InputDecoration(labelText: 'نوع الفقرة'),
+          items: [for (final e in partTypeNames.entries) DropdownMenuItem(value: e.key, child: Text('${e.value} (${e.key})'))],
+          onChanged: (v) => update(() => type = v ?? type)),
         TextField(controller: marks, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'الدرجات')),
         DropdownButtonFormField<int>(value: columns, isExpanded: true, decoration: const InputDecoration(labelText: 'عدد البنود في السطر'),
           items: const [DropdownMenuItem(value: 0, child: Text('تلقائي حسب نوع السؤال')),
@@ -381,7 +423,18 @@ class _ComposerScreenState extends State<ComposerScreen> {
           actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
             FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('متابعة التعديل'))])) ?? false;
       }
-      if (apply) c.edit((paper) { paper.parts[index].label = title.text; paper.parts[index].marks = (int.tryParse(marks.text) ?? part.marks).clamp(0, 100).toInt(); paper.parts[index].columns = columns; });
+      if (apply) {
+        var proceed = true;
+        if (type != part.type && part.items.isNotEmpty) {
+          proceed = await showEditorDialog<bool>(context, (ctx) => AlertDialog(
+            title: const Text('تغيير نوع الفقرة'),
+            content: Text('تغيير النوع من «${partTypeNames[part.type]}» إلى «${partTypeNames[type]}» سيفرّغ بنود هذه الفقرة الحالية (${part.items.length} بند). هل تريد المتابعة؟'),
+            actions: [TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+              FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('تغيير النوع'))])) ?? false;
+        }
+        if (proceed) c.edit((paper) { paper.parts[index].label = title.text; paper.parts[index].marks = (int.tryParse(marks.text) ?? part.marks).clamp(0, 100).toInt(); paper.parts[index].columns = columns;
+          if (type != part.type) { paper.parts[index].type = type; paper.parts[index].columns = 0; paper.parts[index].items = []; } });
+      }
     }
     title.dispose(); marks.dispose();
   }
@@ -552,11 +605,11 @@ class _ComposerScreenState extends State<ComposerScreen> {
   ]);
 
   Widget _toolLineBody(ExamPaper p) {
-    final value = _draftLineGap ?? (((p.lineSpacing - 1) * p.fontSize).clamp(0, 10).toDouble());
+    final value = _draftLineGap ?? (((p.lineSpacing - 1) * p.fontSize).clamp(0, 15).toDouble());
     return Row(children: [
       Expanded(child: Slider(
         key: const ValueKey('tool-line-spacing-slider'),
-        value: value, min: 0, max: 10, divisions: 40,
+        value: value, min: 0, max: 15, divisions: 60,
         onChanged: (v) => setState(() => _draftLineGap = v),
         onChangeEnd: (_) => _commitToolSlider())),
       SizedBox(width: 44, child: Text(value.toStringAsFixed(2), textAlign: TextAlign.end)),
@@ -679,7 +732,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
   List<({double h, Widget w})> _sheetBlocks(ExamPaper p, double scale) {
     final fs = p.fontSize * scale;
     final base = TextStyle(fontFamily: p.font, fontSize: fs,
-      height: p.lineSpacing.clamp(0.8, 2).toDouble(), color: Colors.black);
+      height: p.lineSpacing.clamp(0.8, 2.6).toDouble(), color: Colors.black);
     final bold = base.copyWith(fontWeight: FontWeight.bold);
     final small = base.copyWith(fontSize: ((p.fontSize - 1) * scale).clamp(6.0, 40.0).toDouble());
     final shortageStyle = base.copyWith(fontSize: (fs - 2 * scale).clamp(6.0, 40.0).toDouble(), color: Colors.red[800]);
@@ -754,6 +807,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
       ]);
     }
 
+    final qEnds = questionEndFlags(p.parts);
     for (var i = 0; i < p.parts.length; i += 2) {
       for (var k = i; k < i + 2 && k < p.parts.length; k++) {
         final part = p.parts[k];
@@ -801,9 +855,9 @@ class _ComposerScreenState extends State<ComposerScreen> {
           final shortageText = '[تنبيه: البنود المتاحة ${part.items.length} من ${part.count}]';
           add(th(shortageText, shortageStyle, cw), Text(shortageText, style: shortageStyle));
         }
+        // All parts of a question share one closing rule, as in the PDF.
+        if (qEnds[k]) add(1 + qGap, Container(height: 1, margin: EdgeInsets.only(bottom: qGap), color: Colors.black));
       }
-      // The two parts of a question share one closing rule, as in the PDF.
-      add(1 + qGap, Container(height: 1, margin: EdgeInsets.only(bottom: qGap), color: Colors.black));
     }
     add(6 * scale, SizedBox(height: 6 * scale));
     add(th(p.footer1, bold, cw) + th(p.footer2, bold, cw) + 2 * pad,
@@ -811,6 +865,13 @@ class _ComposerScreenState extends State<ComposerScreen> {
         _sheetText('footer1', p.footer1, bold, align: TextAlign.center),
         _sheetText('footer2', p.footer2, bold, align: TextAlign.center),
       ]));
+    if (p.teacherRight.isNotEmpty || p.teacherLeft.isNotEmpty) {
+      add(maxOf([th(p.teacherRight, bold, cw / 2), th(p.teacherLeft, bold, cw / 2)]) + 2 * pad,
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: _sheetText('teacherRight', p.teacherRight, bold)),
+          Expanded(child: _sheetText('teacherLeft', p.teacherLeft, bold, align: TextAlign.left)),
+        ]));
+    }
     return out;
   }
 
@@ -880,6 +941,8 @@ class _ComposerScreenState extends State<ComposerScreen> {
       case 'note': return p.note;
       case 'footer1': return p.footer1;
       case 'footer2': return p.footer2;
+      case 'teacherRight': return p.teacherRight;
+      case 'teacherLeft': return p.teacherLeft;
       default: return '';
     }
   }
@@ -921,6 +984,8 @@ class _ComposerScreenState extends State<ComposerScreen> {
           case 'note': p.note = value; break;
           case 'footer1': p.footer1 = value; break;
           case 'footer2': p.footer2 = value; break;
+          case 'teacherRight': p.teacherRight = value; break;
+          case 'teacherLeft': p.teacherLeft = value; break;
         }
       });
     }

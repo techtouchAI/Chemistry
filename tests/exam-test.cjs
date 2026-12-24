@@ -21,6 +21,7 @@ for(let grade of [1,2]) for(const scope of ['book','handout','all']) {
 console.log('source filters, handout citation pages and duplicate text: OK');
 // Exercise the actual DOCX exporter, including grouping paragraphs of one question.
 (async()=>{let created;ctx.URL.createObjectURL=blob=>{created=blob;return 'blob:test'};vm.runInContext('state.grade=1;examNew();examDownloadDocx()',ctx);assert(created);let bytes=Buffer.from(await created.arrayBuffer());assert(bytes.includes(Buffer.from('word/document.xml')));assert(bytes.includes(Buffer.from('<w:keepNext/>')));fs.writeFileSync('/tmp/chem-actual-exam.docx',bytes);console.log('Actual DOCX groups question paragraphs')})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{let created;ctx.URL.createObjectURL=blob=>{created=blob;return 'blob:test2'};vm.runInContext(`state.grade=1;examNew();examSession.teacherRight='أ. محمد العلي';examSession.teacherLeft='أ. سارة حسن';examDownloadDocx()`,ctx);assert(created);let bytes=Buffer.from(await created.arrayBuffer());assert(bytes.includes(Buffer.from('أ. محمد العلي')));assert(bytes.includes(Buffer.from('أ. سارة حسن')));console.log('DOCX carries both teacher names: OK')})().catch(e=>{console.error(e);process.exitCode=1});
 vm.runInContext('state.grade=1;examNew();examPicker={i:0,j:0,query:""}',ctx);
 const picker=vm.runInContext('examPickerCandidates()',ctx);assert(picker.every(q=>q.type==='def'));assert(picker.length>0);assert(vm.runInContext('examValidPaper(examSession)',ctx));assert(!vm.runInContext('examValidPaper({id:"bad"})',ctx));console.log('Replacement picker and backup validation: OK');
 (async()=>{let original=vm.runInContext('examClone(examSession)',ctx);original.id='import-test-paper';let backup={format:'chemistry-exam-backup',version:1,papers:[original]};await ctx.examImportBackup({size:100,text:async()=>JSON.stringify(backup)});assert(vm.runInContext('examPapers().some(p=>p.id==="import-test-paper")',ctx));let before=vm.runInContext('examPapers().length',ctx);await ctx.examImportBackup({size:100,text:async()=>JSON.stringify({format:'chemistry-exam-backup',version:1,papers:[{id:'bad'}]})});assert.equal(vm.runInContext('examPapers().length',ctx),before);console.log('Backup merge and rejection of invalid data: OK')})().catch(e=>{console.error(e);process.exitCode=1});
@@ -118,4 +119,17 @@ console.log('Chemical formula direction and duplicate normalization: OK');
   assert.equal(vm.runInContext(`examApplySheetEdit('unknown-field',0,0,'x')`,ctx),false);
   assert.equal(vm.runInContext('examSession.unknownField',ctx),undefined);
   console.log('Preview fit zoom and in-sheet editing: OK');
+}
+// Teacher names on both sides, five-question grouping, custom part counts.
+{
+  assert.equal(vm.runInContext(`examQuestionGroups(examTemplates[1].map(([type,label])=>({type,label}))).length`,ctx),5);
+  assert.equal(vm.runInContext(`examQuestionGroups(examTemplates[2].map(([type,label])=>({type,label}))).length`,ctx),5);
+  assert.equal(vm.runInContext(`examQuestionNumber('س٢ / أ) ارسم')`,ctx),2);
+  assert.equal(vm.runInContext(`examQuestionNumber('ب) أجب')`,ctx),null);
+  const validity=vm.runInContext(`(()=>{const mk=n=>({id:'t'+n,grade:1,title:'x',chapters:[1],fontSize:16,lineHeight:1.7,teacherRight:'أ. محمد',teacherLeft:'أ. سارة',slots:Array.from({length:n},(_,i)=>({type:'explain',label:'س'+(i+1),count:1,marks:5,items:[]}))});return {few:examValidPaper(mk(3)),many:examValidPaper(mk(25)),longTeacher:examValidPaper({...mk(3),teacherRight:'x'.repeat(201)})}})()`,ctx);
+  assert.equal(validity.few,true);assert.equal(validity.many,false);assert.equal(validity.longTeacher,false);
+  const html=vm.runInContext(`state.grade=1;examNew();examSession.teacherRight='أ. محمد العلي';examSession.teacherLeft='أ. سارة حسن';examPaperHTML()`,ctx);
+  assert(html.includes('أ. محمد العلي')&&html.includes('أ. سارة حسن'));
+  assert.equal((html.match(/exam-question"/g)||[]).length,5);
+  console.log('Teacher names, five-question grouping and custom counts: OK');
 }

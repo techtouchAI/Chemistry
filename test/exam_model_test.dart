@@ -180,4 +180,45 @@ void main() {
     expect(sizeAnswers, (paper.fontSize * 2).round());
   });
 
+  test('official templates close after five questions, not after paired parts', () {
+    for (final grade in [1, 2]) {
+      final paper = bank.create(grade, 'mid');
+      final flags = questionEndFlags(paper.parts);
+      expect(flags.length, paper.parts.length);
+      expect(flags.where((f) => f).length, 5);
+      expect(flags.last, isTrue);
+      // س٢ / أ must not close the second question; its ب) part does.
+      expect(flags[1], isFalse);
+      expect(flags[2], isTrue);
+    }
+    expect(partQuestionNumber('س٢ / أ) ارسم ذرة'), 2);
+    expect(partQuestionNumber('س10 / سؤال'), 10);
+    expect(partQuestionNumber('ب) أجب عما يأتي:'), isNull);
+  });
+
+  test('teacher names round-trip and appear on opposite sides of the Word sheet', () {
+    final paper = bank.create(1, 'mid');
+    paper.teacherRight = 'أ. محمد العلي';
+    paper.teacherLeft = 'أ. سارة حسن';
+    final restored = ExamPaper.fromJson(paper.toJson());
+    expect(restored.teacherRight, 'أ. محمد العلي');
+    expect(restored.teacherLeft, 'أ. سارة حسن');
+    final legacy = paper.toJson()..remove('teacherRight')..remove('teacherLeft');
+    expect(ExamPaper.fromJson(legacy).teacherRight, '');
+    expect(ExamPaper.fromJson(legacy).teacherLeft, '');
+    final xml = utf8.decode(ExamExports.docx(paper), allowMalformed: true);
+    expect(xml, contains('أ. محمد العلي'));
+    expect(xml, contains('أ. سارة حسن'));
+  });
+
+  test('custom part counts and the widest line gap survive saving', () {
+    final paper = bank.create(2, 'mid');
+    paper.parts = [ExamPart(type: 'list', label: 'س١ / اذكر ما يأتي:', count: 3, marks: 10, items: [])];
+    paper.lineSpacing = 2.5; // 1 + 15/10: widest extra gap at the smallest font
+    final restored = ExamPaper.fromJson(paper.toJson());
+    expect(restored.parts.length, 1);
+    expect(restored.parts.single.type, 'list');
+    expect(restored.lineSpacing, 2.5);
+  });
+
 }

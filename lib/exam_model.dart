@@ -2,6 +2,80 @@ import 'dart:convert';
 import 'dart:math';
 
 const gradeNames = <int, String>{1: 'الأول المتوسط', 2: 'الثاني المتوسط'};
+
+/// Arabic names of every question type known to the bank.
+const Map<String, String> partTypeNames = {
+  'def': 'تعريف',
+  'fill': 'فراغات',
+  'symbol': 'رمز وعدد تأكسد',
+  'formula': 'صيغة كيميائية',
+  'formulaCheck': 'صحة الصيغة',
+  'balance': 'موازنة معادلة',
+  'atoms': 'عدد الذرات',
+  'atomic': 'عدد ذري وكتلي',
+  'draw': 'رسم ذرة وأيون',
+  'bond': 'نوع الترابط',
+  'compare': 'مقارنة',
+  'explain': 'شرح وتعليل',
+  'list': 'سرد (اذكر/عدّد)',
+  'choice': 'اختيار من متعدد',
+  'tf': 'صواب وخطأ',
+  'oxidation': 'عدد التأكسد',
+  'ionic': 'مركبات أيونية',
+};
+
+/// Default official-style stem proposed when a part of this type is added.
+const Map<String, String> partTypeStems = {
+  'def': 'عرّف خمساً مما يأتي:',
+  'fill': 'املأ الفراغات الآتية ولخمس فقط:',
+  'symbol': 'اكتب رمز العنصر والعدد التأكسدي لخمس فقط:',
+  'formula': 'اكتب الصيغة الكيميائية لثلاث فقط:',
+  'formulaCheck': 'هل الصيغة الكيميائية صحيحة أم خاطئة مع التصحيح لاثنين فقط:',
+  'balance': 'أكمل المعادلة الكيميائية ثم وازن لثلاث فقط:',
+  'atoms': 'احسب عدد ذرات كل عنصر لاثنين فقط:',
+  'atomic': 'ذرة العدد الكتلي لها معلوم وعددها الذري معلوم، ما عدد الإلكترونات والبروتونات والنيوترونات فيها؟:',
+  'draw': 'ارسم ذرة وأيون أحد العناصر الآتية:',
+  'bond': 'ما نوع الترابط بين ذرتي:',
+  'compare': 'ما الفرق بين:',
+  'explain': 'أجب عما يأتي:',
+  'list': 'اذكر ما يأتي:',
+  'choice': 'اختر الإجابة الصحيحة بين القوسين:',
+  'tf': 'ضع كلمة (صح) أو (خطأ) أمام العبارات الآتية مع تصحيح الخطأ:',
+  'oxidation': 'اكتب العدد التأكسدي لكل عنصر مما يأتي:',
+  'ionic': 'ما المركبات الأيونية وما خواصها؟:',
+};
+
+/// Question number written at the start of a part label (س١، س٢...) or null.
+int? partQuestionNumber(String label) {
+  final m = RegExp(r'^\s*س\s*([0-9\u0660-\u0669\u06f0-\u06f9]+)').firstMatch(label);
+  if (m == null) return null;
+  var value = 0;
+  for (final ch in m.group(1)!.split('')) {
+    final c = ch.codeUnitAt(0);
+    final d = c >= 0x660 && c <= 0x669
+        ? c - 0x660
+        : c >= 0x6f0 && c <= 0x6f9
+            ? c - 0x6f0
+            : c - 0x30;
+    value = value * 10 + d;
+  }
+  return value;
+}
+
+/// For each part, whether it closes its question (a closing rule follows it).
+/// Parts are grouped by the question number in their label; a part without a
+/// number (sub-question ب) belongs to the current question.
+List<bool> questionEndFlags(List<ExamPart> parts) {
+  final flags = List<bool>.filled(parts.length, false);
+  var current = 1;
+  for (var i = 0; i < parts.length; i++) {
+    final n = partQuestionNumber(parts[i].label);
+    if (n != null) current = n;
+    final next = i + 1 < parts.length ? partQuestionNumber(parts[i + 1].label) : null;
+    flags[i] = i == parts.length - 1 || (next != null && next != current);
+  }
+  return flags;
+}
 const chapters = <int, List<String>>{
   1: ['خواص المادة', 'الذرات والعناصر والمركبات', 'ترتيب العناصر وأصنافها', 'التفاعلات الكيميائية والتعبير عنها'],
   2: ['العناصر والترابط الكيميائي', 'المركبات الكيميائية', 'الصيغ والتفاعلات الكيميائية', 'المحاليل', 'الحوامض والقواعد', 'الدلائل الكيميائية والأملاح'],
@@ -59,9 +133,10 @@ class ExamPaper {
     required this.parts, required this.title, this.name = '', this.school = 'إدارة متوسطة',
     this.year = '٢٠٢٥ – ٢٠٢٦', this.duration = 'ساعة ونصف',
     this.note = 'الإجابة عن أربعة أسئلة فقط، لكل سؤال ٢٥ درجة.', this.footer1 = defaultFooter1, this.footer2 = defaultFooter2, this.sourceScope = 'all',
+    this.teacherRight = '', this.teacherLeft = '',
     this.font = 'Cairo', this.fontSize = 14, this.lineSpacing = compactLineSpacing, this.questionSpacing = compactQuestionSpacing, this.columnSpacing = defaultColumnSpacing,
     this.stale = false, this.updated = 0});
-  String id, term, title, name, school, year, duration, note, sourceScope, font, footer1, footer2;
+  String id, term, title, name, school, year, duration, note, sourceScope, font, footer1, footer2, teacherRight, teacherLeft;
   int grade, updated;
   double fontSize, lineSpacing, questionSpacing, columnSpacing;
   bool stale;
@@ -74,6 +149,7 @@ class ExamPaper {
     title: j['title'] as String, name: j['name'] as String? ?? '', school: j['school'] as String? ?? '',
     year: j['year'] as String? ?? '', duration: j['duration'] as String? ?? '', note: j['note'] as String? ?? '',
     footer1: j['footer1'] as String? ?? defaultFooter1, footer2: j['footer2'] as String? ?? defaultFooter2,
+    teacherRight: j['teacherRight'] as String? ?? '', teacherLeft: j['teacherLeft'] as String? ?? '',
     sourceScope: j['sourceScope'] as String? ?? 'all', font: j['font'] as String? ?? 'Cairo',
     fontSize: (j['fontSize'] as num?)?.toDouble() ?? 14,
     lineSpacing: (j['lineSpacing'] as num?)?.toDouble() ?? compactLineSpacing,
@@ -84,7 +160,7 @@ class ExamPaper {
     'selectedChapters': selectedChapters, 'parts': parts.map((e) => e.toJson()).toList(),
     'title': title, 'name': name, 'school': school, 'year': year, 'duration': duration, 'note': note,
     'sourceScope': sourceScope, 'font': font, 'fontSize': fontSize, 'lineSpacing': lineSpacing,
-    'questionSpacing': questionSpacing, 'columnSpacing': columnSpacing, 'footer1': footer1, 'footer2': footer2, 'stale': stale, 'updated': updated};
+    'questionSpacing': questionSpacing, 'columnSpacing': columnSpacing, 'footer1': footer1, 'footer2': footer2, 'stale': stale, 'updated': updated, 'teacherRight': teacherRight, 'teacherLeft': teacherLeft};
   ExamPaper copy() => ExamPaper.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>);
 }
 
