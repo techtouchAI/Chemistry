@@ -135,4 +135,57 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     controller.dispose();
   });
+
+  testWidgets('header saves both teacher names; parts can be added and retyped', (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    final controller = ExamController(
+      bank,
+      await SharedPreferences.getInstance(),
+    )..create(1, 'mid');
+    await tester.pumpWidget(MaterialApp(
+      builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
+      home: ComposerScreen(controller: controller),
+    ));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    final scrollable = find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first;
+    final header = find.text('٢. الترويسة والخط والتباعد');
+    await tester.scrollUntilVisible(header, 350, scrollable: scrollable);
+    await tester.tap(header);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    final rightField = find.byKey(const ValueKey('teacher-right-field'));
+    final leftField = find.byKey(const ValueKey('teacher-left-field'));
+    expect(rightField, findsOneWidget);
+    expect(leftField, findsOneWidget);
+    await tester.ensureVisible(rightField);
+    await tester.enterText(rightField, 'أ. محمد العلي');
+    await tester.ensureVisible(leftField);
+    await tester.enterText(leftField, 'أ. سارة حسن');
+    await tester.tap(find.text('حفظ').last);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    expect(controller.current!.teacherRight, 'أ. محمد العلي');
+    expect(controller.current!.teacherLeft, 'أ. سارة حسن');
+    // A new part can be appended from the editor list.
+    final addButton = find.byKey(const ValueKey('add-part-button'));
+    await tester.scrollUntilVisible(addButton, 350, scrollable: scrollable);
+    expect(addButton, findsOneWidget);
+    // The part dialog now offers a type selector with every bank type.
+    final tile = find.text(controller.current!.parts.first.label);
+    await tester.scrollUntilVisible(tile, -350, scrollable: scrollable);
+    await tester.tap(tile);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    final editButton = find.text('تعديل عنوان الفقرة ودرجاتها');
+    await tester.ensureVisible(editButton);
+    await tester.tap(editButton);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    expect(find.byKey(const ValueKey('part-type-dropdown')), findsOneWidget);
+    await tester.tap(find.text('إلغاء'));
+    await tester.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 3));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
 }

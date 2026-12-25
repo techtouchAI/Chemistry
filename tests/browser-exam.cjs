@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{try{let pathname=decodeURIComponent(n
  await page.goto(`http://127.0.0.1:${server.address().port}/`);await page.click('[data-action=editor]');
  await page.waitForFunction(()=>document.querySelector('#exam-page-status')?.textContent.includes('صفحة A4'));
  let initial=await page.evaluate(()=>({pages:document.querySelectorAll('#exam-preview-paper > .exam-page').length,print:document.querySelectorAll('.exam-print-only > .exam-page').length,questions:document.querySelectorAll('#exam-preview-paper .exam-question').length}));
- assert.equal(initial.pages,initial.print);assert.equal(initial.questions,6);
+ assert.equal(initial.pages,initial.print);assert.equal(initial.questions,5);
  await page.locator('details').nth(1).evaluate(el=>el.open=true);await page.locator('[data-exam-field=fontFamily]').selectOption('Amiri');await page.waitForTimeout(200);assert((await page.locator('#exam-preview-paper .exam-page').first().getAttribute('style')).includes('Amiri'));
  await page.locator('[data-exam-item="0,0,text"]').fill('سؤال طويل للاختبار '.repeat(300));await page.waitForTimeout(300);assert(await page.locator('#exam-preview-paper .exam-oversized').count()>0);assert((await page.locator('#exam-page-status').innerText()).includes('تنبيه'));
  await page.locator('[data-exam-item="0,0,text"]').fill('الصيغة Mg(OH)₂ والمعادلة 2H₂ + O₂ → 2H₂O');await page.waitForTimeout(300);assert.equal(await page.locator('#exam-preview-paper bdi[dir=ltr]').first().innerText(),'Mg(OH)₂');

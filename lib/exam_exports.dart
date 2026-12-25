@@ -74,14 +74,20 @@ class ExamExports {
         pw.Divider(thickness: 1.4),
         pw.Padding(padding: pw.EdgeInsets.symmetric(vertical: 4 * scale), child: text('ملاحظة: ${paper.note}', strong: true, align: pw.TextAlign.center, scale: scale)),
       ];
-      for (var i = 0; i < paper.parts.length; i += 2) {
-        // The two parts of a question share one closing rule, as in the source sheet.
+      final qEnds = questionEndFlags(paper.parts);
+      for (var i = 0; i < paper.parts.length; i++) {
+        // All parts of a question share one closing rule, as in the source sheet.
         addPart(out, paper.parts[i]);
-        if (i + 1 < paper.parts.length) addPart(out, paper.parts[i + 1]);
-        out.add(pw.Container(height: 1, margin: pw.EdgeInsets.only(bottom: questionGap), color: PdfColors.black));
+        if (qEnds[i]) out.add(pw.Container(height: 1, margin: pw.EdgeInsets.only(bottom: questionGap), color: PdfColors.black));
       }
       out.add(pw.SizedBox(height: 6 * scale));
       out.add(text('${paper.footer1}\n${paper.footer2}', strong: true, align: pw.TextAlign.center, scale: scale));
+      if (paper.teacherRight.isNotEmpty || paper.teacherLeft.isNotEmpty) {
+        out.add(pw.Row(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
+          pw.Expanded(child: text(paper.teacherRight, strong: true, scale: scale)),
+          pw.Expanded(child: text(paper.teacherLeft, strong: true, align: pw.TextAlign.left, scale: scale)),
+        ]));
+      }
       return out;
     }
     // dart_pdf can only break BETWEEN blocks, so a block taller than the sheet
@@ -157,7 +163,7 @@ class ExamExports {
     if (!answers) {
       const avail = 16838 - 1400; // A4 height minus 700-twip top/bottom margins
       final fs = paper.fontSize;
-      final lineTwips = 24 * fs * paper.lineSpacing.clamp(1, 2).toDouble();
+      final lineTwips = 24 * fs * paper.lineSpacing.clamp(1, 2.6).toDouble();
       var est = 0.0;
       int wrap(double widthTwips, String value) {
         final cpl = (widthTwips / (0.52 * fs * 20)).floor().clamp(14, 400);
@@ -171,11 +177,12 @@ class ExamExports {
       countPara('الصف: ${gradeNames[paper.grade]}     المادة: الكيمياء     الوقت: ${paper.duration}', 10386, 0);
       countPara('للعام الدراسي ${paper.year}     الدور الأول', 10386, 0);
       countPara('ملاحظة: ${paper.note}', 10386, 0);
+      final qEnds = questionEndFlags(paper.parts);
       for (var i = 0; i < paper.parts.length; i += 2) {
         for (var partIndex = i; partIndex < i + 2 && partIndex < paper.parts.length; partIndex++) {
           final part = paper.parts[partIndex];
           final columns = part.layoutColumns;
-          final endQuestion = partIndex == i + 1 || partIndex == paper.parts.length - 1;
+          final endQuestion = qEnds[partIndex];
           final hasShortage = part.items.length < part.count;
           countPara('${part.label} (${part.marks} درجات)', 10386, 0);
           if (part.items.isNotEmpty) {
@@ -200,6 +207,9 @@ class ExamExports {
       }
       countPara(paper.footer1, 10386, 0);
       countPara(paper.footer2, 10386, 0);
+      if (paper.teacherRight.isNotEmpty || paper.teacherLeft.isNotEmpty) {
+        countPara(paper.teacherRight.isNotEmpty ? paper.teacherRight : paper.teacherLeft, 5193, 0);
+      }
       if (est > avail * 0.96) {
         // The sheet rule never shrinks below 7pt, matching the web exporter
         // (examDocxFitFontSize) and keeping the printout readable.
@@ -221,7 +231,7 @@ class ExamExports {
     }
     String para(String s, {bool bold = false, bool keep = false, bool endQuestion = false, bool center = false}) => '<w:p><w:pPr><w:bidi/><w:jc w:val="${center ? 'center' : 'right'}"/>'
       '<w:spacing w:before="0" w:after="${endQuestion ? (paper.questionSpacing * 20).round() : 0}" '
-      'w:line="${(paper.lineSpacing.clamp(1, 2) * 240).round()}" w:lineRule="auto"/>'
+      'w:line="${(paper.lineSpacing.clamp(1, 2.6) * 240).round()}" w:lineRule="auto"/>'
       '${keep ? '<w:keepNext/>' : ''}<w:keepLines/></w:pPr>${runs(s, bold)}</w:p>';
     final body = <String>[
       para(paper.school, bold: true), para(paper.title, bold: true),
@@ -229,11 +239,12 @@ class ExamExports {
       para('للعام الدراسي ${paper.year}     الدور الأول'), para('ملاحظة: ${paper.note}', bold: true, center: true),
     ];
     // Fixed-width RTL tables retain the same column order in Word and PDF.
+    final qEnds = questionEndFlags(paper.parts);
     for (var i = 0; i < paper.parts.length; i += 2) {
       for (var partIndex = i; partIndex < i + 2 && partIndex < paper.parts.length; partIndex++) {
         final part = paper.parts[partIndex];
         final columns = part.layoutColumns;
-        final endQuestion = partIndex == i + 1 || partIndex == paper.parts.length - 1;
+        final endQuestion = qEnds[partIndex];
         final hasShortage = part.items.length < part.count;
         body.add(para('${part.label} (${part.marks} درجات)', bold: true, keep: part.items.isNotEmpty || hasShortage));
         if (part.items.isNotEmpty) {
@@ -266,6 +277,14 @@ class ExamExports {
     }
     body.add(para(paper.footer1, bold: true));
     body.add(para(paper.footer2, bold: true));
+    if (paper.teacherRight.isNotEmpty || paper.teacherLeft.isNotEmpty) {
+      String teacherCell(String value, String jc) => '<w:tc><w:tcPr><w:tcW w:w="5193" w:type="dxa"/></w:tcPr>'
+        '<w:p><w:pPr><w:bidi/><w:jc w:val="$jc"/><w:spacing w:before="0" w:after="0" '
+        'w:line="${(paper.lineSpacing.clamp(1, 2.6) * 240).round()}" w:lineRule="auto"/><w:keepLines/></w:pPr>${runs(value, true)}</w:p></w:tc>';
+      body.add('<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="10386" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr>'
+        '<w:tblGrid><w:gridCol w:w="5193"/><w:gridCol w:w="5193"/></w:tblGrid><w:tr>'
+        '${teacherCell(paper.teacherRight, 'right')}${teacherCell(paper.teacherLeft, 'left')}</w:tr></w:tbl>');
+    }
     final document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join()}'
       '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="700" w:right="760" w:bottom="700" w:left="760"/></w:sectPr></w:body></w:document>';
