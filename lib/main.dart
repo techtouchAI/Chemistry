@@ -168,6 +168,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
   final TransformationController _sheetTx = TransformationController(Matrix4.identity());
   final GlobalKey _sheetKey = GlobalKey();
   String? _pagesSig;
+  bool _sheetFontsReady = false;
   List<List<Widget>>? _pagesCache;
   Size? _sheetViewport;
   bool _zoomInitialized = false;
@@ -181,6 +182,33 @@ class _ComposerScreenState extends State<ComposerScreen> {
   void initState() {
     super.initState();
     _sheetTx.addListener(() { if (mounted) setState(() {}); });
+    unawaited(_loadSheetFonts());
+  }
+
+  // Sheet pages are measured with TextPainter and cached. Measuring before
+  // the sheet font has loaded would bake fallback-font line wraps into the
+  // cache while later frames render with the real font, overflowing the
+  // fixed-height page. Load both sheet fonts explicitly and only then mark
+  // the measurement as font-ready (the readiness is part of the pages
+  // signature), so cached pages always use final font metrics.
+  Future<void> _loadSheetFonts() async {
+    try {
+      Future<void> loadFamily(String family, List<String> assets) async {
+        final loader = FontLoader(family);
+        for (final asset in assets) {
+          loader.addFont(rootBundle.load(asset));
+        }
+        await loader.load();
+      }
+
+      await Future.wait([
+        loadFamily('Cairo', const ['assets/Cairo-Regular.ttf', 'assets/Cairo-Bold.ttf']),
+        loadFamily('Amiri', const ['assets/Amiri-Regular.ttf', 'assets/Amiri-Bold.ttf']),
+      ]);
+    } catch (_) {
+      return; // The pubspec-declared fonts remain the fallback, as before.
+    }
+    if (mounted) setState(() => _sheetFontsReady = true);
   }
 
   @override
@@ -680,7 +708,7 @@ class _ComposerScreenState extends State<ComposerScreen> {
   double get _contentHeight => _pageHeight - 2 * _pagePadV;
 
   Widget _sheet(ExamPaper p) {
-    final sig = '${jsonEncode(p.toJson())}|$answers|$_sheetEditMode|$_editingKey';
+    final sig = '${jsonEncode(p.toJson())}|$answers|$_sheetEditMode|$_editingKey|$_sheetFontsReady';
     if (_pagesSig != sig || _pagesCache == null) {
       _pagesSig = sig;
       _pagesCache = _buildSheetPages(p);
